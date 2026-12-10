@@ -33,7 +33,7 @@ safe_stage_path() {
 }
 
 if omarchy-cmd-missing supergfxctl; then
-  omarchy-pkg-add supergfxctl
+  omarchy-pkg-aur-add supergfxctl
 
   # Create config before starting service to prevent hang on first boot
   sudo tee /etc/supergfxd.conf >/dev/null <<'CONF'

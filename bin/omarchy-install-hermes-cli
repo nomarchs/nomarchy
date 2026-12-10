@@ -359,7 +359,7 @@ fi
 
 if ! omarchy-pkg-present hermes-desktop; then
   echo "Installing Hermes Desktop..."
-  omarchy-pkg-add hermes-desktop
+  omarchy-pkg-aur-add hermes-desktop
 fi
 
 if [[ ! -r /usr/share/hermes-desktop/install.sh || ! -r /usr/share/hermes-desktop/runtime.patch ]] ||

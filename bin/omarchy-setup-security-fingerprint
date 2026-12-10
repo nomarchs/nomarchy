@@ -147,12 +147,15 @@ if ! omarchy-hw-fingerprint; then
 fi
 
 # libfprint-git tracks upstream ahead of the Arch release, so a new reader only
-# needs a pin bump in omarchy-pkgs. It conflicts with stock libfprint, and
-# --noconfirm answers that prompt with N; --ask 4 accepts the replacement in
-# one transaction, so a failed install leaves the existing driver in place.
+# needs a pin bump in omarchy-pkgs. yay takes it from the configured repos and
+# falls back to the AUR, like omarchy-pkg-aur-add, which is not used here
+# because it passes no pacman options. libfprint-git conflicts with stock
+# libfprint, and --noconfirm answers that prompt with N; --ask 4, which yay
+# hands on to pacman, accepts the replacement in one transaction, so a failed
+# install leaves the existing driver in place.
 if omarchy-pkg-missing libfprint-git fprintd usbutils; then
   echo "Installing required packages..."
-  sudo pacman -S --needed --noconfirm --ask 4 -- libfprint-git fprintd usbutils
+  yay -S --needed --noconfirm --ask 4 -- libfprint-git fprintd usbutils
 fi
 
 # Enroll first fingerprint

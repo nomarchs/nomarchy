@@ -118,7 +118,7 @@ chmod +x "$runtime/venv/bin/python"
 write_commands
 MOCK
 
-cat >"$test_tmp/bin/omarchy-pkg-add" <<'MOCK'
+cat >"$test_tmp/bin/omarchy-pkg-aur-add" <<'MOCK'
 #!/bin/bash
 printf 'package %s\n' "$*" >>"$OMARCHY_TEST_ROOT/events"
 [[ ${OMARCHY_TEST_PACKAGE_FAIL:-0} != 1 ]] || exit 1

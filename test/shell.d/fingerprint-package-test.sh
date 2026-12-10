@@ -2,8 +2,9 @@
 #
 # The fingerprint setup installs libfprint-git in place of stock libfprint. The
 # two conflict, so the swap has to happen inside one --ask 4 transaction, and a
-# rerun with everything installed must not touch pacman at all. The real
-# omarchy-pkg-missing runs; pacman and the privileged calls are stubbed.
+# rerun with everything installed must not touch the package manager at all.
+# The real omarchy-pkg-missing runs; yay, pacman and the privileged calls are
+# stubbed.
 
 set -euo pipefail
 
@@ -49,6 +50,11 @@ case "$1" in
     ;;
   *) printf 'pacman %s\n' "$*" >> "$CALL_LOG"; exit 99 ;;
 esac
+STUB
+cat > "$scratch/bin/yay" <<'STUB'
+#!/bin/bash
+printf 'yay %s\n' "$*" >> "$CALL_LOG"
+exit "${INSTALL_STATUS:-0}"
 STUB
 # Both fail unless ENROLL_STATUS or VERIFY_STATUS says otherwise, stopping
 # before PAM. ENROLL_OUTPUT is what fprintd-enroll prints first.
@@ -110,8 +116,8 @@ run_setup() {
 }
 
 assert_installs() {
-  grep -qx 'pacman -S --needed --noconfirm --ask 4 -- libfprint-git fprintd usbutils' "$CALL_LOG" || fail "$1"
-  (( $(grep -c '^pacman ' "$CALL_LOG") == 1 )) || fail "$1: one pacman transaction"
+  grep -qx 'yay -S --needed --noconfirm --ask 4 -- libfprint-git fprintd usbutils' "$CALL_LOG" || fail "$1"
+  (( $(grep -Ec '^(pacman|yay) ' "$CALL_LOG") == 1 )) || fail "$1: one package transaction"
 }
 
 run_setup
@@ -124,8 +130,8 @@ assert_installs "installed stock libfprint is replaced in the same transaction"
 pass "installed stock libfprint is replaced without a removal step"
 
 INSTALLED=$'libfprint-git\nfprintd\nusbutils' run_setup
-if grep -q '^pacman' "$CALL_LOG"; then
-  fail "a rerun with everything installed does not touch pacman"
+if grep -Eq '^(pacman|yay) ' "$CALL_LOG"; then
+  fail "a rerun with everything installed does not touch the package manager"
 fi
 grep -qx enroll "$CALL_LOG" || fail "a rerun with everything installed reaches enrollment"
 pass "a rerun with everything installed goes straight to enrollment"
