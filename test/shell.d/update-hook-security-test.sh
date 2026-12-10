@@ -57,7 +57,7 @@ grep -Fxq 'step:omarchy-update-stay-awake stop' "$SUDO_TEST_LOG" || fail "an int
 pass "update stops on TERM and releases the sleep inhibitor"
 
 reset_boundary
-"$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" stable >"$boundary_tmp/output" 2>&1 || fail "refresh failed" "$(<"$boundary_tmp/output")"
+"$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" >"$boundary_tmp/output" 2>&1 || fail "refresh failed" "$(<"$boundary_tmp/output")"
 python3 - "$SUDO_TEST_LOG" <<'PY'
 import sys
 s=open(sys.argv[1]).read().splitlines()
@@ -71,7 +71,7 @@ pass "refresh runs the hook between the config re-sync and the transaction"
 for step in pacman omarchy-hook; do
   reset_boundary
   export SUDO_TEST_FAIL_STEP=$step
-  if "$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" stable >"$boundary_tmp/output" 2>&1; then fail "refresh must propagate $step failure"; fi
+  if "$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" >"$boundary_tmp/output" 2>&1; then fail "refresh must propagate $step failure"; fi
   if [[ $step == "omarchy-hook" ]] && grep -q '^step:pacman ' "$SUDO_TEST_LOG"; then fail "a failed hook still reached the transaction"; fi
   pass "refresh propagates $step failure"
 done

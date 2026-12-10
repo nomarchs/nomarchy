@@ -69,7 +69,7 @@ guidance does not drift from the router.
 
 Nomarchy runs on x86_64 only. ARM (aarch64) support was removed; don't add platform branches, ARM package lists or ARM pacman templates back.
 
-- `omarchy-hw-platform` prints `x86`, the one platform name. Use it wherever a platform is named: pacman templates, image manifests, tests and docs. Image manifests and `omarchy-pkg-defaults` still read the old `generic` as `x86`, for older image builders.
+- `omarchy-hw-platform` prints `x86`, the one platform name. Use it wherever a platform is named: image manifests, tests and docs. Image manifests and `omarchy-pkg-defaults` still read the old `generic` as `x86`, for older image builders.
 - Ask a helper; don't read `uname -m` in feature code. `omarchy-hw-x86` stays for code that still checks the CPU architecture (multilib, x86-only binaries).
 - A single model's quirks stay behind `omarchy-hw-match` on its DMI name, or a vendor `omarchy-hw-*` helper.
 

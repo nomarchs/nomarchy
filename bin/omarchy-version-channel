@@ -1,36 +1,6 @@
 #!/bin/bash
 
-# omarchy:summary=Print the active Omarchy mirror and package channel
+# omarchy:summary=Print the active Omarchy package channel (same as omarchy-channel-current)
 
-# Nomarchy's x86 repository has a single channel, served over Arch's own
-# mirrors, so its mirrorlist names no channel.
-if grep -Eq "^Server = https://pkgs[0-9]+\.nomarchy\.dev/" /etc/pacman.conf; then
-  mirror="stable"
-  pkgs="stable"
-else
-  if grep -Eq "https://stable-mirror\.omarchy\.org/" /etc/pacman.d/mirrorlist; then
-    mirror="stable"
-  elif grep -Eq "https://rc-mirror\.omarchy\.org/" /etc/pacman.d/mirrorlist; then
-    mirror="rc"
-  elif grep -Eq "https://mirror\.omarchy\.org/" /etc/pacman.d/mirrorlist; then
-    mirror="edge"
-  else
-    mirror="unknown"
-  fi
-
-  if grep -q "https://pkgs.omarchy.org/stable/" /etc/pacman.conf; then
-    pkgs="stable"
-  elif grep -q "https://pkgs.omarchy.org/rc/" /etc/pacman.conf; then
-    pkgs="rc"
-  elif grep -q "https://pkgs.omarchy.org/edge/" /etc/pacman.conf; then
-    pkgs="edge"
-  else
-    pkgs="unknown"
-  fi
-fi
-
-if [[ $mirror == $pkgs ]]; then
-  echo $mirror
-else
-  echo "$mirror / $pkgs"
-fi
+# Kept for the fastfetch config and copies of it, which call this name.
+exec omarchy-channel-current "$@"

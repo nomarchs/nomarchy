@@ -47,8 +47,7 @@
         "bin/omarchy-refresh-pacman",
         "bin/omarchy-reinstall-pkgs",
         "default/libalpm/**",
-        "default/pacman/**",
-        "install/helpers/pacman.sh"
+        "default/pacman/**"
       ]
     },
     {
