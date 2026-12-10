@@ -3,7 +3,7 @@
 # omarchy:summary=Build and install an Omarchy package from a local checkout
 # omarchy:group=dev
 # omarchy:args=[package-name] [path-to-checkout]
-# omarchy:examples=omarchy dev pkg-test | omarchy dev pkg-test omarchy-dev ~/Work/omarchy/omarchy-installer
+# omarchy:examples=omarchy dev pkg-test | omarchy dev pkg-test omarchy ~/omarchy
 
 set -euo pipefail
 
@@ -11,24 +11,26 @@ if [[ ${1:-} == "-h" || ${1:-} == "--help" ]]; then
   cat <<USAGE
 Usage: omarchy dev pkg-test [package-name] [path-to-checkout]
 
-Builds and installs an Omarchy package from a local Omarchy source
-checkout. Use when changes need to land at fixed system paths (/etc/,
+Builds and installs an Omarchy package from a local source checkout of
+nomarchs/nomarchy. Use when changes need to land at fixed system paths (/etc/,
 /usr/lib/systemd/, udev rule bodies, plymouth) that omarchy-dev-link
 can't shadow.
 
 Defaults:
-  packages          omarchy-settings-dev omarchy-dev
-  path-to-checkout  ~/Work/omarchy/omarchy-installer
+  packages          omarchy-settings omarchy
+  path-to-checkout  ~/omarchy (the dev channel's checkout)
 
 Examples:
   omarchy dev pkg-test
-  omarchy dev pkg-test omarchy-settings-dev
-  omarchy dev pkg-test omarchy-dev ~/Work/omarchy/omarchy-installer
+  omarchy dev pkg-test omarchy-settings
+  omarchy dev pkg-test omarchy ~/omarchy
 
 The pkgver of the built package is tagged 'dev.<short-sha>[.dirty]' so
-'pacman -Q' makes it obvious where the installed version came from.
+'pacman -Q' makes it obvious where the installed version came from. pacman
+sorts that below every release, so the next update replaces the test build
+with the published package.
 
-PKGBUILDs are read from \${OMARCHY_PKGBUILDS_DIR:-~/Work/omarchy/omarchy-pkgs/pkgbuilds}/<package-name>/.
+PKGBUILDs are read from \${OMARCHY_PKGBUILDS_DIR:-~/nomarchy-pkgs/pkgbuilds}/<package-name>/.
 USAGE
   exit 0
 fi
@@ -58,29 +60,16 @@ remove_pkgver_function() {
   mv "$tmp" "$pkgbuild"
 }
 
-dev_package_name() {
-  local pkg="$1"
-
-  case "$pkg" in
-    omarchy | omarchy-settings)
-      printf '%s-dev\n' "$pkg"
-      ;;
-    *)
-      printf '%s\n' "$pkg"
-      ;;
-  esac
-}
-
 if (( $# == 0 )); then
-  PKGS=(omarchy-settings-dev omarchy-dev)
-  CHECKOUT="$HOME/Work/omarchy/omarchy-installer"
+  PKGS=(omarchy-settings omarchy)
+  CHECKOUT="$HOME/omarchy"
   MAKEPKG_ARGS=()
 else
-  PKGS=("$(dev_package_name "$1")")
-  CHECKOUT="${2:-$HOME/Work/omarchy/omarchy-installer}"
+  PKGS=("$1")
+  CHECKOUT="${2:-$HOME/omarchy}"
   MAKEPKG_ARGS=("${@:3}")
 fi
-PKGBUILDS_ROOT="${OMARCHY_PKGBUILDS_DIR:-$HOME/Work/omarchy/omarchy-pkgs/pkgbuilds}"
+PKGBUILDS_ROOT="${OMARCHY_PKGBUILDS_DIR:-$HOME/nomarchy-pkgs/pkgbuilds}"
 
 if [[ ! -d "$CHECKOUT" ]]; then
   echo "Error: checkout not found at $CHECKOUT" >&2

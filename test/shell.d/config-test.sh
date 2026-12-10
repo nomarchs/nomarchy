@@ -87,10 +87,6 @@ root = Path(os.environ["ROOT"])
 pkgs_root = Path(os.environ["OMARCHY_PKGS_ROOT"])
 settings_pkgbuild_path = pkgs_root / "omarchy-settings/PKGBUILD"
 omarchy_pkgbuild_path = pkgs_root / "omarchy/PKGBUILD"
-if not settings_pkgbuild_path.exists():
-  settings_pkgbuild_path = pkgs_root / "omarchy-settings-dev/PKGBUILD"
-if not omarchy_pkgbuild_path.exists():
-  omarchy_pkgbuild_path = pkgs_root / "omarchy-dev/PKGBUILD"
 pkgbuild = settings_pkgbuild_path.read_text()
 omarchy_pkgbuild = omarchy_pkgbuild_path.read_text()
 errors = []
