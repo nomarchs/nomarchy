@@ -32,4 +32,4 @@ Tenha os olhos bem abertos quanto a isto: enquanto estiver ativo, qualquer coisa
 
 A chave pública para todas as assinaturas de ISO e para o pacote do repositório do Omarchy é `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([verificar em openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). O pacote `omarchy/omarchy-keyring` também a contém e será utilizado para distribuir eventuais atualizações sem complicações.
 
-Pode encontrar a assinatura de qualquer versão ISO adicionando `.sig` ao seu URL, como `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Pode encontrar a assinatura de qualquer versão ISO adicionando `.sig` ao seu URL, como `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

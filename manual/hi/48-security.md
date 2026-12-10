@@ -32,4 +32,4 @@ Omarchy के settings package को update या remove करने से 
 
 सभी ISO signatures और Omarchy repo package के लिए public key `40DFB630FF42BCFFB047046CF0134EE680CAC571` है ([openpgp.org पर सत्यापित करें](https://keys.openpgp.org/search?q=pkgs%40omarchy.org))। `omarchy/omarchy-keyring` package में भी यह शामिल है और इसका उपयोग किसी भी संभावित updates को निर्बाध रूप से rollout करने के लिए किया जाएगा।
 
-आप किसी भी ISO release के लिए उसके URL में `.sig` जोड़कर signature पा सकते हैं, जैसे `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`।
+आप किसी भी ISO release के लिए उसके URL में `.sig` जोड़कर signature पा सकते हैं, जैसे `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`।

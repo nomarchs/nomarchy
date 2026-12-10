@@ -2,7 +2,7 @@
 
 Omarchy се инсталира помоћу ISO-а. Можете изабрати између инсталације на цео диск, која преузима цео диск, или инсталације у слободан простор, која смешта Omarchy у неалоцирани простор на диску — тако дуал-бутујете уз Windows или други OS (видети [инсталација за дуал-бут](50-dual-boot-install.md) — имајте на уму да ћете прво морати да искључите BitLocker у Windows-у). У оба случаја, инсталација подразумевано користи потпуно шифровање, а опција за цео диск ће обрисати изабрани диск, па обавезно направите резервну копију пре него што употребите постојећи!
 
-Прво [преузмите Omarchy ISO](https://github.com/nomarchs/nomarchy), ставите га на USB стик (користите [Rufus](https://rufus.ie/) на Windows-у, [balenaEtcher](https://etcher.balena.io/) на Mac-у или [caligula](https://github.com/ifd3f/caligula) на Linux-у) и покрените систем са стика.
+Прво [преузмите Omarchy ISO](https://iso.nomarchy.dev/), ставите га на USB стик (користите [Rufus](https://rufus.ie/) на Windows-у, [balenaEtcher](https://etcher.balena.io/) на Mac-у или [caligula](https://github.com/ifd3f/caligula) на Linux-у) и покрените систем са стика.
 
 _Морате искључити Secure Boot и/или TPM у BIOS-у. Морате их искључити да бисте могли да инсталирате Omarchy. То су Microsoft-ове безбедносне шеме намењене Windows-у и Linux дистрибуцијама повезаним са Microsoft-ом._
 

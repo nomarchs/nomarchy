@@ -32,4 +32,4 @@
 
 Το δημόσιο κλειδί για όλες τις υπογραφές ISO και το πακέτο του αποθετηρίου Omarchy είναι το `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([επαληθεύστε το στο openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Το πακέτο `omarchy/omarchy-keyring` το περιέχει επίσης και θα χρησιμοποιηθεί για την απρόσκοπτη διάθεση τυχόν πιθανών ενημερώσεων.
 
-Μπορείς να βρεις την υπογραφή για οποιαδήποτε έκδοση ISO προσθέτοντας `.sig` στο URL της, όπως `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Μπορείς να βρεις την υπογραφή για οποιαδήποτε έκδοση ISO προσθέτοντας `.sig` στο URL της, όπως `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

@@ -32,4 +32,4 @@ Raugies uz to skaidri: kamēr tā ir ieslēgta, viss, kas darbojas kā tavs liet
 
 Publiskā atslēga visiem ISO parakstiem un Omarchy repo pakotnei ir `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([pārbaudīt vietnē openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). `omarchy/omarchy-keyring` pakotne arī satur šo atslēgu un tiks izmantota, lai bez aizķeršanās ieviestu jebkādus iespējamos atjauninājumus.
 
-Tu vari atrast jebkura ISO laidiena parakstu, pievienojot tā URL `.sig`, piemēram, `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Tu vari atrast jebkura ISO laidiena parakstu, pievienojot tā URL `.sig`, piemēram, `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

@@ -2,7 +2,7 @@
 
 Omarchy s'instal·la amb una ISO. Pots triar entre una instal·lació en disc complet, que ocupa tot el disc, o una instal·lació en espai lliure, que posa Omarchy a l'espai no assignat d'un disc — així és com fas una arrencada dual al costat de Windows o d'un altre sistema operatiu (consulta [instal·lació amb arrencada dual](50-dual-boot-install.md) — tingues en compte que abans hauràs de desactivar BitLocker a Windows). Sigui com sigui, la instal·lació fa servir xifratge complet per defecte, i l'opció de disc complet esborrarà el disc seleccionat, així que assegura't de fer una còpia de seguretat abans de fer servir un disc existent!
 
-[Descarrega la ISO d'Omarchy](https://github.com/nomarchs/nomarchy) primer, posa-la en una memòria USB (fes servir [Rufus](https://rufus.ie/) a Windows, [balenaEtcher](https://etcher.balena.io/) a Mac, o [caligula](https://github.com/ifd3f/caligula) a Linux), i arrenca des de la memòria.
+[Descarrega la ISO d'Omarchy](https://iso.nomarchy.dev/) primer, posa-la en una memòria USB (fes servir [Rufus](https://rufus.ie/) a Windows, [balenaEtcher](https://etcher.balena.io/) a Mac, o [caligula](https://github.com/ifd3f/caligula) a Linux), i arrenca des de la memòria.
 
 _Has de desactivar Secure Boot i/o TPM a la BIOS. Has de desactivar-los per poder instal·lar Omarchy. Són esquemes de seguretat de Microsoft pensats per a Windows i per a distribucions de Linux afiliades a Microsoft._
 

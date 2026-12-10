@@ -32,4 +32,4 @@ Omarchy 對安全性極為認真。這應該是一個你可以在_現實世界_�
 
 所有 ISO 簽章與 Omarchy 套件庫套件所用的公開金鑰是 `40DFB630FF42BCFFB047046CF0134EE680CAC571`（[在 openpgp.org 上驗證](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)）。`omarchy/omarchy-keyring` 套件也包含這把金鑰，並將用於無縫推出任何可能的更新。
 
-你可以透過在任何 ISO 版本的 URL 後面加上 `.sig`，來找到它的簽章，例如 `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`。
+你可以透過在任何 ISO 版本的 URL 後面加上 `.sig`，來找到它的簽章，例如 `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`。

@@ -32,4 +32,4 @@
 
 المفتاح العام لجميع توقيعات ISO وحزمة مستودع Omarchy هو `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([تحقق على openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). تحتوي حزمة `omarchy/omarchy-keyring` على هذا أيضًا وسيتم استخدامها لطرح أي تحديثات محتملة بسلاسة.
 
-يمكنك العثور على توقيع أي إصدار ISO بإضافة `.sig` إلى عنوان URL الخاص به، مثل `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+يمكنك العثور على توقيع أي إصدار ISO بإضافة `.sig` إلى عنوان URL الخاص به، مثل `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

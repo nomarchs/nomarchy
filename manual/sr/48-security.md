@@ -32,4 +32,4 @@ Omarchy безбедност схвата изузетно озбиљно. Ов�
 
 Јавни кључ за све потписе ISO-а и Omarchy репозиторијума пакета је `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([провери на openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Пакет `omarchy/omarchy-keyring` такође га садржи и користиће се за беспрекорно увођење свих потенцијалних ажурирања.
 
-Потпис за било које ISO издање можеш да пронађеш додавањем `.sig` на његов URL, као `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Потпис за било које ISO издање можеш да пронађеш додавањем `.sig` на његов URL, као `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

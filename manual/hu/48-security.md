@@ -32,4 +32,4 @@ Légy tisztában ezzel: amíg be van kapcsolva, bármi, ami a felhasználódkén
 
 Az összes ISO-aláírás és az Omarchy tároló csomagjainak nyilvános kulcsa a `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([ellenőrzés az openpgp.org oldalon](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Az `omarchy/omarchy-keyring` csomag szintén tartalmazza ezt, és a lehetséges frissítések zökkenőmentes bevezetésére lesz használva.
 
-Bármely ISO-kiadás aláírását megtalálod, ha hozzáadod a `.sig` kiterjesztést az URL-jéhez, például: `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Bármely ISO-kiadás aláírását megtalálod, ha hozzáadod a `.sig` kiterjesztést az URL-jéhez, például: `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

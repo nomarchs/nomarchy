@@ -32,4 +32,4 @@ Fii lucid cu privire la asta: cât timp este activat, orice rulează sub utiliza
 
 Cheia publică pentru toate semnăturile ISO și pachetele din depozitul Omarchy este `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([verifică pe openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Pachetul `omarchy/omarchy-keyring` o conține, de asemenea, și va fi folosit pentru a distribui fără probleme orice posibile actualizări.
 
-Poți găsi semnătura pentru orice versiune ISO adăugând `.sig` la URL-ul ei, cum ar fi `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Poți găsi semnătura pentru orice versiune ISO adăugând `.sig` la URL-ul ei, cum ar fi `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

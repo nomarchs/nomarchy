@@ -32,4 +32,4 @@ Omarchy ให้ความสำคัญกับความปลอดภ
 
 คีย์สาธารณะสำหรับลายเซ็น ISO ทั้งหมดและแพ็กเกจ repo ของ Omarchy คือ `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([ตรวจสอบที่ openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)) แพ็กเกจ `omarchy/omarchy-keyring` ก็มีคีย์นี้เช่นกัน และจะถูกใช้เพื่อส่งมอบอัปเดตใด ๆ ที่อาจเกิดขึ้นได้อย่างราบรื่น
 
-คุณสามารถค้นหาลายเซ็นสำหรับ ISO รีลีสใด ๆ ได้โดยการเติม `.sig` ต่อท้าย URL ของมัน เช่น `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`
+คุณสามารถค้นหาลายเซ็นสำหรับ ISO รีลีสใด ๆ ได้โดยการเติม `.sig` ต่อท้าย URL ของมัน เช่น `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`

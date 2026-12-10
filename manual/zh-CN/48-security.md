@@ -32,4 +32,4 @@ Omarchy 极其重视安全。这理应是一个你可以在_现实世界_中用�
 
 所有 ISO 签名和 Omarchy 仓库软件包的公钥是 `40DFB630FF42BCFFB047046CF0134EE680CAC571`（[在 openpgp.org 上验证](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)）。`omarchy/omarchy-keyring` 软件包也包含此密钥，并将用于无缝推出任何潜在的更新。
 
-你可以通过在其 URL 后添加 `.sig` 来找到任何 ISO 版本的签名，例如 `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`。
+你可以通过在其 URL 后添加 `.sig` 来找到任何 ISO 版本的签名，例如 `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`。

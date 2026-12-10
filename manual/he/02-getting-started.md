@@ -2,7 +2,7 @@
 
 Omarchy מותקנת באמצעות ISO. אפשר לבחור בין התקנה על כל הדיסק, שמשתלטת על כל הכונן, לבין התקנה בשטח הפנוי, שמתקינה את Omarchy בשטח הלא מוקצה בכונן — כך מתבצע dual boot לצד Windows או מערכת הפעלה אחרת (ראו [התקנת dual-boot](50-dual-boot-install.md) — שימו לב שצריך לכבות קודם את BitLocker ב-Windows). בכל מקרה, ההתקנה משתמשת כברירת מחדל בהצפנה מלאה, ואפשרות ההתקנה על כל הדיסק תמחק את הכונן שנבחר, אז הקפידו לגבות לפני שאתם משתמשים בכונן קיים!
 
-[הורידו את ה-ISO של Omarchy](https://github.com/nomarchs/nomarchy) תחילה, שימו אותו על כונן USB (השתמשו ב-[Rufus](https://rufus.ie/) ב-Windows, ב-[balenaEtcher](https://etcher.balena.io/) ב-Mac, או ב-[caligula](https://github.com/ifd3f/caligula) ב-Linux), ואתחלו מהכונן.
+[הורידו את ה-ISO של Omarchy](https://iso.nomarchy.dev/) תחילה, שימו אותו על כונן USB (השתמשו ב-[Rufus](https://rufus.ie/) ב-Windows, ב-[balenaEtcher](https://etcher.balena.io/) ב-Mac, או ב-[caligula](https://github.com/ifd3f/caligula) ב-Linux), ואתחלו מהכונן.
 
 _עליכם לכבות את Secure Boot ו/או את TPM ב-BIOS. חובה לכבות אותם כדי שתוכלו להתקין את Omarchy. אלה מנגנוני אבטחה של Microsoft שמיועדים ל-Windows ולהפצות Linux המקושרות ל-Microsoft._
 

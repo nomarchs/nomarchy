@@ -2,7 +2,7 @@
 
 Az Omarchy egy ISO segítségével telepíthető. Választhatsz a teljes lemezes telepítés, amely átveszi az egész meghajtót, vagy a szabad helyre történő telepítés között, amely az Omarchy-t a meghajtón lévő lefoglalatlan helyre teszi — így tudsz dual bootolni Windows vagy egy másik OS mellett (lásd [dual-boot telepítés](50-dual-boot-install.md) — vedd figyelembe, hogy először ki kell kapcsolnod a BitLockert a Windowsban). Akárhogy is, a telepítés alapértelmezetten teljes titkosítást használ, és a teljes lemezes opció törölni fogja a kiválasztott meghajtót, úgyhogy mindenképpen készíts biztonsági másolatot, mielőtt egy meglévőt használnál!
 
-Először [töltsd le az Omarchy ISO-t](https://github.com/nomarchs/nomarchy), tedd rá egy USB-meghajtóra (használd a [Rufus](https://rufus.ie/) programot Windowson, a [balenaEtcher](https://etcher.balena.io/) programot Macen, vagy a [caligula](https://github.com/ifd3f/caligula) programot Linuxon), és bootolj a meghajtóról.
+Először [töltsd le az Omarchy ISO-t](https://iso.nomarchy.dev/), tedd rá egy USB-meghajtóra (használd a [Rufus](https://rufus.ie/) programot Windowson, a [balenaEtcher](https://etcher.balena.io/) programot Macen, vagy a [caligula](https://github.com/ifd3f/caligula) programot Linuxon), és bootolj a meghajtóról.
 
 _Ki kell kapcsolnod a Secure Bootot és/vagy a TPM-et a BIOS-ban. Ki kell kapcsolnod ezeket ahhoz, hogy telepíteni tudd az Omarchy-t. Ezek Microsoft biztonsági sémák, amelyek a Windowshoz és a Microsofthoz kapcsolódó Linux disztribúciókhoz készültek._
 

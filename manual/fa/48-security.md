@@ -32,4 +32,4 @@ Omarchy امنیت را فوق‌العاده جدی می‌گیرد. قرار �
 
 کلید عمومی برای همهٔ امضاهای ISO و بستهٔ مخزن Omarchy برابر است با `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([تأیید در openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). بستهٔ `omarchy/omarchy-keyring` نیز این کلید را در خود دارد و برای انتشار یکپارچهٔ هر به‌روزرسانی احتمالی استفاده خواهد شد.
 
-می‌توانید امضای هر نسخهٔ ISO را با افزودن `.sig` به URL آن پیدا کنید، مانند `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+می‌توانید امضای هر نسخهٔ ISO را با افزودن `.sig` به URL آن پیدا کنید، مانند `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

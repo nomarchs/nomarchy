@@ -32,4 +32,4 @@ Maging malinaw ang paningin mo rito: habang naka-on ito, anumang tumatakbo bilan
 
 Ang public key para sa lahat ng ISO signature at Omarchy repo package ay `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([beripikahin sa openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Nilalaman din ito ng package na `omarchy/omarchy-keyring` at gagamitin ito para maayos na mai-rollout ang anumang potensyal na mga update.
 
-Mahahanap mo ang signature para sa anumang ISO release sa pamamagitan ng pagdagdag ng `.sig` sa URL nito, tulad ng `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Mahahanap mo ang signature para sa anumang ISO release sa pamamagitan ng pagdagdag ng `.sig` sa URL nito, tulad ng `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.
