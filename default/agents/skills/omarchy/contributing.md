@@ -25,9 +25,8 @@ omarchy version
 # Generate the diagnostic log (also written to /tmp/omarchy-debug.log)
 omarchy debug --no-sudo --print
 
-# Interactive variant: `omarchy debug` offers to upload the log to
-# logs.omarchy.org (expires after 24h) and prints a shareable URL to
-# include in the issue.
+# Interactive variant: `omarchy debug` views the log or saves it as
+# ./omarchy-debug.log. Nothing is uploaded; attach the file to the issue.
 ```
 
 **Capture the problem on screen.** A screenshot or short recording of the bug
