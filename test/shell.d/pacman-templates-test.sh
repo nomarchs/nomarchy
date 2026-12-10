@@ -53,7 +53,9 @@ for platform in $platforms; do
       fail "$platform has a $channel template and mirrorlist"
     list=$(repos "$templates" "$channel") || fail "$platform $channel: pacman reads the template"
     case $platform in
-      x86) expected="omarchy core extra multilib " ;;
+      # x86 edge takes Arch's repositories first; stable and rc follow once
+      # they exist for Nomarchy.
+      x86) if [[ $channel == "edge" ]]; then expected="core extra multilib omarchy "; else expected="omarchy core extra multilib "; fi ;;
       aarch64) expected="omarchy core extra alarm " ;;
       aarch64-apple) expected="omarchy asahi-alarm core extra alarm " ;;
     esac

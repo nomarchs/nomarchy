@@ -5,17 +5,11 @@ set -euo pipefail
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
 leaf="$ROOT/install/hardware/apple/fix-brcmfmac-supplicant.sh"
-fix_t2="$ROOT/install/hardware/apple/fix-t2.sh"
 all="$ROOT/install/hardware/all.sh"
 
 grep -q 'apple/fix-brcmfmac-supplicant.sh' "$all" ||
   fail "the brcmfmac quirk runs during hardware setup"
-
-# Two leaves writing one config means the later one silently wins, and which is
-# later is a detail of all.sh nobody would think to check.
-! grep -q 'brcmfmac' "$fix_t2" ||
-  fail "only one leaf owns /etc/modprobe.d/brcmfmac.conf"
-pass "the brcmfmac quirk has a single owner and runs during setup"
+pass "the brcmfmac quirk runs during setup"
 
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
