@@ -36,8 +36,8 @@ chmod +x "$failing_bin/omarchy-hw-platform"
 ! PATH="$failing_bin:$ROOT/bin:$PATH" omarchy-pkg-defaults >/dev/null 2>&1 || fail "a platform the detector cannot tell is refused"
 pass "an unknown or undetectable platform is refused"
 
-# omarchy-reinstall-pkgs refreshes the default channel explicitly, then
-# installs the default set; a failed refresh stops the reinstall.
+# omarchy-reinstall-pkgs restores the default repositories, then installs the
+# default set; a failed refresh stops the reinstall.
 mkdir -p "$work/stubs"
 cat >"$work/stubs/omarchy-update-pacman" <<'SH'
 #!/bin/bash
@@ -56,15 +56,15 @@ reinstall() {
   PATH="$work/stubs:$work/x86/bin:$ROOT/bin:$PATH" omarchy-reinstall-pkgs >"$work/reinstall.out" 2>&1
 }
 reinstall || fail "reinstall completes" "$(cat "$work/reinstall.out")"
-[[ $(head -n 1 "$STUB_LOG") == "refresh stable" ]] || fail "reinstall refreshes on stable" "$(cat "$STUB_LOG")"
+[[ $(head -n 1 "$STUB_LOG") == "refresh " ]] || fail "reinstall refreshes pacman" "$(cat "$STUB_LOG")"
 expected="-Syu --noconfirm --ask 4 --needed $(tr '\n' ' ' <"$work/x86.packages")"
 [[ $(tail -n 1 "$STUB_LOG") == "${expected% }" ]] || fail "reinstall installs the default set" "$(tail -n 1 "$STUB_LOG")"
-pass "omarchy-reinstall-pkgs refreshes the stable channel and installs the default set"
+pass "omarchy-reinstall-pkgs refreshes pacman and installs the default set"
 
 if REFRESH_FAILS=1 reinstall; then
   fail "reinstall stops when the refresh fails"
 fi
-[[ $(cat "$STUB_LOG") == "refresh stable" ]] || fail "reinstall runs nothing after a failed refresh" "$(cat "$STUB_LOG")"
+[[ $(cat "$STUB_LOG") == "refresh " ]] || fail "reinstall runs nothing after a failed refresh" "$(cat "$STUB_LOG")"
 pass "omarchy-reinstall-pkgs stops when the refresh fails"
 
 export STUB_LOG="$work/undetected.log"

@@ -1,20 +1,17 @@
 #!/bin/bash
 
-# omarchy:summary=Reinstall all default Omarchy packages from the stable channel
+# omarchy:summary=Reinstall all default Omarchy packages from the default repositories
 # omarchy:requires-sudo=true
 
 set -e
 
-# Reinstall all default Omarchy packages from the platform's default channel
-# (stable) and downgrade any packages that are too new.
+# Reinstall all default Omarchy packages from the default repositories and
+# downgrade any packages that are too new.
 
-# Set the package repository to the platform's default channel
-source "$OMARCHY_PATH/install/helpers/pacman.sh"
-platform=$(omarchy-hw-platform)
-channel=$(omarchy_pacman_default_channel "$platform")
-omarchy-refresh-pacman "$channel"
+# Restore the default repositories and mirrors
+omarchy-refresh-pacman
 
-# Downgrade any packages to that channel's setup
+# Downgrade any packages to those repositories' versions
 omarchy-update-pacman -Suu --noconfirm
 
 # Ensure this platform's default packages are installed

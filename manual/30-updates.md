@@ -10,9 +10,9 @@ When new releases are made, a circle arrow icon will appear to the right of your
 
 ### Channels
 
-There's one package channel, stable. Omarchy's own packages come from the `[nomarchy]` repository, and everything else straight from Arch Linux's mirrors, rolling, the same as on any Arch system. Arch's repositories come first, so a package Arch ships is always Arch's build. You get Arch updates as soon as they're available, so read what an update wants to change before you confirm it, and keep snapshots enabled so you can boot back into the state before an update if something breaks.
+There are two channels. On stable, the default, Omarchy's own packages come from the `[nomarchy]` repository, and everything else straight from Arch Linux's mirrors, rolling, the same as on any Arch system. Arch's repositories come first, so a package Arch ships is always Arch's build. You get Arch updates as soon as they're available, so read what an update wants to change before you confirm it, and keep snapshots enabled so you can boot back into the state before an update if something breaks.
 
-There's also the dev channel, which links Omarchy directly to a git checkout of [the source code](https://github.com/nomarchs/nomarchy) in `~/omarchy`. You should only use this channel if you're an experienced Linux user, working directly on Omarchy, and willing to tolerate breakage.
+The dev channel links Omarchy directly to a git checkout of [the source code](https://github.com/nomarchs/nomarchy) in `~/omarchy`, and updates pull that checkout. It uses the same repositories as stable and keeps the Omarchy packages installed. You should only use this channel if you're an experienced Linux user, working directly on Omarchy, and willing to tolerate breakage.
 
 You can switch between the two using _Update > Channel_ from the Omarchy menu (or `omarchy-channel-set` in the terminal).
 

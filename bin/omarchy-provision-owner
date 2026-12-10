@@ -834,7 +834,7 @@ configure_timezone() {
 # keeps the media's region.
 configure_region() {
   local defaults=${OMARCHY_FORM_DEFAULTS:-/etc/omarchy/form-defaults} marker=${OMARCHY_REGION_FILE:-/etc/omarchy/region}
-  local pacman_conf=${OMARCHY_PACMAN_CONF:-/etc/pacman.conf} key value fallback="" region current=global profile channel
+  local key value fallback="" region current=global profile
   [[ -r $defaults && -n ${timezone:-} ]] || return 0
   while IFS='=' read -r key value; do
     [[ $key == "REGION" ]] && fallback=$value
@@ -856,10 +856,9 @@ configure_region() {
   else
     printf '%s\n' "$region" >"$marker"
   fi
-  # Re-render pacman for the region with the channel this machine installed.
-  channel=$(sed -n 's|^Server = https://pkgs\.omarchy\.[a-z]*/\([a-z]*\)/.*|\1|p' "$pacman_conf" | head -1)
-  if [[ -n $channel && -x $OMARCHY_PATH/bin/omarchy-apply-pacman ]]; then
-    "$OMARCHY_PATH/bin/omarchy-apply-pacman" "$channel" "${OMARCHY_REGION_TARGET:-/}" 2>&1 || true
+  # Re-render pacman's mirrors for the region.
+  if [[ -x $OMARCHY_PATH/bin/omarchy-apply-pacman ]]; then
+    "$OMARCHY_PATH/bin/omarchy-apply-pacman" "${OMARCHY_REGION_TARGET:-/}" 2>&1 || true
   fi
 }
 

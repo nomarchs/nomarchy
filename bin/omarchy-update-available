@@ -20,15 +20,8 @@ if [[ $OMARCHY_PATH != "/usr/share/omarchy" ]]; then
   fi
 fi
 
-package=""
-if pacman -Qq omarchy-dev >/dev/null 2>&1; then
-  package=omarchy-dev
-elif pacman -Qq omarchy >/dev/null 2>&1; then
-  package=omarchy
-fi
-
-if [[ -n $package ]]; then
-  update=$(checkupdates --nocolor 2>/dev/null | awk -v package="$package" '$1 == package { print; exit }' || true)
+if pacman -Qq omarchy >/dev/null 2>&1; then
+  update=$(checkupdates --nocolor 2>/dev/null | awk '$1 == "omarchy" { print; exit }' || true)
 fi
 
 if [[ -n ${update:-} ]]; then

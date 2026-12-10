@@ -48,8 +48,9 @@ assert len(hooks) == 2, events
 assert events[hooks[0]] == 'step:omarchy-hook pre-refresh-pacman', events
 assert events[hooks[1]] == 'step:omarchy-hook post-update', events
 transaction = next(i for i, event in enumerate(events) if event.startswith('step:pacman '))
-# The package swap calls pacman itself, so an older release can't strand it.
-swap = next(i for i, event in enumerate(events) if event.startswith('sudo env OMARCHY_UPDATE_PACMAN=1 pacman -S --needed --noconfirm --ask 4 '))
+# Keeping the packages installed calls pacman itself, so an older release
+# can't strand it.
+swap = events.index('sudo env OMARCHY_UPDATE_PACMAN=1 pacman -S --needed --noconfirm omarchy omarchy-settings')
 auth = events.index('sudo true', swap)
 assert hooks[0] < transaction < swap < auth < hooks[1], events
 PY
@@ -65,21 +66,18 @@ for channel in stable dev; do
   pass "$channel runs the refresh hook before the transaction and hands off to one update authorization"
 done
 
-# x86 has a single channel: dev refreshes from the checkout's stable templates
-# and keeps the stable packages, since there are no -dev builds to swap to.
-grep -Eq "^step:cp $SUDO_TEST_HOME/omarchy/default/pacman/pacman-stable.conf [^ ]+/pacman.conf\$" "$SUDO_TEST_LOG" ||
-  fail "x86 dev renders the stable template" "$(<"$SUDO_TEST_LOG")"
-grep -Eq '^sudo env OMARCHY_UPDATE_PACMAN=1 pacman -S --needed --noconfirm --ask 4 omarchy omarchy-settings$' "$SUDO_TEST_LOG" ||
-  fail "x86 dev keeps omarchy and omarchy-settings" "$(<"$SUDO_TEST_LOG")"
-pass "x86 dev uses the stable repositories and packages"
+# Dev refreshes from the linked checkout's own templates and keeps the
+# packaged Omarchy installed.
+grep -Eq "^step:cp $SUDO_TEST_HOME/omarchy/default/pacman/pacman.conf [^ ]+/pacman.conf\$" "$SUDO_TEST_LOG" ||
+  fail "dev renders the checkout's template" "$(<"$SUDO_TEST_LOG")"
+pass "dev refreshes from the checkout's templates"
 
-for channel in rc edge; do
+for channel in rc edge ""; do
   reset_boundary
-  if run_channel "$channel"; then fail "x86 accepted $channel"; fi
-  if grep -Eq '^step:|^sudo ' "$SUDO_TEST_LOG"; then fail "x86 $channel was refused before any change" "$(<"$SUDO_TEST_LOG")"; fi
-  grep -q "Omarchy has no $channel channel for x86" "$boundary_tmp/output" || fail "x86 $channel: the refusal says why" "$(<"$boundary_tmp/output")"
+  if run_channel $channel; then fail "accepted '$channel'"; fi
+  if grep -Eq '^step:|^sudo ' "$SUDO_TEST_LOG"; then fail "'$channel' was refused before any change" "$(<"$SUDO_TEST_LOG")"; fi
 done
-pass "x86 refuses rc and edge before any change"
+pass "rc, edge or no channel is refused before any change"
 
 reset_boundary
 required="$SUDO_TEST_HOME/omarchy/bin/omarchy-refresh-pacman"
@@ -91,22 +89,6 @@ fi
 grep -q 'Update the checkout before switching to dev' "$boundary_tmp/output" || fail "stale checkout rejection lacks recovery guidance"
 mv "$boundary_tmp/saved-required" "$required"
 pass "a stale dev checkout is rejected before linking or privileged work"
-
-checkout="$SUDO_TEST_HOME/omarchy"
-
-# The checkout's own refresh copies its own templates, so one without them for
-# this platform is refused before linking.
-template=$checkout/default/pacman/mirrorlist-stable
-mv "$template" "$boundary_tmp/saved-template"
-reset_boundary
-if run_channel dev; then fail "a dev checkout without its templates was accepted"; fi
-mv "$boundary_tmp/saved-template" "$template"
-if grep -Eq '^step:omarchy-(dev-link|state)|^step:pacman|^sudo ' "$SUDO_TEST_LOG"; then
-  fail "a dev checkout without its templates changed the system before rejection" "$(<"$SUDO_TEST_LOG")"
-fi
-grep -q "Update the checkout before switching to dev; it has no stable templates for x86" "$boundary_tmp/output" ||
-  fail "the rejection names the missing templates" "$(<"$boundary_tmp/output")"
-pass "a dev checkout without its templates for the platform is rejected before linking"
 
 reset_boundary
 OMARCHY_PATH="$SUDO_TEST_HOME/omarchy" run_channel stable || fail "leaving dev failed" "$(<"$boundary_tmp/output")"

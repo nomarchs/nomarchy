@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # omarchy:summary=Set the Omarchy package channel.
-# omarchy:args=<stable|rc|edge|dev>
+# omarchy:args=<stable|dev>
 # omarchy:requires-sudo=true
 
 set -euo pipefail
@@ -11,7 +11,7 @@ trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-usage() { echo "Usage: omarchy-channel-set [stable|rc|edge|dev]"; }
+usage() { echo "Usage: omarchy-channel-set <stable|dev>"; }
 fail() { echo "Error: $*" >&2; exit 1; }
 
 confirm_dev() {
@@ -46,13 +46,12 @@ validate_dev_region() {
   [[ $region == "global" ]] && return 0
 
   # The refresh after linking needs a runnable helper and the fragment, not
-  # just a directory with the region's name. Regions carry x86 mirrors only,
-  # and x86 has the stable channel alone.
-  local profile="$checkout/default/regions/$region/pacman" supported=true
+  # just a directory with the region's name.
+  local supported=true
   [[ -x $checkout/bin/omarchy-apply-pacman ]] || supported=false
-  [[ -r $profile/mirrorlist-stable.prepend ]] || supported=false
+  [[ -r $checkout/default/regions/$region/pacman/mirrorlist.prepend ]] || supported=false
   if ! $supported; then
-    fail "$checkout does not support the '$region' region, so switching would drop its package repositories. Check out a branch with default/regions/$region, or remove $region_file to use global defaults."
+    fail "$checkout does not support the '$region' region, so switching would drop its package repositories. Update the checkout to one with default/regions/$region/pacman/mirrorlist.prepend, or remove $region_file to use global defaults."
   fi
 }
 
@@ -71,12 +70,6 @@ link_dev_checkout() {
     fi
   done
 
-  # The checkout's own channel refresh runs next, from its own templates.
-  if [[ ! -f $checkout/${templates#"$OMARCHY_PATH"/}/pacman-$pacman_channel.conf ||
-    ! -f $checkout/${templates#"$OMARCHY_PATH"/}/mirrorlist-$pacman_channel ]]; then
-    fail "Update the checkout before switching to dev; it has no $pacman_channel templates for $platform."
-  fi
-
   omarchy-dev-link "$checkout" --no-reboot
 }
 
@@ -87,43 +80,13 @@ channel="$1"
 leaving_dev=0
 
 case "$channel" in
-  stable)
-    pacman_channel=stable
-    packages=(omarchy omarchy-settings)
-    ;;
-  rc)
-    pacman_channel=rc
-    packages=(omarchy omarchy-settings)
-    ;;
-  edge)
-    pacman_channel=edge
-    packages=(omarchy-dev omarchy-settings-dev)
-    ;;
-  dev)
-    pacman_channel=dev
-    ;;
+  stable | dev) ;;
   *)
     echo "Unknown channel: $channel" >&2
     usage >&2
     exit 1
     ;;
 esac
-
-# A channel this machine's platform has no templates for is refused before
-# anything changes (install/helpers/pacman.sh).
-source "$OMARCHY_PATH/install/helpers/pacman.sh"
-platform=$(omarchy-hw-platform) || fail "Cannot tell this machine's platform; nothing changed."
-templates=$(omarchy_pacman_templates "$platform") || exit 1
-if [[ $channel == "dev" ]]; then
-  pacman_channel=$(omarchy_pacman_dev_channel "$platform") || exit 1
-  if [[ $pacman_channel == "edge" ]]; then
-    packages=(omarchy-dev omarchy-settings-dev)
-  else
-    packages=(omarchy omarchy-settings)
-  fi
-fi
-[[ -f $templates/pacman-$pacman_channel.conf && -f $templates/mirrorlist-$pacman_channel ]] ||
-  fail "Omarchy has no $pacman_channel channel for $platform; nothing changed."
 
 if [[ $channel == "dev" ]]; then
   confirm_dev || { echo "Cancelled."; exit 0; }
@@ -146,11 +109,13 @@ if [[ -n $dev_checkout ]]; then
   omarchy-state set reboot-required
 fi
 
-omarchy-refresh-pacman "$pacman_channel"
-# The refresh can have installed an older release without this tree's helpers,
-# so the swap calls pacman itself. --ask 4 accepts omarchy <-> omarchy-dev
-# replacement prompts without file overwrites.
-sudo env OMARCHY_UPDATE_PACMAN=1 pacman -S --needed --noconfirm --ask 4 "${packages[@]}"
+# Both channels use the same repositories, so the refresh takes no channel.
+# Linked, it runs from the checkout, with the checkout's templates.
+omarchy-refresh-pacman
+# Both channels keep the packaged Omarchy installed. The refresh can have
+# installed an older release without this tree's helpers, so this calls pacman
+# itself.
+sudo env OMARCHY_UPDATE_PACMAN=1 pacman -S --needed --noconfirm omarchy omarchy-settings
 
 if [[ -z $dev_checkout ]]; then
   omarchy-dev-unlink --no-reboot

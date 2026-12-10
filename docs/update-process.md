@@ -151,7 +151,7 @@ Important behavior:
 - Sudo behaves as it does everywhere else: one password is good for 10 minutes in the same terminal (`etc/sudoers.d/omarchy-sudo-timeout`), and no Omarchy command invalidates it. The update asks once right after confirmation (it runs inside `script`'s own pseudo-terminal, so a password typed in the calling terminal does not carry in), then a background keepalive refreshes the timestamp every minute so long downloads, migrations, hooks, AUR builds, and mise never outlast it. Every step shares that authorization, and the keepalive stops after the boot check. The authorization runs a command rather than `sudo -v`, so passwordless sudo still needs no prompt. Stay-awake reuses a cached authorization non-interactively when it has no terminal, rather than asking through polkit.
 - AUR packages build against the upgraded system, so they run after it, under the same authorization as everything else.
 - Sleep inhibition authenticates before detaching, drops the held command back to the caller, and closes both update lock descriptors before the persistent process starts. Cleanup accepts only caller-owned, mode-0600, single-link state and revalidates the recorded PID, process start time, owner, and random token immediately before every signal.
-- Channel switching swaps the `omarchy`/`omarchy-dev` pair with a direct `pacman -S`, since the refresh before it can already have installed an older release without this tree's helpers, then hands off to the destination's own `omarchy update`.
+- Channel switching makes sure `omarchy` and `omarchy-settings` are installed with a direct `pacman -S`, since the refresh before it can already have installed an older release without this tree's helpers, then hands off to the destination's own `omarchy update`.
 - `-y` exports `OMARCHY_UPDATE_UNATTENDED=1` and suppresses Omarchy confirmation prompts. Conflict handoff reports and skips instead of blocking. Orphan packages are automatically removed during every update. Privileged commands still require the one sudo authorization.
 - The free-space requirement uses a 10 GiB threshold and stops the update before
   confirmation when it is not met. If free space cannot be determined, the
@@ -242,8 +242,7 @@ omarchy-update-available
 `omarchy-update-available` checks the active Omarchy sources for updates:
 
 - new upstream commits for the active dev-linked checkout
-- `omarchy-dev`, when installed
-- otherwise `omarchy`, when installed
+- `omarchy`, when installed
 
 The dev check fetches the checkout's configured upstream before comparing it
 with `HEAD`. A failed fetch is quiet and falls back to the existing remote-
@@ -259,24 +258,16 @@ update icon launches `omarchy-update` in a floating terminal.
 
 ## Channels and versions
 
-x86_64 has a single package channel, `stable`: Nomarchy's `[nomarchy]` repository (`pkgs1.nomarchy.dev`, then `pkgs2.nomarchy.dev`) after Arch's `core`, `extra` and `multilib` from Arch's own rolling mirrors, so an Arch package always wins over one of the same name in `[nomarchy]`. It carries `omarchy` and `omarchy-settings`; there are no `-dev` builds, and no `rc` or `edge` channel. `dev` links a checkout and uses the stable repositories and packages (`omarchy_pacman_dev_channel`).
+There are two channels, and both use the same repositories: Nomarchy's `[nomarchy]` repository (`pkgs1.nomarchy.dev`, then `pkgs2.nomarchy.dev`) after Arch's `core`, `extra` and `multilib` from Arch's own rolling mirrors, so an Arch package always wins over one of the same name in `[nomarchy]`. `[nomarchy]` carries `omarchy` and `omarchy-settings`; there are no `-dev` builds.
 
-Updates install whatever the active channel points at. `omarchy-channel-set
-<stable|rc|edge|dev>` switches channels: the three package channels select
-which pacman repo the mirrorlist points at (and swap between the `omarchy` and
-`omarchy-dev` packages through a guard-allowed pacman run), while `dev` links
-the runtime to a git checkout via the dev-link mechanism, after which
-`omarchy update` fast-forwards that checkout instead of upgrading a package.
-The refresh before that swap ignores `omarchy-dev` and `omarchy-settings-dev` on stable and rc, so an old build of them still listed in those repositories can't replace an edge machine's tree before the swap installs the release.
-Channel switching runs the `pre-refresh-pacman` hook once, during its refresh
-step, after the package config is re-synced and before the refresh transaction. It does not run if the switch fails earlier.
+- `stable` runs the packaged runtime in `/usr/share/omarchy`.
+- `dev` links the runtime to a git checkout of `github.com/nomarchs/nomarchy` in `~/omarchy` via the dev-link mechanism, after which `omarchy update` fast-forwards that checkout as well as upgrading packages. `omarchy` and `omarchy-settings` stay installed.
 
-The stable channel is a pacman.conf and mirrorlist, `default/pacman/pacman-stable.conf` and `mirrorlist-stable`, which a channel change or install finalization copies into place whole (`install/helpers/pacman.sh`); a channel change backs up the old pair first. A channel change refuses a channel without both files before anything changes. `omarchy-reinstall-pkgs` resets to the default channel (`omarchy_pacman_default_channel`: stable) and installs the default packages; install finalization does the same when the install's channel has no templates.
+`omarchy-channel-set <stable|dev>` switches. Both directions refresh pacman (`omarchy-refresh-pacman`), install `omarchy` and `omarchy-settings` if missing through a guard-allowed pacman run, and hand off to `omarchy update`. Switching to `dev` asks first, clones the checkout if it is missing, and refuses before linking or touching pacman when the path is occupied by something else, the checkout lacks `bin/omarchy-update` or `bin/omarchy-refresh-pacman`, or the machine has a region (see [regions](regions.md)) the checkout can't render. The refresh then runs from the checkout, with its templates. Switching to `stable` unlinks a checkout. Channel switching runs the `pre-refresh-pacman` hook once, during its refresh step, after the package config is re-synced and before the refresh transaction. It does not run if the switch fails earlier.
 
-There is no version file at runtime. `omarchy-version` derives the version from
-`pacman -Q` on whichever package is installed, or reports `dev (<hash>)` for a
-linked checkout, and `omarchy-version-channel` sniffs the mirrorlist and
-pacman.conf to answer which channel is active.
+The repositories are a pacman.conf and mirrorlist, `default/pacman/pacman.conf` and `default/pacman/mirrorlist`, which `omarchy-apply-pacman` (with this machine's regional mirrors ahead of the mirrorlist) copies into place whole at install finalization, `omarchy-refresh-pacman`, a channel change and `omarchy-reinstall-pkgs`; a refresh backs up the old pair first. `omarchy-refresh-pacman` takes no channel; it still accepts a leftover `stable` argument, which older callers pass, and refuses any other argument before anything changes.
+
+There is no version file at runtime. `omarchy-version` derives the version from `pacman -Q omarchy`, or reports `dev (<hash>)` for a linked checkout. `omarchy-channel-current` prints `dev` for a linked checkout (an unset `OMARCHY_PATH`, as over plain SSH, counts as the package path), `stable` when `omarchy` is installed, and `unknown` otherwise; `omarchy-version-channel`, which fastfetch calls, prints the same.
 
 ## Update-related binaries
 

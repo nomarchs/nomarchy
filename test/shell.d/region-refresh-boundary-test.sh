@@ -6,8 +6,8 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 source "$SHELL_TEST_DIR/fixtures/sudo-boundary-test.sh"
 copy_boundary_file bin/omarchy-refresh-pacman
 copy_boundary_file bin/omarchy-apply-pacman
-for file in default/pacman/pacman-stable.conf default/pacman/mirrorlist-stable \
-  default/regions/cn/pacman/mirrorlist-stable.prepend; do
+for file in default/pacman/pacman.conf default/pacman/mirrorlist \
+  default/regions/cn/pacman/mirrorlist.prepend; do
   copy_boundary_file "$file"
 done
 
@@ -36,9 +36,9 @@ STUB
 chmod +x "$SUDO_TEST_ROOT/bin/cp"
 
 # Regional rendering must stay unprivileged: root only copies finished files,
-# exactly as the channel refresh did before regions existed.
+# exactly as the refresh did before regions existed.
 reset_boundary
-"$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" stable >"$boundary_tmp/output" 2>&1 || fail "refresh failed" "$(<"$boundary_tmp/output")"
+"$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" >"$boundary_tmp/output" 2>&1 || fail "refresh failed" "$(<"$boundary_tmp/output")"
 python3 - "$SUDO_TEST_LOG" "$SUDO_TEST_ROOT" <<'PY'
 import re
 import sys
@@ -57,8 +57,8 @@ assert not any(e.startswith('sudo ') and 'omarchy-apply-pacman' in e for e in ev
 transaction = next(i for i, e in enumerate(events) if e.startswith('step:pacman '))
 assert max(copies) < transaction, events
 PY
-cp "$ROOT/default/pacman/pacman-stable.conf" "$boundary_tmp/expected-pacman.conf"
-cat "$ROOT/default/regions/cn/pacman/mirrorlist-stable.prepend" "$ROOT/default/pacman/mirrorlist-stable" >"$boundary_tmp/expected-mirrorlist"
+cp "$ROOT/default/pacman/pacman.conf" "$boundary_tmp/expected-pacman.conf"
+cat "$ROOT/default/regions/cn/pacman/mirrorlist.prepend" "$ROOT/default/pacman/mirrorlist" >"$boundary_tmp/expected-mirrorlist"
 cmp -s "$boundary_tmp/expected-pacman.conf" "$SUDO_TEST_CAPTURE/etc/pacman.conf" ||
   fail "root installs the rendered China pacman.conf" "$(diff "$boundary_tmp/expected-pacman.conf" "$SUDO_TEST_CAPTURE/etc/pacman.conf" 2>&1)"
 cmp -s "$boundary_tmp/expected-mirrorlist" "$SUDO_TEST_CAPTURE/etc/pacman.d/mirrorlist" ||
@@ -67,10 +67,10 @@ pass "refresh renders regional config unprivileged and gives root only plain cop
 
 reset_boundary
 if "$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" dev >"$boundary_tmp/output" 2>&1; then
-  fail "refresh accepts an invalid channel"
+  fail "refresh accepts an invalid argument"
 fi
 if grep -Eq '^(sudo cp |step:pacman )' "$SUDO_TEST_LOG"; then
-  fail "invalid channel reached privileged work" "$(<"$SUDO_TEST_LOG")"
+  fail "invalid argument reached privileged work" "$(<"$SUDO_TEST_LOG")"
 fi
 pass "failed refresh does not proceed to privileged copies or a package update"
 
@@ -79,12 +79,12 @@ reset_boundary
 mv "$SUDO_TEST_ROOT/bin/omarchy-apply-pacman" "$boundary_tmp/omarchy-apply-pacman"
 cat >"$SUDO_TEST_ROOT/bin/omarchy-apply-pacman" <<'STUB'
 #!/bin/bash
-: >"$3/pacman.conf"
+: >"$2/pacman.conf"
 exit 1
 STUB
 chmod +x "$SUDO_TEST_ROOT/bin/omarchy-apply-pacman"
 mkdir -p "$boundary_tmp/scratch"
-if TMPDIR="$boundary_tmp/scratch" "$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" stable >"$boundary_tmp/output" 2>&1; then
+if TMPDIR="$boundary_tmp/scratch" "$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" >"$boundary_tmp/output" 2>&1; then
   fail "refresh succeeds after a failed render"
 fi
 mv "$boundary_tmp/omarchy-apply-pacman" "$SUDO_TEST_ROOT/bin/omarchy-apply-pacman"

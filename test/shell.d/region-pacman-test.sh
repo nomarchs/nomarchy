@@ -8,41 +8,32 @@ trap 'rm -rf "$scratch"' EXIT
 export TARGET_ROOT="$scratch/target root"
 mkdir -p "$TARGET_ROOT/etc/omarchy"
 
-# The platform is pinned, so no test reads the host's hardware.
-mkdir -p "$scratch/bin"
-printf '#!/bin/bash\necho x86\n' > "$scratch/bin/omarchy-hw-platform"
-chmod +x "$scratch/bin/omarchy-hw-platform"
-export PATH="$scratch/bin:$PATH"
-fixture_root() {
-  mkdir -p "$1/install/helpers"
-  cp "$ROOT/install/helpers/pacman.sh" "$1/install/helpers/"
-}
 export OMARCHY_PATH="$scratch/root"
-fixture_root "$OMARCHY_PATH"
+mkdir -p "$OMARCHY_PATH"
 cp -a "$ROOT/default" "$OMARCHY_PATH/"
 
-apply() { "$ROOT/bin/omarchy-apply-pacman" "$1" "$TARGET_ROOT"; }
+apply() { "$ROOT/bin/omarchy-apply-pacman" "$TARGET_ROOT"; }
 
-apply stable
-cmp "$ROOT/default/pacman/pacman-stable.conf" "$TARGET_ROOT/etc/pacman.conf"
-cmp "$ROOT/default/pacman/mirrorlist-stable" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
-pass "missing region preserves the global channel templates byte for byte"
+apply
+cmp "$ROOT/default/pacman/pacman.conf" "$TARGET_ROOT/etc/pacman.conf"
+cmp "$ROOT/default/pacman/mirrorlist" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
+pass "missing region preserves the global templates byte for byte"
 
 chmod 600 "$TARGET_ROOT/etc/pacman.conf"
-apply stable
+apply
 [[ $(stat -c %a "$TARGET_ROOT/etc/pacman.conf") == 600 ]] || fail "refresh keeps a customized pacman.conf mode"
 chmod 644 "$TARGET_ROOT/etc/pacman.conf"
 pass "refresh keeps existing config file modes"
 
 printf 'cn\n' > "$TARGET_ROOT/etc/omarchy/region"
-apply stable
-cat "$ROOT/default/regions/cn/pacman/mirrorlist-stable.prepend" "$ROOT/default/pacman/mirrorlist-stable" > "$scratch/expected.mirrors"
+apply
+cat "$ROOT/default/regions/cn/pacman/mirrorlist.prepend" "$ROOT/default/pacman/mirrorlist" > "$scratch/expected.mirrors"
 cmp "$scratch/expected.mirrors" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
 head -1 "$TARGET_ROOT/etc/pacman.d/mirrorlist" | grep -qxF 'Server = https://mirrors.tuna.tsinghua.edu.cn/archlinux/$repo/os/$arch' ||
   fail "China's Arch mirrors come first, with the variables left for pacman"
 # [nomarchy] has no China replica, so pacman.conf is the template's.
-cmp "$ROOT/default/pacman/pacman-stable.conf" "$TARGET_ROOT/etc/pacman.conf"
-apply stable
+cmp "$ROOT/default/pacman/pacman.conf" "$TARGET_ROOT/etc/pacman.conf"
+apply
 cmp "$TARGET_ROOT/etc/pacman.conf.bak" "$TARGET_ROOT/etc/pacman.conf"
 cmp "$TARGET_ROOT/etc/pacman.d/mirrorlist.bak" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
 pass "China puts its Arch mirrors first, keeps the global ones as fallback, leaves pacman.conf alone, and is idempotent"
@@ -51,7 +42,7 @@ cp "$TARGET_ROOT/etc/pacman.conf" "$scratch/before.conf"
 cp "$TARGET_ROOT/etc/pacman.d/mirrorlist" "$scratch/before.mirrors"
 for region in '' CN chn zz '../cn' '$(touch NEVER_EXECUTE)'; do
   printf '%s\n' "$region" > "$TARGET_ROOT/etc/omarchy/region"
-  if apply stable > "$scratch/error" 2>&1; then
+  if apply > "$scratch/error" 2>&1; then
     fail "invalid region accepted: $region"
   fi
   cmp "$scratch/before.conf" "$TARGET_ROOT/etc/pacman.conf"
@@ -60,13 +51,12 @@ done
 pass "unsupported and malformed regions fail before replacing either config"
 
 printf 'cn\n' > "$TARGET_ROOT/etc/omarchy/region"
-fixture_root "$scratch/incomplete"
 mkdir -p "$scratch/incomplete/default/regions/cn/pacman"
 cp -a "$ROOT/default/pacman" "$scratch/incomplete/default/"
-if OMARCHY_PATH="$scratch/incomplete" apply stable > "$scratch/error" 2>&1; then
+if OMARCHY_PATH="$scratch/incomplete" apply > "$scratch/error" 2>&1; then
   fail "incomplete region profile accepted"
 fi
-rg -q 'mirrorlist-stable.prepend' "$scratch/error" || fail "incomplete profile fails on the missing fragment" "$(<"$scratch/error")"
+rg -q 'mirrorlist.prepend' "$scratch/error" || fail "incomplete profile fails on the missing fragment" "$(<"$scratch/error")"
 cmp "$scratch/before.conf" "$TARGET_ROOT/etc/pacman.conf"
 cmp "$scratch/before.mirrors" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
 pass "missing fragment cannot leave a half-generated config"
@@ -75,21 +65,33 @@ pass "missing fragment cannot leave a half-generated config"
 # privileged path is covered in the sudo-boundary sandbox, never on the host.
 cp "$TARGET_ROOT/etc/pacman.conf" "$scratch/before.conf"
 mkdir -p "$scratch/rendered"
-"$ROOT/bin/omarchy-apply-pacman" --render stable "$scratch/rendered" "$TARGET_ROOT"
-cmp "$ROOT/default/pacman/pacman-stable.conf" "$scratch/rendered/pacman.conf"
+"$ROOT/bin/omarchy-apply-pacman" --render "$scratch/rendered" "$TARGET_ROOT"
+cmp "$ROOT/default/pacman/pacman.conf" "$scratch/rendered/pacman.conf"
 cmp "$scratch/expected.mirrors" "$scratch/rendered/mirrorlist" || fail "render puts the regional Arch mirrors first"
 cmp "$scratch/before.conf" "$TARGET_ROOT/etc/pacman.conf"
-pass "render builds the regional channel files without touching the target"
+pass "render builds the regional files without touching the target"
 
-if "$ROOT/bin/omarchy-apply-pacman" --render dev "$scratch/rendered" "$TARGET_ROOT" > "$scratch/error" 2>&1; then
-  fail "render accepts a nonexistent dev pacman template"
-fi
-pass "render rejects channels without pacman templates"
+# The channel word older callers passed first is no target root: taken for a
+# relative one, it would get a pacman.conf of its own.
+mkdir -p "$scratch/cwd"
+refused() {
+  if (cd "$scratch/cwd" && "$ROOT/bin/omarchy-apply-pacman" "$@") > "$scratch/error" 2>&1; then
+    fail "apply accepts '$*'"
+  fi
+  [[ -z $(ls -A "$scratch/cwd") ]] || fail "'$*' wrote into the working directory" "$(ls -AR "$scratch/cwd")"
+}
+refused rc
+refused edge
+refused stable "$TARGET_ROOT"
+refused --render stable "$scratch/rendered" "$TARGET_ROOT"
+refused --render "$scratch/rendered" relative
+cmp "$scratch/before.conf" "$TARGET_ROOT/etc/pacman.conf"
+pass "a channel word or a relative target root is refused before anything is written"
 
 printf 'global\n' > "$TARGET_ROOT/etc/omarchy/region"
-apply stable
-cmp "$ROOT/default/pacman/pacman-stable.conf" "$TARGET_ROOT/etc/pacman.conf"
-cmp "$ROOT/default/pacman/mirrorlist-stable" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
+apply
+cmp "$ROOT/default/pacman/pacman.conf" "$TARGET_ROOT/etc/pacman.conf"
+cmp "$ROOT/default/pacman/mirrorlist" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
 pass "users can opt out of regional repository defaults"
 
 # The shipped China profile is repository defaults only. Language, locale, and
@@ -101,7 +103,7 @@ from pathlib import Path
 region = Path(os.environ["ROOT"]) / "default/regions/cn"
 # Mirrors of Arch's repositories only: no new repository, so no new signing keys.
 for fragment in region.glob("pacman/*.prepend"):
-    assert fragment.name.startswith("mirrorlist-"), fragment.name
+    assert fragment.name == "mirrorlist.prepend", fragment.name
     for line in fragment.read_text().splitlines():
         assert line.startswith("Server = https://") and line.endswith("/archlinux/$repo/os/$arch"), (fragment.name, line)
 PY
