@@ -31,7 +31,7 @@ Text {
 }
 ```
 
-- When passing dynamic text to an Nomarchy-owned component whose internal `Text` format the plugin cannot set, neutralize markup in the plugin first with a helper of its own, and add a regression test; Nomarchy ships no such helper. Never edit the packaged component to add a plain-text option: that belongs in a pull request to Nomarchy.
+- When passing dynamic text to a Nomarchy-owned component whose internal `Text` format the plugin cannot set, neutralize markup in the plugin first with a helper of its own, and add a regression test; Nomarchy ships no such helper. Never edit the packaged component to add a plain-text option: that belongs in a pull request to Nomarchy.
 - Bound and validate downloaded data before displaying or saving it: limit response and collection sizes, string lengths, identifiers, and timestamps.
 - Keep network access explicit. Use fixed HTTPS sources, timeouts, response-size limits, and validation. For periodic background refreshes, disclose the behavior and let users enable or disable it. Never execute downloaded content or interpolate untrusted values into shell commands.
 - Add regression coverage for markup-shaped input and every shared tooltip or notification sink that receives dynamic text.

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# nomarchy:summary=First-boot worker that finishes an nomarchy-system-factory-reset reset
+# nomarchy:summary=First-boot worker that finishes a nomarchy-system-factory-reset reset
 # nomarchy:requires-sudo=true
 # nomarchy:hidden=true
 
@@ -74,7 +74,7 @@ recreate_subvolume() {
   btrfs subvolume create "$TOP_MNT/$name"
 }
 
-# Only for a reset staged by an Nomarchy that still had the degraded path: the
+# Only for a reset staged by a Nomarchy that still had the degraded path: the
 # current system was kept, so accounts and identity are scrubbed in place here
 # instead of arriving pre-scrubbed in the factory clone. Reachable when a
 # degraded reset was staged, the reboot deferred, and this worker updated in

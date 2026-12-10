@@ -1,6 +1,6 @@
 # Reporting Issues and Submitting PRs
 
-Read this when the user wants to report an Nomarchy bug, suggest a feature, or
+Read this when the user wants to report a Nomarchy bug, suggest a feature, or
 contribute a fix upstream.
 
 Nomarchy lives at https://github.com/nomarchs/nomarchy. Route requests to the

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# nomarchy:summary=Send an Nomarchy desktop notification
+# nomarchy:summary=Send a Nomarchy desktop notification
 # nomarchy:args=[--app-name <app-name>] [-g <glyph>] [-u <low|normal|critical>] [-i <icon>] [-t <ms>] [-r <id>] [-p] [--transient] [--image <path-or-uri>] <headline> [description] [--exec <program> [args...] | --action <label> <program> [words...]... [--with <args...>]]
 # nomarchy:examples=nomarchy notification send "Reminder" "5 minutes are up" -g 󰢌
 

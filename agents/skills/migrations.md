@@ -165,6 +165,6 @@ nomarchy-migrate
 
 Don't add a test for a migration under `test/`. It runs once per machine and is frozen once it ships, so the test stops guarding anything. If a migration needs logic worth testing, put that logic in a `bin/` command the migration calls and test the command. Tests of `nomarchy-migrate` and the login notifier stay.
 
-Do not add compatibility migrations for Nomarchy's old pre-4 installer layouts: Nomarchy is installed from its own ISO and never upgrades a script-installed Nomarchy.
+Do not add compatibility migrations for Omarchy's old pre-4 installer layouts: Nomarchy is installed from its own ISO and never upgrades a script-installed Omarchy.
 
 Clearing a privileged file that a retired installer left on disk is the exception, and belongs in a migration. Such a migration must name the defect it clears and match what the old installer actually produced before deleting it. Leave safe administrator-authored files alone; if one still contains the vulnerable privileged action, preserve it under an inactive name rather than discarding custom content or leaving the action executable. A user config that depends on the same retired compatibility path may be repaired in that migration when doing so eliminates an overlapping migration, but only by matching and replacing the exact legacy path while preserving the rest of the file.

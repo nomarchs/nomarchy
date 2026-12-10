@@ -44,7 +44,7 @@ for dir in bin root-bin; do
   cat > "$scratch/$dir/efibootmgr" <<'SH'
 #!/bin/bash
 printf 'BootCurrent: 0000\nBoot0000* Limine\tHD(1,GPT)/\\EFI\\limine\\limine_x64.efi\n'
-[[ ${DIRECT_BOOT:-0} == "0" ]] || printf 'Boot0001* Nomarchy\tHD(1,GPT)/\\EFI\\Linux\\nomarchy_linux-nomarchy.efi\n'
+[[ ${DIRECT_BOOT:-0} == "0" ]] || printf 'Boot0001* Nomarchy\tHD(1,GPT)/\\EFI\\Linux\\nomarchy_linux-omarchy.efi\n'
 SH
 done
 
@@ -100,7 +100,7 @@ as_root() {
 }
 
 reset_fixture
-[[ $("$command" list) == $'linux\nlinux-nomarchy\nlinux-nomarchy-bore-o3-exp' ]] || fail "list prints each installed kernel once"
+[[ $("$command" list) == $'linux\nlinux-omarchy\nlinux-omarchy-bore-o3-exp' ]] || fail "list prints each installed kernel once"
 [[ $("$command" get) == "linux-omarchy-bore-o3-exp" ]] || fail "get reads the central boot order"
 [[ $("$command") == "linux-omarchy-bore-o3-exp" ]] || fail "get is the default verb"
 printf '%s\n' 'BOOT_ORDER="linux, *" # stock kernel for now' >> "$NOMARCHY_KERNEL_LIMINE_CONF"

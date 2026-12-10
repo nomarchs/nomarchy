@@ -120,7 +120,7 @@ None of this fixes anything, and a mute offered in place of a fix that was withi
 reach is the wrong answer. For every program rather than one, the switch is
 _Trigger > Toggle > Crash Capture_.
 
-## If it is an Nomarchy bug
+## If it is a Nomarchy bug
 
 Most application crashes are upstream bugs in those applications, not Nomarchy's
 doing. In the minority of cases where the cause really does sit within Nomarchy's

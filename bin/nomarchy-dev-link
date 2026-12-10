@@ -85,7 +85,7 @@ target=$(realpath -e "$1" 2>/dev/null) || {
 
 for required in bin default shell; do
   if [[ ! -d $target/$required ]]; then
-    echo "Warning: $target/$required not found — does this look like an Nomarchy source checkout?" >&2
+    echo "Warning: $target/$required not found — does this look like a Nomarchy source checkout?" >&2
   fi
 done
 

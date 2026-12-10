@@ -64,7 +64,7 @@ pass "x86: browser installs run no hook, even with platform entrypoints on disk"
 # ── Steam ────────────────────────────────────────────────────────────────────
 
 run x86 "$ROOT/bin/nomarchy-install-gaming-steam" || fail "x86: Steam installs" "$(cat "$tmp/output")"
-[[ $(cat "$tmp/calls") == $'nomarchy-install-gaming-gpu-lib32 \nomarchy-pkg-add steam' ]] ||
+[[ $(cat "$tmp/calls") == $'nomarchy-install-gaming-gpu-lib32 \nnomarchy-pkg-add steam' ]] ||
   fail "x86: Steam installs as before" "$(cat "$tmp/calls")"
 run x86 "$ROOT/bin/nomarchy-remove-gaming-steam" || fail "x86: Steam is removed" "$(cat "$tmp/output")"
 [[ $(cat "$tmp/calls") == "nomarchy-pkg-drop steam" ]] || fail "x86: Steam is removed as before" "$(cat "$tmp/calls")"

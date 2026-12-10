@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# nomarchy:summary=Generate the system locale for an Nomarchy language
+# nomarchy:summary=Generate the system locale for a Nomarchy language
 # nomarchy:args=<code>
 # nomarchy:hidden=true
 

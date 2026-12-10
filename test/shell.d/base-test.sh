@@ -461,7 +461,7 @@ find_nomarchy_pkgs() {
   done
 
   [[ -z ${NOMARCHY_PKGS_PATH:-} ]] ||
-    fail "NOMARCHY_PKGS_PATH names an nomarchy-pkgs checkout" "no */PKGBUILD under $NOMARCHY_PKGS_PATH or its pkgbuilds/"
+    fail "NOMARCHY_PKGS_PATH names a nomarchy-pkgs checkout" "no */PKGBUILD under $NOMARCHY_PKGS_PATH or its pkgbuilds/"
   return 1
 }
 

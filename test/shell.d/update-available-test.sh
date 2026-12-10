@@ -15,7 +15,7 @@ cat >"$stub_bin/checkupdates" <<'SH'
 #!/bin/bash
 case "${TEST_CHECKUPDATES:-updates}" in
   updates)
-    printf 'linux 6.1-1 -> 6.1-2\nomarchy 4.0.0-1 -> 4.0.1-1\nomarchy-settings 4.0.0-1 -> 4.0.1-1\nomarchy-dev 4.1.0-1 -> 4.1.1-1\nomarchy-settings-dev 4.1.0-1 -> 4.1.1-1\n'
+    printf 'linux 6.1-1 -> 6.1-2\nnomarchy 4.0.0-1 -> 4.0.1-1\nnomarchy-settings 4.0.0-1 -> 4.0.1-1\nnomarchy-dev 4.1.0-1 -> 4.1.1-1\nnomarchy-settings-dev 4.1.0-1 -> 4.1.1-1\n'
     exit 0
     ;;
   none)

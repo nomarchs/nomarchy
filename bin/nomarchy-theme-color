@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# nomarchy:summary=Resolve semantic colors from an Nomarchy theme colors.toml
+# nomarchy:summary=Resolve semantic colors from a Nomarchy theme colors.toml
 # nomarchy:args=[--file <colors.toml>] (--all | --raw | <key> [fallback])
 # nomarchy:hidden=true
 

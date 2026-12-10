@@ -17,7 +17,7 @@ Nomarchy's sphere of control is roughly:
 - its install and migration scripts
 - how it packages and configures what it installs
 
-A crash in a program Nomarchy merely installs is **not** an Nomarchy bug unless
+A crash in a program Nomarchy merely installs is **not** a Nomarchy bug unless
 Nomarchy's own packaging or configuration is implicated.
 
 If it is not Nomarchy's, say so and stop. Suggesting the right upstream project is

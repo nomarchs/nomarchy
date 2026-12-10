@@ -35,7 +35,7 @@ done
 if [[ ! -f $CLAUDE_SOURCE_PATH ]]; then
   if (( CLAUDE_ACTIVATE == 1 )); then
     echo "Claude Code theme source missing: $CLAUDE_SOURCE_PATH" >&2
-    echo "Run nomarchy-theme-refresh after selecting an Nomarchy theme." >&2
+    echo "Run nomarchy-theme-refresh after selecting a Nomarchy theme." >&2
     exit 1
   fi
 

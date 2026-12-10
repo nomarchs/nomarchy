@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# nomarchy:summary=Preview an Nomarchy theme palette in the terminal
+# nomarchy:summary=Preview a Nomarchy theme palette in the terminal
 # nomarchy:args=[theme-name|theme-dir|colors.toml] [--no-color] [--no-osc|--osc]
 # nomarchy:examples=nomarchy dev theme-preview | nomarchy dev theme-preview tokyo-night | nomarchy dev theme-preview themes/gruvbox/colors.toml --no-color --no-osc
 

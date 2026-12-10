@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# nomarchy:summary=Print OSC sequences for an Nomarchy color theme
+# nomarchy:summary=Print OSC sequences for a Nomarchy color theme
 # nomarchy:hidden=true
 
 theme="${1:-$HOME/.local/state/nomarchy/current/theme/colors.toml}"

@@ -114,7 +114,7 @@ internal `nomarchy-dots-snapshot "<label>"`:
    make it reversible and we don't claim it does.
 5. **Timer**: an hourly-ish systemd user timer committing only if dirty, so
    hand edits are captured — without it, "restore my bindings from last week"
-   fails for any edit not followed by an Nomarchy operation.
+   fails for any edit not followed by a Nomarchy operation.
 
 `.bak` files **stay** in v1. They serve symlink users, they're documented
 (manual, agent skill, `refresh-config-test.sh` asserts them), and git history

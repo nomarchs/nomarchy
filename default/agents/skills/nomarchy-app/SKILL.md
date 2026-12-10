@@ -10,7 +10,7 @@ description: >
   app, qmake, app launcher entry, PKGBUILD for my app.
 ---
 
-# Building an Nomarchy App
+# Building a Nomarchy App
 
 Nomarchy's own apps are dead simple on purpose: one window, one job, driven
 from the keyboard, following the desktop theme, and installed like any other

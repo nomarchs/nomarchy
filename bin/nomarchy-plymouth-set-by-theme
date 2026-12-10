@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# nomarchy:summary=Set the Plymouth boot theme from an Nomarchy theme
+# nomarchy:summary=Set the Plymouth boot theme from a Nomarchy theme
 # nomarchy:args=<theme-name>
 # nomarchy:requires-sudo=true
 

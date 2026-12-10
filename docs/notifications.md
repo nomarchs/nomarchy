@@ -57,7 +57,7 @@ Icons are resolved in the shell, the way the dock resolves its own, by each card
 1. The sender's image: an in-memory `image-data` picture (`image://qsimage/…`), or a local file named by the `image-path` hint.
 2. The icon theme (`Quickshell.iconPath`): for a browser notification the site's own names first (`app.slack.com`, then `slack`), then the app's icon hint (or its `desktop-entry` hint), source and name. An icon of your own under one of those names in `~/.local/share/icons/hicolor/` is found here, unless the active theme has its own by that name.
 3. The icon of a desktop entry matching the hint, source or app (`DesktopEntries.heuristicLookup`); for a site, only the browser's, since a fuzzy match on a domain label would put Google Contacts on `mail.google.com`.
-4. The glyph an Nomarchy sender asked for, else the first letter of the source.
+4. The glyph a Nomarchy sender asked for, else the first letter of the source.
 
 An icon named `*-symbolic`, or a file under a `symbolic/` directory, is a one-colour mark and is tinted with the theme's text colour.
 
@@ -204,7 +204,7 @@ The `notifications` IPC target also answers `ping` (used by `nomarchy-notificati
 
 Everything goes through the same sender contract, so the pieces are small:
 
-- **Low battery** — `nomarchy-battery-low` sends a normal toast that expires after 30 seconds (paused, like any card, while the deck is open) and runs the `battery-low` hook. Not critical: a critical toast never expires and comes back on every shell start, so the warning would outlive the charger going in. As an `nomarchy-action` toast it still gets through Do Not Disturb.
+- **Low battery** — `nomarchy-battery-low` sends a normal toast that expires after 30 seconds (paused, like any card, while the deck is open) and runs the `battery-low` hook. Not critical: a critical toast never expires and comes back on every shell start, so the warning would outlive the charger going in. As a `nomarchy-action` toast it still gets through Do Not Disturb.
 - **Crash capture** — `nomarchy-crash-watch` follows the systemd-coredump
   journal stream and announces each crashed program (deduped per minute) as a
   critical toast whose click runs `nomarchy-agent-crash` (via `--exec`, so a

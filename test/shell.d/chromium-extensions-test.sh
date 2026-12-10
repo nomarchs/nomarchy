@@ -93,7 +93,7 @@ for template in "$ROOT"/default/chromium/native-messaging-hosts/*.json; do
     [[ -f $installed ]] || fail "a fresh install registers native host $host for $profile"
     path=$(jq -r .path "$installed")
     [[ $path == "$ROOT/bin/"* && -x $path ]] ||
-      fail "native host $host for $profile runs an Nomarchy host command" "path: $path"
+      fail "native host $host for $profile runs a Nomarchy host command" "path: $path"
     [[ $(jq -c .allowed_origins "$installed") == "$(jq -c .allowed_origins "$template")" ]] ||
       fail "native host $host for $profile admits the bundled extension"
   done

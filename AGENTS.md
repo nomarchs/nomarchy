@@ -100,7 +100,7 @@ Use these instead of raw shell commands:
 - `nomarchy-cmd-missing` / `nomarchy-cmd-present` - check for commands
 - `nomarchy-pkg-missing` / `nomarchy-pkg-present` - check for packages (don't use these if you can just use `nomarchy-pkg-add`/`nomarchy-pkg-drop`)
 - `nomarchy-pkg-add` - install packages from the configured pacman repos, Nomarchy's included
-- `nomarchy-pkg-aur-add` - install packages through yay, which takes them from the configured repos first and builds from the AUR otherwise; use it when an on-demand installer (an Install menu entry, an `nomarchy-install-*` command) adds a package that is not in Arch's official repos, so the package can move between `[nomarchy]` and the AUR without code changes
+- `nomarchy-pkg-aur-add` - install packages through yay, which takes them from the configured repos first and builds from the AUR otherwise; use it when an on-demand installer (an Install menu entry, a `nomarchy-install-*` command) adds a package that is not in Arch's official repos, so the package can move between `[nomarchy]` and the AUR without code changes
 - `nomarchy-pkg-drop` - remove packages; use this instead of raw `pacman -R*`
 - `nomarchy-notification-send` - send desktop notifications; do not call `notify-send` directly
 - `nomarchy-hw-asus-rog` - detect ASUS ROG hardware (and similar `hw-*` commands)

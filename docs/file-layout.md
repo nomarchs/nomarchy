@@ -223,7 +223,7 @@ Single source of truth for `NOMARCHY_PATH` and dev-link-aware `PATH`. It:
 - Sources `/etc/nomarchy.conf` (written by `nomarchy-dev-link`, reset to the
   package path by `nomarchy-dev-unlink`) if present; otherwise forces
   `NOMARCHY_PATH=/usr/share/nomarchy` so a stale inherited value can't survive
-  an `nomarchy-dev-unlink`.
+  a `nomarchy-dev-unlink`.
 - Prepends `$NOMARCHY_PATH/bin` to `PATH` **only when** `NOMARCHY_PATH` is
   not `/usr/share/nomarchy`. On a production install the binaries are
   already on `PATH` as `/usr/bin/nomarchy-*` via the `nomarchy` package.
