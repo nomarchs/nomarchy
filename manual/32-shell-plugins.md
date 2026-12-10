@@ -60,15 +60,15 @@ Removal disables the plugin first, then deletes it if it's a git checkout (the r
 
 ## Cloning a built-in to modify it
 
-This is my favorite part. If you want to change how a built-in widget behaves, don't edit the files under `$NOMARCHY_PATH` — those belong to the package and the next update will overwrite them. Clone it instead:
+This is the fun part. If you want to change how a built-in widget behaves, don't edit the files under `$NOMARCHY_PATH` — those belong to the package and the next update will overwrite them. Clone it instead:
 
 ```
 nomarchy plugin clone nomarchy.clock
 ```
 
-That copies the whole plugin into `~/.config/nomarchy/plugins/dhh.clock` (your username, not mine), renames it to "My Clock", enables it, and switches the shell over from the built-in to your copy — keeping an existing bar widget's position and settings. Add `--edit` to open the new directory in your `$EDITOR` right away, which is what the menu's _Setup > Plugins > Clone Plugin_ does for you.
+That copies the whole plugin into `~/.config/nomarchy/plugins/<username>.clock` (with your own username in front), renames it to "My Clock", enables it, and switches the shell over from the built-in to your copy — keeping an existing bar widget's position and settings. Add `--edit` to open the new directory in your `$EDITOR` right away, which is what the menu's _Setup > Plugins > Clone Plugin_ does for you.
 
-The username prefix keeps your clone's id yours, so sharing it doesn't collide with anyone else's. Calls made to the original built-in id get routed to your clone, so nothing that referred to `nomarchy.clock` needs updating. And if you make a mess of it, `nomarchy plugin remove dhh.clock` puts the built-in back.
+The username prefix keeps your clone's id yours, so sharing it doesn't collide with anyone else's. Calls made to the original built-in id get routed to your clone, so nothing that referred to `nomarchy.clock` needs updating. And if you make a mess of it, `nomarchy plugin remove <username>.clock` puts the built-in back.
 
 Saving a file anywhere under `~/.config/nomarchy/plugins/` reloads the plugin code automatically, so you can leave the editor open and watch your changes land.
 

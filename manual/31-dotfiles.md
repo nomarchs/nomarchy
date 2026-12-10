@@ -68,7 +68,7 @@ Desktop session exports belong in `~/.config/uwsm/env.d/`. These files run befor
 
 ### Changing internal Nomarchy files
 
-Look, this is your computer. You can do whatever you want with it, but I would advise against making changes to the files in `/usr/share/nomarchy` directly. They belong to the Nomarchy pacman package, so your changes will simply be overwritten on the next update. You're better off just overwriting any default values you don't like in the `~/.config/*` folder instead.
+Look, this is your computer. You can do whatever you want with it, but don't make changes to the files in `/usr/share/nomarchy` directly. They belong to the Nomarchy pacman package, so your changes will simply be overwritten on the next update. You're better off just overwriting any default values you don't like in the `~/.config/*` folder instead.
 
 You can change just about everything that way, like the default keybindings. Just edit `~/.config/hypr/bindings.lua` to, say, replace [Obsidian](https://obsidian.md/) with [Joplin](https://joplinapp.org/) (install with `nomarchy-pkg-add joplin-bin`):
 

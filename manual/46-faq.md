@@ -66,7 +66,7 @@ Omasnap creates its screenshot directory automatically. Create the screenrecordi
 
 ### How do I get the speakers + webcam working on my Apple Studio Display?
 
-You'd think that it should all work just plugging in USB C, but unfortunately that isn't the case. The solution I've found to make it work reliably is using [the WJESOG DisplayPort + USB-A => USB-C cable](https://www.amazon.com/WJESOG-DisplayPort-Adapter-Converter-Thunderbolt/dp/B0BNX7MS6N/). Then speakers and webcam work like a charm.
+You'd think that it should all work just plugging in USB C, but unfortunately that isn't the case. A solution that makes it work reliably is using [the WJESOG DisplayPort + USB-A => USB-C cable](https://www.amazon.com/WJESOG-DisplayPort-Adapter-Converter-Thunderbolt/dp/B0BNX7MS6N/). Then speakers and webcam work like a charm.
 
 Remember that you have built-in brightness control in Nomarchy for the Apple Displays (both Studio and XDR) using the regular keyboard brightness buttons.
 
