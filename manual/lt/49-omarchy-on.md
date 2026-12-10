@@ -26,4 +26,4 @@ Omarchy iš esmės yra Arch + Hyprland, bet Henry Sipp [perkėlė sąrankos esm�
 
 ### Kažko kito!
 
-Jei bandai Omarchy paleisti konfigūracijoje, kuri nėra numatytoji, turėtum prisijungti prie #omarchy-on-other kanalo [mūsų bendruomenės Discord](https://discord.gg/tXFUdasqhY).
+Jei bandai Omarchy paleisti konfigūracijoje, kuri nėra numatytoji, turėtum prisijungti prie #omarchy-on-other kanalo [mūsų bendruomenės Discord](https://github.com/nomarchs/nomarchy/discussions).

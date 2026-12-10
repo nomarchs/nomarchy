@@ -2,7 +2,7 @@
 
 Omarchy ir iebūvēts atbalsts **Intel Mac** datoriem. Pašlaik ir pāris zināmi ierobežojumi, bet, kamēr tu tos apzinies un ar tiem samierinies; tu vari iedvest jaunu dzīvību savos vecajos Mac datoros, uzstādot Omarchy.
 
-Lūdzu, ņem vērā, ka uzstādīšana M sērijas Mac datoros pašlaik netiek tieši atbalstīta. Vairāk par šī jautājuma stāvokli vari uzzināt kanālā #omarchy-on-other mūsu [Discord](https://discord.gg/tXFUdasqhY).
+Lūdzu, ņem vērā, ka uzstādīšana M sērijas Mac datoros pašlaik netiek tieši atbalstīta. Vairāk par šī jautājuma stāvokli vari uzzināt kanālā #omarchy-on-other mūsu [Discord](https://github.com/nomarchs/nomarchy/discussions).
 
 Vienkāršā testā mums izdevās panākt 36% veiktspējas pieaugumu 2019. gada MacBook Pro, tikai vien uzstādot Omarchy.
 
@@ -39,7 +39,7 @@ Uzstādītājs nosaka Mac aparatūru un automātiski piemēro nepieciešamos lab
 
 ### Zināmie ierobežojumi
 
-Kopienas dalībnieki pastāvīgi strādā pie šo problēmu risinājumiem, tāpēc, ja tās tev traucē, pievienojies #omarchy-on-other mūsu [Discord](https://discord.gg/tXFUdasqhY) un noskaidro, vai ir kādas aktuālas to risināšanas metodes.
+Kopienas dalībnieki pastāvīgi strādā pie šo problēmu risinājumiem, tāpēc, ja tās tev traucē, pievienojies #omarchy-on-other mūsu [Discord](https://github.com/nomarchs/nomarchy/discussions) un noskaidro, vai ir kādas aktuālas to risināšanas metodes.
 
 #### Ierīces ar T1 mikroshēmu
 

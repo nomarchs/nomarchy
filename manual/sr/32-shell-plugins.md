@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 То покреће исте провере које љуска ради при учитавању: верзију шеме, обавезна поља, id који није резервисан, улазне тачке које су безбедне релативне путање и заправо постоје, улазну тачку за сваку врсту коју сте тврдили и без симлинкова било где унутар фасцикле.
 
-За развој додатака погледајте [референцу љуске](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) и [каталог додатака прве стране](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+За развој додатака погледајте [референцу љуске](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) и [каталог додатака прве стране](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Дељење вашег са светом
 

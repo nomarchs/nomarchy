@@ -2,7 +2,7 @@
 
 Omarchyt ja sinu pakette hoitakse ajakohasena Omarchy menüü valiku _Uuenda > Omarchy_ kaudu (`Super + Space`).
 
-Omarchy ise on paigaldatud tavaliste pacman pakettidena [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs) hoidlast, nii et uuendus paigaldab [uusima Omarchy väljaande](https://github.com/omacom/omarchy/releases), käivitab kõik ootel migratsioonid, et sinu süsteem uusimaga sünkrooni viia, ja uuendab kõik süsteemipaketid [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) peeglist ja [AUR](https://aur.archlinux.org/) hoidlast (kui oled paigaldanud mõne AUR paketi).
+Omarchy ise on paigaldatud tavaliste pacman pakettidena [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs) hoidlast, nii et uuendus paigaldab [uusima Omarchy väljaande](https://github.com/nomarchs/nomarchy/releases), käivitab kõik ootel migratsioonid, et sinu süsteem uusimaga sünkrooni viia, ja uuendab kõik süsteemipaketid [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) peeglist ja [AUR](https://aur.archlinux.org/) hoidlast (kui oled paigaldanud mõne AUR paketi).
 
 Kui uued väljaanded ilmuvad, ilmub sinu kella paremale poole ringnoole ikoon. Klõpsa seda ja uuendusprotsess algab.
 
@@ -10,7 +10,7 @@ Kui uued väljaanded ilmuvad, ilmub sinu kella paremale poole ringnoole ikoon. K
 
 ### Neli kanalit
 
-Omarchyt uuendatakse nelja kanali kaudu: stable, RC, edge ja dev. Uued paigaldused alustavad stable kanalil, mis jälgib [ametlikke väljaandeid](https://github.com/omacom/omarchy/releases/), samuti [stabiilset Omarchy Arch peeglit](https://github.com/omacom-io/omarchy-mirror), mis on uusimast ühe kuu võrra maas, et saaksime tabada kõik uued ühildumatused, mis nõuavad konfiguratsioonimuudatusi, enne kui need inimestele probleeme põhjustavad.
+Omarchyt uuendatakse nelja kanali kaudu: stable, RC, edge ja dev. Uued paigaldused alustavad stable kanalil, mis jälgib [ametlikke väljaandeid](https://github.com/nomarchs/nomarchy/releases/), samuti [stabiilset Omarchy Arch peeglit](https://github.com/omacom-io/omarchy-mirror), mis on uusimast ühe kuu võrra maas, et saaksime tabada kõik uued ühildumatused, mis nõuavad konfiguratsioonimuudatusi, enne kui need inimestele probleeme põhjustavad.
 
 Aga kui soovid aidata neid võimalikke probleeme märgata, võid kasutada edge kanalit. See hoiab sinu Omarchy paketid uusimate arendusjärgude juures ja laseb sul uuendada uusimatele Arch pakettidele kohe, kui need kättesaadavaks saavad. Peaksid seda tegema ainult siis, kui oled Linuxiga kogenud ja tead, kuidas probleemidega süsteemi taastada.
 

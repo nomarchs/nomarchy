@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 To uruchamia te same kontrole, które powłoka przeprowadza podczas ładowania: wersję schematu, wymagane pola, id, które nie jest zastrzeżone, punkty wejścia, które są bezpiecznymi ścieżkami względnymi i rzeczywiście istnieją, punkt wejścia dla każdego zgłoszonego rodzaju i brak dowiązań symbolicznych w dowolnym miejscu wewnątrz folderu.
 
-W kwestii rozwoju wtyczek zobacz [dokumentację powłoki](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) i [katalog wtyczek własnych](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+W kwestii rozwoju wtyczek zobacz [dokumentację powłoki](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) i [katalog wtyczek własnych](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Dzielenie się swoimi ze światem
 

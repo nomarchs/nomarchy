@@ -26,4 +26,4 @@ Omarchy всъщност е Arch + Hyprland, но Хенри Сип е [прен
 
 ### Нещо друго!
 
-Ако се опитваш да подкараш Omarchy на конфигурация, която не е по подразбиране, трябва да се присъединиш към канала #omarchy-on-other в [нашия общностен Discord](https://discord.gg/tXFUdasqhY).
+Ако се опитваш да подкараш Omarchy на конфигурация, която не е по подразбиране, трябва да се присъединиш към канала #omarchy-on-other в [нашия общностен Discord](https://github.com/nomarchs/nomarchy/discussions).

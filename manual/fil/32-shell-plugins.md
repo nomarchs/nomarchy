@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Pinapatakbo niyon ang parehong mga pagsuri na ginagawa ng shell sa load time: ang bersyon ng schema, ang mga kinakailangang field, isang id na hindi nakareserba, mga entry point na ligtas na relative path at talagang umiiral, isang entry point para sa bawat uri na inangkin mo, at walang mga symlink saanman sa loob ng folder.
 
-Para sa plugin development, tingnan ang [shell reference](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) at [first-party plugin catalog](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Para sa plugin development, tingnan ang [shell reference](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) at [first-party plugin catalog](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Pagbabahagi ng iyo sa mundo
 

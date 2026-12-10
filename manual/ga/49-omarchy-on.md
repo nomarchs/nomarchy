@@ -26,4 +26,4 @@ Is é Arch + Hyprland i ndáiríre é Omarchy, ach tá Henry Sipp [tar éis bun�
 
 ### Rud éigin eile!
 
-Má tá tú ag iarraidh Omarchy a chur ag rith ar chumraíocht nach í an réamhshocrú í, ba chóir duit páirt a ghlacadh sa chainéal #omarchy-on-other ar [ár Discord pobail](https://discord.gg/tXFUdasqhY).
+Má tá tú ag iarraidh Omarchy a chur ag rith ar chumraíocht nach í an réamhshocrú í, ba chóir duit páirt a ghlacadh sa chainéal #omarchy-on-other ar [ár Discord pobail](https://github.com/nomarchs/nomarchy/discussions).

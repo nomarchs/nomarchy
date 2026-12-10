@@ -26,4 +26,4 @@ Omarchy on oikeastaan Arch + Hyprland, mutta Henry Sipp on [siirtänyt asennukse
 
 ### Jotain muuta!
 
-Jos yrität saada Omarchyn toimimaan kokoonpanolla, joka ei ole oletus, sinun kannattaa liittyä #omarchy-on-other-kanavalle [yhteisömme Discordissa](https://discord.gg/tXFUdasqhY).
+Jos yrität saada Omarchyn toimimaan kokoonpanolla, joka ei ole oletus, sinun kannattaa liittyä #omarchy-on-other-kanavalle [yhteisömme Discordissa](https://github.com/nomarchs/nomarchy/discussions).

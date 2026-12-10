@@ -2,7 +2,7 @@
 
 O Omarchy é instalado usando um ISO. Você pode escolher entre uma instalação em disco inteiro, que toma a unidade inteira, ou uma instalação em espaço livre, que coloca o Omarchy no espaço não alocado de uma unidade — é assim que você faz dual boot ao lado do Windows ou de outro SO (veja [instalação em dual boot](50-dual-boot-install.md) — observe que você precisará desativar o BitLocker no Windows primeiro). De qualquer forma, a instalação usa criptografia completa por padrão, e a opção de disco inteiro apagará a unidade selecionada, então não deixe de fazer um backup antes de usar uma unidade existente!
 
-[Baixe o ISO do Omarchy](https://omarchy.org/) primeiro, coloque-o em um pendrive (use [Rufus](https://rufus.ie/) no Windows, [balenaEtcher](https://etcher.balena.io/) no Mac ou [caligula](https://github.com/ifd3f/caligula) no Linux) e inicialize a partir do pendrive.
+[Baixe o ISO do Omarchy](https://github.com/nomarchs/nomarchy) primeiro, coloque-o em um pendrive (use [Rufus](https://rufus.ie/) no Windows, [balenaEtcher](https://etcher.balena.io/) no Mac ou [caligula](https://github.com/ifd3f/caligula) no Linux) e inicialize a partir do pendrive.
 
 _Você deve desativar o Secure Boot e/ou o TPM na BIOS. Você precisa desativar isso para poder instalar o Omarchy. São esquemas de segurança da Microsoft feitos para o Windows e para distribuições Linux afiliadas à Microsoft._
 
@@ -40,4 +40,4 @@ O Omarchy fala 50 idiomas — o mesmo conjunto do omarchy.org — e o inglês é
 
 ### Ajuda se você travar
 
-Se você travar, normalmente dá para encontrar alguém disposto a ajudar no canal _#omarchy-help_ no [Discord da comunidade](https://omarchy.org/discord).
+Se você travar, normalmente dá para encontrar alguém disposto a ajudar no canal _#omarchy-help_ no [Discord da comunidade](https://github.com/nomarchs/nomarchy/discussions).

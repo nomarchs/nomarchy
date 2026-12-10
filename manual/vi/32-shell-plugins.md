@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Lệnh đó chạy các kiểm tra giống như shell thực hiện tại thời điểm tải: phiên bản lược đồ, các trường bắt buộc, một id không bị dành riêng, các điểm vào là đường dẫn tương đối an toàn và thực sự tồn tại, một điểm vào cho mỗi loại bạn đã tuyên bố, và không có liên kết tượng trưng nào ở bất cứ đâu bên trong thư mục.
 
-Để phát triển plugin, xem [tài liệu tham khảo về shell](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) và [danh mục plugin chính thức](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Để phát triển plugin, xem [tài liệu tham khảo về shell](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) và [danh mục plugin chính thức](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Chia sẻ plugin của bạn với thế giới
 

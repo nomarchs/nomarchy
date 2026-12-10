@@ -26,4 +26,4 @@ O Omarchy é na verdade Arch + Hyprland, mas Henry Sipp [portou a essência da c
 
 ### Outra coisa!
 
-Se você está tentando fazer o Omarchy rodar em uma configuração que não é a padrão, deve entrar no canal #omarchy-on-other no [Discord da nossa comunidade](https://discord.gg/tXFUdasqhY).
+Se você está tentando fazer o Omarchy rodar em uma configuração que não é a padrão, deve entrar no canal #omarchy-on-other no [Discord da nossa comunidade](https://github.com/nomarchs/nomarchy/discussions).

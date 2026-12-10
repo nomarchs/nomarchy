@@ -2,7 +2,7 @@
 
 Omarchy dan paket-paket Anda selalu diperbarui melalui _Pembaruan > Omarchy_ di menu Omarchy (`Super + Space`).
 
-Omarchy sendiri terpasang sebagai paket pacman biasa dari [Repositori Paket Omarchy](https://github.com/omacom-io/omarchy-pkgs), jadi pembaruan akan memasang [rilis Omarchy terbaru](https://github.com/omacom/omarchy/releases), menjalankan migrasi apa pun yang tertunda agar sistem Anda selaras dengan versi terbaru, dan memperbarui semua paket sistem dari [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) dan [AUR](https://aur.archlinux.org/) (jika Anda telah memasang paket AUR apa pun).
+Omarchy sendiri terpasang sebagai paket pacman biasa dari [Repositori Paket Omarchy](https://github.com/nomarchs/nomarchy-pkgs), jadi pembaruan akan memasang [rilis Omarchy terbaru](https://github.com/nomarchs/nomarchy/releases), menjalankan migrasi apa pun yang tertunda agar sistem Anda selaras dengan versi terbaru, dan memperbarui semua paket sistem dari [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) dan [AUR](https://aur.archlinux.org/) (jika Anda telah memasang paket AUR apa pun).
 
 Saat rilis baru tersedia, ikon panah melingkar akan muncul di sebelah kanan jam Anda. Klik ikon tersebut dan proses pembaruan akan dimulai.
 
@@ -10,7 +10,7 @@ Saat rilis baru tersedia, ikon panah melingkar akan muncul di sebelah kanan jam 
 
 ### Empat kanal
 
-Omarchy diperbarui melalui empat kanal: stable, RC, edge, dan dev. Instalasi baru dimulai di kanal stable, yang mengikuti [rilis resmi](https://github.com/omacom/omarchy/releases/), serta [mirror Arch Omarchy stable](https://github.com/omacom-io/omarchy-mirror) yang tertinggal satu bulan dari versi terbaru, agar kami dapat menemukan ketidakcocokan baru apa pun yang memerlukan perubahan konfigurasi sebelum hal itu menimbulkan masalah bagi pengguna.
+Omarchy diperbarui melalui empat kanal: stable, RC, edge, dan dev. Instalasi baru dimulai di kanal stable, yang mengikuti [rilis resmi](https://github.com/nomarchs/nomarchy/releases/), serta [mirror Arch Omarchy stable](https://github.com/omacom-io/omarchy-mirror) yang tertinggal satu bulan dari versi terbaru, agar kami dapat menemukan ketidakcocokan baru apa pun yang memerlukan perubahan konfigurasi sebelum hal itu menimbulkan masalah bagi pengguna.
 
 Namun jika Anda ingin membantu menemukan potensi masalah tersebut, Anda dapat menggunakan kanal edge. Kanal itu akan membuat paket Omarchy Anda mengikuti build pengembangan terbaru, dan memungkinkan Anda memperbarui ke paket Arch terbaru segera setelah tersedia. Anda hanya boleh melakukan ini jika Anda berpengalaman dengan Linux, dan tahu cara memulihkan sistem yang bermasalah.
 

@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 นั่นรันการตรวจสอบเดียวกับที่ shell ทำเมื่อโหลด เวอร์ชันสคีมา ฟิลด์ที่ต้องมี id ที่ไม่ถูกสงวน จุดเริ่มต้นที่เป็นพาธสัมพัทธ์ปลอดภัยและมีอยู่จริง จุดเริ่มต้นสำหรับทุกชนิดที่คุณอ้าง และไม่มี symlink ที่ใดภายในโฟลเดอร์เลย
 
-สำหรับการพัฒนาปลั๊กอิน ให้ดู [เอกสารอ้างอิง shell](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) และ [แคตตาล็อกปลั๊กอินบุคคลที่หนึ่ง](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md)
+สำหรับการพัฒนาปลั๊กอิน ให้ดู [เอกสารอ้างอิง shell](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) และ [แคตตาล็อกปลั๊กอินบุคคลที่หนึ่ง](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md)
 
 ## แชร์ของคุณกับโลก
 

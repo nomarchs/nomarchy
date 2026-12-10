@@ -2,7 +2,7 @@
 
 Omarchy na vifurushi vyako huwekwa vikiwa vya kisasa kupitia _Sasisha > Omarchy_ katika menyu ya Omarchy (`Super + Space`).
 
-Omarchy yenyewe husakinishwa kama vifurushi vya kawaida vya pacman kutoka [Hifadhi ya Vifurushi ya Omarchy](https://github.com/omacom-io/omarchy-pkgs), kwa hivyo sasisho husakinisha [toleo jipya zaidi la Omarchy](https://github.com/omacom/omarchy/releases), huendesha uhamishaji wowote unaosubiri ili kuweka mfumo wako ukiendana na toleo jipya zaidi, na husasisha vifurushi vyote vya mfumo kutoka [Kioo cha Omarchy Arch](https://github.com/omacom-io/omarchy-mirror) na [AUR](https://aur.archlinux.org/) (ikiwa umesakinisha vifurushi vyovyote vya AUR).
+Omarchy yenyewe husakinishwa kama vifurushi vya kawaida vya pacman kutoka [Hifadhi ya Vifurushi ya Omarchy](https://github.com/nomarchs/nomarchy-pkgs), kwa hivyo sasisho husakinisha [toleo jipya zaidi la Omarchy](https://github.com/nomarchs/nomarchy/releases), huendesha uhamishaji wowote unaosubiri ili kuweka mfumo wako ukiendana na toleo jipya zaidi, na husasisha vifurushi vyote vya mfumo kutoka [Kioo cha Omarchy Arch](https://github.com/omacom-io/omarchy-mirror) na [AUR](https://aur.archlinux.org/) (ikiwa umesakinisha vifurushi vyovyote vya AUR).
 
 Matoleo mapya yanapotolewa, aikoni ya mshale wa duara itaonekana kulia kwa saa yako. Ibofye na mchakato wa kusasisha utaanza.
 
@@ -10,7 +10,7 @@ Matoleo mapya yanapotolewa, aikoni ya mshale wa duara itaonekana kulia kwa saa y
 
 ### Njia nne
 
-Omarchy husasishwa kupitia njia nne: stable, RC, edge, na dev. Usakinishaji mpya huanza kwenye njia ya stable, ambayo hufuata [matoleo rasmi](https://github.com/omacom/omarchy/releases/), pamoja na [kioo thabiti cha Omarchy Arch](https://github.com/omacom-io/omarchy-mirror) ambacho kiko nyuma kwa mwezi mmoja dhidi ya toleo jipya zaidi, ili tuweze kugundua kutopatana kupya kokote kunakohitaji mabadiliko ya usanidi kabla hakujasababisha matatizo kwa watu.
+Omarchy husasishwa kupitia njia nne: stable, RC, edge, na dev. Usakinishaji mpya huanza kwenye njia ya stable, ambayo hufuata [matoleo rasmi](https://github.com/nomarchs/nomarchy/releases/), pamoja na [kioo thabiti cha Omarchy Arch](https://github.com/omacom-io/omarchy-mirror) ambacho kiko nyuma kwa mwezi mmoja dhidi ya toleo jipya zaidi, ili tuweze kugundua kutopatana kupya kokote kunakohitaji mabadiliko ya usanidi kabla hakujasababisha matatizo kwa watu.
 
 Lakini kama ungependa kusaidia kugundua matatizo hayo yanayoweza kutokea, unaweza kutumia njia ya edge. Hiyo itaweka vifurushi vyako vya Omarchy vikifuata matoleo mapya zaidi ya uendelezaji, na itakuruhusu kusasisha hadi vifurushi vipya zaidi vya Arch mara tu vinapopatikana. Unapaswa kufanya hivi tu ikiwa una uzoefu na Linux, na unajua jinsi ya kurejesha mfumo wenye matatizo.
 

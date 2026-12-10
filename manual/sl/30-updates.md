@@ -2,7 +2,7 @@
 
 Omarchy in vaši paketi se posodabljajo prek _Posodobitev > Omarchy_ v meniju Omarchy (`Super + Space`).
 
-Sam Omarchy je nameščen kot običajni paketi pacman iz [skladišča paketov Omarchy](https://github.com/omacom-io/omarchy-pkgs), zato posodobitev namesti [najnovejšo izdajo Omarchy](https://github.com/omacom/omarchy/releases), zažene vse čakajoče migracije, da vaš sistem uskladi z najnovejšo različico, in posodobi vse sistemske pakete iz [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) in [AUR](https://aur.archlinux.org/) (če ste namestili kakšne pakete AUR).
+Sam Omarchy je nameščen kot običajni paketi pacman iz [skladišča paketov Omarchy](https://github.com/nomarchs/nomarchy-pkgs), zato posodobitev namesti [najnovejšo izdajo Omarchy](https://github.com/nomarchs/nomarchy/releases), zažene vse čakajoče migracije, da vaš sistem uskladi z najnovejšo različico, in posodobi vse sistemske pakete iz [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) in [AUR](https://aur.archlinux.org/) (če ste namestili kakšne pakete AUR).
 
 Ko bodo na voljo nove izdaje, se bo desno od vaše ure prikazala ikona s krožno puščico. Kliknite nanjo in postopek posodobitve se bo začel.
 
@@ -10,7 +10,7 @@ Ko bodo na voljo nove izdaje, se bo desno od vaše ure prikazala ikona s krožno
 
 ### Štirje kanali
 
-Omarchy se posodablja po štirih kanalih: stable, RC, edge in dev. Nove namestitve se začnejo na kanalu stable, ki sledi [uradnim izdajam](https://github.com/omacom/omarchy/releases/) ter [stabilnemu Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror), ki za najnovejšim zaostaja en mesec, da lahko ujamemo vse nove nezdružljivosti, ki zahtevajo spremembe konfiguracije, preden povzročijo težave ljudem.
+Omarchy se posodablja po štirih kanalih: stable, RC, edge in dev. Nove namestitve se začnejo na kanalu stable, ki sledi [uradnim izdajam](https://github.com/nomarchs/nomarchy/releases/) ter [stabilnemu Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror), ki za najnovejšim zaostaja en mesec, da lahko ujamemo vse nove nezdružljivosti, ki zahtevajo spremembe konfiguracije, preden povzročijo težave ljudem.
 
 Če pa želite pomagati odkriti te morebitne težave, lahko uporabljate kanal edge. Tako bodo vaši paketi Omarchy sledili najnovejšim razvojnim gradnjam, pakete Arch pa boste lahko posodobili takoj, ko bodo na voljo. To storite le, če imate izkušnje z Linuxom in znate obnoviti sistem, ki ima težave.
 

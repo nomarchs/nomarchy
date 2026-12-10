@@ -2,7 +2,7 @@
 
 Omarchy ස්ථාපනය කරන්නේ ISO එකක් භාවිතා කරලයි. ඔබට සම්පූර්ණ තැටියම අත්පත් කර ගන්නා full-disk ස්ථාපනයක් හෝ, තැටියක වෙන් නොකළ ඉඩෙහි Omarchy දමන free-space ස්ථාපනයක් අතරින් තේරිය හැකියි — Windows හෝ වෙනත් OS එකක් සමඟ dual boot කරන්නේ එහෙමයි (බලන්න [dual-boot ස්ථාපනය](50-dual-boot-install.md) — මුලින්ම Windows තුළ BitLocker අක්‍රිය කළ යුතු බව සලකන්න). ඕනෑම ආකාරයකින්, ස්ථාපනය පෙරනිමියෙන් සම්පූර්ණ encryption සහිතයි, full-disk විකල්පය තෝරාගත් drive එක සම්පූර්ණයෙන්ම මකා දමයි, ඒ නිසා දැනට පවතින drive එකක් භාවිතා කරනවා නම් අනිවාර්යයෙන්ම ඊට පෙර backup එකක් ගන්න!
 
-මුලින්ම [Omarchy ISO එක බාගන්න](https://omarchy.org/), එය USB stick එකකට දාන්න (Windows මත [Rufus](https://rufus.ie/), Mac මත [balenaEtcher](https://etcher.balena.io/), හෝ Linux මත [caligula](https://github.com/ifd3f/caligula) භාවිතා කරන්න), stick එකෙන් boot කරන්න.
+මුලින්ම [Omarchy ISO එක බාගන්න](https://github.com/nomarchs/nomarchy), එය USB stick එකකට දාන්න (Windows මත [Rufus](https://rufus.ie/), Mac මත [balenaEtcher](https://etcher.balena.io/), හෝ Linux මත [caligula](https://github.com/ifd3f/caligula) භාවිතා කරන්න), stick එකෙන් boot කරන්න.
 
 _BIOS තුළ Secure Boot සහ/හෝ TPM අක්‍රිය කළ යුතුමයි. Omarchy ස්ථාපනය කිරීමට ඒවා අක්‍රිය කළ යුතුමයි. ඒවා Windows සහ Microsoft සමඟ අනුබද්ධ Linux distributions සඳහා අදහස් කළ Microsoft ආරක්ෂක ක්‍රමවේදයි._
 
@@ -40,4 +40,4 @@ Omarchy භාෂා 50 කින් කතා කරයි — omarchy.org හ�
 
 ### ඔබ හිරවුණොත් උදව්
 
-ඔබ හිරවුණොත්, සාමාන්‍යයෙන් [ප්‍රජා Discord](https://omarchy.org/discord) එකේ _#omarchy-help_ channel එකේ උදව් කිරීමට කැමති කෙනෙකු සොයා ගත හැකියි.
+ඔබ හිරවුණොත්, සාමාන්‍යයෙන් [ප්‍රජා Discord](https://github.com/nomarchs/nomarchy/discussions) එකේ _#omarchy-help_ channel එකේ උදව් කිරීමට කැමති කෙනෙකු සොයා ගත හැකියි.

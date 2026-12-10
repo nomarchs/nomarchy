@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Bu shell yuklash vaqtida bajaradigan bir xil tekshiruvlarni ishga tushiradi: sxema versiyasi, talab qilinadigan maydonlar, zaxiralanmagan id, xavfsiz nisbiy yoʻllar boʻlgan va haqiqatan ham mavjud boʻlgan kirish nuqtalari, daʼvo qilgan har bir turingiz uchun kirish nuqtasi va jild ichida hech qanday symlinklar yoʻqligi.
 
-Plagin dasturlash uchun [shell maʼlumotnoma](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) va [birinchi tomon plagin katalogi](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md) ga qarang.
+Plagin dasturlash uchun [shell maʼlumotnoma](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) va [birinchi tomon plagin katalogi](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md) ga qarang.
 
 ## Oʻzingiznikini dunyo bilan ulashish
 

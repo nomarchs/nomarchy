@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Isso executa as mesmas verificações que a shell faz ao carregar: a versão do esquema, os campos obrigatórios, um id que não esteja reservado, pontos de entrada que sejam caminhos relativos seguros e que realmente existam, um ponto de entrada para cada tipo que reclamaste e nenhuma ligação simbólica em parte alguma dentro da pasta.
 
-Para desenvolvimento de plugins, vê a [referência da shell](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) e o [catálogo de plugins oficiais](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Para desenvolvimento de plugins, vê a [referência da shell](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) e o [catálogo de plugins oficiais](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Partilhar o teu com o mundo
 

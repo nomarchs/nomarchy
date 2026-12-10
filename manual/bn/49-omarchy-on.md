@@ -26,4 +26,4 @@ Omarchy আসলে Arch + Hyprland, কিন্তু Henry Sipp [সেট�
 
 ### অন্য কিছু!
 
-ডিফল্ট নয় এমন কনফিগারেশনে Omarchy চালানোর চেষ্টা করলে, [আমাদের কমিউনিটি Discord](https://discord.gg/tXFUdasqhY)-এ #omarchy-on-other চ্যানেলে যোগ দেওয়া উচিত।
+ডিফল্ট নয় এমন কনফিগারেশনে Omarchy চালানোর চেষ্টা করলে, [আমাদের কমিউনিটি Discord](https://github.com/nomarchs/nomarchy/discussions)-এ #omarchy-on-other চ্যানেলে যোগ দেওয়া উচিত।

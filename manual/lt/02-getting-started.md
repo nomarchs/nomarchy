@@ -2,7 +2,7 @@
 
 Omarchy diegiama naudojant ISO. Galite rinktis diegimą į visą diską, kuris perima visą diską, arba diegimą į laisvą vietą, kuris įdeda Omarchy į nepaskirtą disko vietą — taip galite naudoti dvigubą įkrovą kartu su Windows ar kita OS (žr. [dvigubo įkrovimo diegimą](50-dual-boot-install.md) — atminkite, kad pirmiausia turėsite išjungti BitLocker sistemoje Windows). Bet kuriuo atveju diegimas pagal numatytuosius nustatymus naudoja visišką šifravimą, o pasirinkus visą diską, pasirinktas diskas bus ištrintas, todėl prieš naudodami esamą diską būtinai pasidarykite atsarginę kopiją!
 
-Pirmiausia [atsisiųskite Omarchy ISO](https://omarchy.org/), įrašykite jį į USB atmintinę (naudokite [Rufus](https://rufus.ie/) sistemoje Windows, [balenaEtcher](https://etcher.balena.io/) sistemoje Mac arba [caligula](https://github.com/ifd3f/caligula) sistemoje Linux) ir paleiskite kompiuterį iš atmintinės.
+Pirmiausia [atsisiųskite Omarchy ISO](https://github.com/nomarchs/nomarchy), įrašykite jį į USB atmintinę (naudokite [Rufus](https://rufus.ie/) sistemoje Windows, [balenaEtcher](https://etcher.balena.io/) sistemoje Mac arba [caligula](https://github.com/ifd3f/caligula) sistemoje Linux) ir paleiskite kompiuterį iš atmintinės.
 
 _BIOS turite išjungti Secure Boot ir (arba) TPM. Turite juos išjungti, kad galėtumėte įdiegti Omarchy. Tai Microsoft saugumo schemos, skirtos Windows ir su Microsoft susijusiems Linux platinimams._
 
@@ -40,4 +40,4 @@ Omarchy kalba 50 kalbų — tuo pačiu rinkiniu kaip omarchy.org — o anglų ka
 
 ### Pagalba, jei įstrigote
 
-Jei įstrigsite, paprastai galite rasti ką nors, norintį padėti, _#omarchy-help_ kanale [bendruomenės Discord](https://omarchy.org/discord).
+Jei įstrigsite, paprastai galite rasti ką nors, norintį padėti, _#omarchy-help_ kanale [bendruomenės Discord](https://github.com/nomarchs/nomarchy/discussions).

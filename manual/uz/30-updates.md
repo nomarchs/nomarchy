@@ -2,7 +2,7 @@
 
 Omarchy va paketlaringiz Omarchy menyusidagi (`Super + Space`) _Update > Omarchy_ orqali yangilab boriladi.
 
-Omarchy o‘zi [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs) dan oddiy pacman paketlari sifatida o‘rnatiladi, shuning uchun yangilanish [eng so‘nggi Omarchy relizini](https://github.com/omacom/omarchy/releases) o‘rnatadi, tizimingizni eng so‘nggisi bilan sinxron holatga keltirish uchun kutilayotgan barcha migratsiyalarni ishga tushiradi va [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) hamda [AUR](https://aur.archlinux.org/) dan (agar birorta AUR paketini o‘rnatgan bo‘lsangiz) barcha tizim paketlarini yangilaydi.
+Omarchy o‘zi [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs) dan oddiy pacman paketlari sifatida o‘rnatiladi, shuning uchun yangilanish [eng so‘nggi Omarchy relizini](https://github.com/nomarchs/nomarchy/releases) o‘rnatadi, tizimingizni eng so‘nggisi bilan sinxron holatga keltirish uchun kutilayotgan barcha migratsiyalarni ishga tushiradi va [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) hamda [AUR](https://aur.archlinux.org/) dan (agar birorta AUR paketini o‘rnatgan bo‘lsangiz) barcha tizim paketlarini yangilaydi.
 
 Yangi relizlar chiqqanda, soatingizning o‘ng tomonida doiraviy strelka belgisi paydo bo‘ladi. Uni bosing va yangilash jarayoni boshlanadi.
 
@@ -10,7 +10,7 @@ Yangi relizlar chiqqanda, soatingizning o‘ng tomonida doiraviy strelka belgisi
 
 ### To‘rtta kanal
 
-Omarchy to‘rtta kanal bo‘ylab yangilanadi: stable, RC, edge va dev. Yangi o‘rnatishlar [rasmiy relizlarni](https://github.com/omacom/omarchy/releases/) kuzatib boradigan stable kanalda, shuningdek eng so‘nggisidan bir oy orqada yuradigan [barqaror Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) da boshlanadi, shunda biz konfiguratsiyaga o‘zgartirish kiritishni talab qiladigan har qanday yangi nomuvofiqliklarni ular odamlarga muammo tug‘dirishidan oldin ushlab qolishimiz mumkin.
+Omarchy to‘rtta kanal bo‘ylab yangilanadi: stable, RC, edge va dev. Yangi o‘rnatishlar [rasmiy relizlarni](https://github.com/nomarchs/nomarchy/releases/) kuzatib boradigan stable kanalda, shuningdek eng so‘nggisidan bir oy orqada yuradigan [barqaror Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) da boshlanadi, shunda biz konfiguratsiyaga o‘zgartirish kiritishni talab qiladigan har qanday yangi nomuvofiqliklarni ular odamlarga muammo tug‘dirishidan oldin ushlab qolishimiz mumkin.
 
 Ammo agar o‘sha ehtimoliy muammolarni aniqlashga yordam bermoqchi bo‘lsangiz, edge kanalida ishlashingiz mumkin. Bu Omarchy paketlaringizni eng so‘nggi ishlab chiqish buildlarini kuzatib boradigan qiladi va eng so‘nggi Arch paketlari paydo bo‘lishi bilanoq ularga yangilash imkonini beradi. Buni faqat Linux bilan tajribangiz bo‘lsagina va muammoga uchragan tizimni qanday tiklashni bilsangizgina qiling.
 

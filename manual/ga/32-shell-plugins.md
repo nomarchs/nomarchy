@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Ritheann sé sin na seiceálacha céanna a ritheann an blaosc ag am lódála: leagan na scéime, na réimsí riachtanacha, id nach bhfuil in áirithe, pointí iontrála atá ina gconairí coibhneasta sábháilte agus atá ann i ndáiríre, pointe iontrála do gach cineál a d'éiligh tú, agus gan symlinks áit ar bith taobh istigh den fhillteán.
 
-Le haghaidh forbartha forlíontán, féach an [tagairt blaoisce](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) agus [catalóg forlíontán chéadpháirtí](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Le haghaidh forbartha forlíontán, féach an [tagairt blaoisce](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) agus [catalóg forlíontán chéadpháirtí](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Do chuid a chomhroinnt leis an domhan
 

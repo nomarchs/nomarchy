@@ -26,4 +26,4 @@ VirtualBox هو مشغّل VM شهير. [يمكنك تشغيل Omarchy داخل�
 
 ### شيء آخر!
 
-إذا كنت تحاول تشغيل Omarchy على تكوين ليس الافتراضي، فيجب عليك الانضمام إلى قناة #omarchy-on-other على [Discord مجتمعنا](https://discord.gg/tXFUdasqhY).
+إذا كنت تحاول تشغيل Omarchy على تكوين ليس الافتراضي، فيجب عليك الانضمام إلى قناة #omarchy-on-other على [Discord مجتمعنا](https://github.com/nomarchs/nomarchy/discussions).

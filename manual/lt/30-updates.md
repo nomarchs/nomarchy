@@ -2,7 +2,7 @@
 
 Omarchy ir jūsų paketai nuolat atnaujinami per _Atnaujinti > Omarchy_ Omarchy meniu (`Super + Space`).
 
-Pati Omarchy įdiegiama kaip įprasti pacman paketai iš [Omarchy paketų saugyklos](https://github.com/omacom-io/omarchy-pkgs), todėl atnaujinimas įdiegia [naujausią Omarchy leidimą](https://github.com/omacom/omarchy/releases), paleidžia visas laukiančias migracijas, kad jūsų sistema atitiktų naujausią versiją, ir atnaujina visus sistemos paketus iš [Omarchy Arch veidrodinės kopijos](https://github.com/omacom-io/omarchy-mirror) ir [AUR](https://aur.archlinux.org/) (jei esate įdiegę kokių nors AUR paketų).
+Pati Omarchy įdiegiama kaip įprasti pacman paketai iš [Omarchy paketų saugyklos](https://github.com/nomarchs/nomarchy-pkgs), todėl atnaujinimas įdiegia [naujausią Omarchy leidimą](https://github.com/nomarchs/nomarchy/releases), paleidžia visas laukiančias migracijas, kad jūsų sistema atitiktų naujausią versiją, ir atnaujina visus sistemos paketus iš [Omarchy Arch veidrodinės kopijos](https://github.com/omacom-io/omarchy-mirror) ir [AUR](https://aur.archlinux.org/) (jei esate įdiegę kokių nors AUR paketų).
 
 Kai išleidžiamos naujos versijos, dešinėje nuo laikrodžio atsiras apskritimo rodyklės piktograma. Spustelėkite ją ir atnaujinimo procesas prasidės.
 
@@ -10,7 +10,7 @@ Kai išleidžiamos naujos versijos, dešinėje nuo laikrodžio atsiras apskritim
 
 ### Keturi kanalai
 
-Omarchy atnaujinama per keturis kanalus: stable, RC, edge ir dev. Nauji diegimai prasideda stable kanale, kuris seka [oficialius leidimus](https://github.com/omacom/omarchy/releases/), taip pat [stabilią Omarchy Arch veidrodinę kopiją](https://github.com/omacom-io/omarchy-mirror), kuri vienu mėnesiu atsilieka nuo naujausios, kad galėtume pagauti visus naujus nesuderinamumus, kuriems reikia konfigūracijos pakeitimų, dar prieš jiems sukeliant problemų žmonėms.
+Omarchy atnaujinama per keturis kanalus: stable, RC, edge ir dev. Nauji diegimai prasideda stable kanale, kuris seka [oficialius leidimus](https://github.com/nomarchs/nomarchy/releases/), taip pat [stabilią Omarchy Arch veidrodinę kopiją](https://github.com/omacom-io/omarchy-mirror), kuri vienu mėnesiu atsilieka nuo naujausios, kad galėtume pagauti visus naujus nesuderinamumus, kuriems reikia konfigūracijos pakeitimų, dar prieš jiems sukeliant problemų žmonėms.
 
 Bet jei norėtumėte padėti pastebėti tas galimas problemas, galite naudoti edge kanalą. Tada jūsų Omarchy paketai seks naujausias kūrimo versijas, o Arch paketus galėsite atnaujinti į naujausius, kai tik jie taps prieinami. Tai turėtumėte daryti tik jei turite patirties su Linux ir žinote, kaip atkurti problemų turinčią sistemą.
 

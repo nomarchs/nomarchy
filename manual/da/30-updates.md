@@ -2,7 +2,7 @@
 
 Omarchy og dine pakker holdes opdateret via _Update > Omarchy_ i Omarchy-menuen (`Super + Space`).
 
-Omarchy selv er installeret som almindelige pacman-pakker fra [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs), så en opdatering installerer [den seneste Omarchy-udgivelse](https://github.com/omacom/omarchy/releases), kører eventuelle ventende migrationer for at få dit system i sync med den seneste version og opdaterer alle systempakker fra [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) og [AUR](https://aur.archlinux.org/) (hvis du har installeret nogen AUR-pakker).
+Omarchy selv er installeret som almindelige pacman-pakker fra [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs), så en opdatering installerer [den seneste Omarchy-udgivelse](https://github.com/nomarchs/nomarchy/releases), kører eventuelle ventende migrationer for at få dit system i sync med den seneste version og opdaterer alle systempakker fra [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) og [AUR](https://aur.archlinux.org/) (hvis du har installeret nogen AUR-pakker).
 
 Når der kommer nye udgivelser, vises et cirkelpileikon til højre for dit ur. Klik på det, og opdateringsprocessen starter.
 
@@ -10,7 +10,7 @@ Når der kommer nye udgivelser, vises et cirkelpileikon til højre for dit ur. K
 
 ### Fire kanaler
 
-Omarchy opdateres ad fire kanaler: stable, RC, edge og dev. Nye installationer starter på stable-kanalen, som følger de [officielle udgivelser](https://github.com/omacom/omarchy/releases/) samt det [stabile Omarchy Arch-mirror](https://github.com/omacom-io/omarchy-mirror), der kører én måned bagud i forhold til det seneste, så vi kan fange eventuelle nye inkompatibiliteter, der kræver konfigurationsændringer, før de skaber problemer for folk.
+Omarchy opdateres ad fire kanaler: stable, RC, edge og dev. Nye installationer starter på stable-kanalen, som følger de [officielle udgivelser](https://github.com/nomarchs/nomarchy/releases/) samt det [stabile Omarchy Arch-mirror](https://github.com/omacom-io/omarchy-mirror), der kører én måned bagud i forhold til det seneste, så vi kan fange eventuelle nye inkompatibiliteter, der kræver konfigurationsændringer, før de skaber problemer for folk.
 
 Men hvis du gerne vil hjælpe med at opdage de potentielle problemer, kan du køre på edge-kanalen. Det holder dine Omarchy-pakker på de seneste udviklingsbuilds og lader dig opdatere til de seneste Arch-pakker, så snart de er tilgængelige. Du bør kun gøre det, hvis du har erfaring med Linux og ved, hvordan man genopretter et system, der har problemer.
 

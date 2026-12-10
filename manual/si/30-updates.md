@@ -2,7 +2,7 @@
 
 Omarchy සහ ඔබේ පැකේජ යාවත්කාලීනව තබා ගන්නේ Omarchy මෙනුවේ (`Super + Space`) _Update > Omarchy_ හරහාය.
 
-Omarchy ම ස්ථාපනය වන්නේ [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs) එකෙන් සාමාන්‍ය pacman පැකේජ ලෙස බැවින්, යාවත්කාලීනයක් මඟින් [නවතම Omarchy නිකුතුව](https://github.com/omacom/omarchy/releases) ස්ථාපනය කරයි, ඔබේ පද්ධතිය නවතම තත්ත්වය සමඟ සමමුහුර්ත කර ගැනීමට ඉතිරිව ඇති ඕනෑම සංක්‍රමණයක් ක්‍රියාත්මක කරයි, සහ [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) එකෙන් සහ [AUR](https://aur.archlinux.org/) එකෙන් (ඔබ AUR පැකේජ කිසිවක් ස්ථාපනය කර ඇත්නම්) සියලුම පද්ධති පැකේජ යාවත්කාලීන කරයි.
+Omarchy ම ස්ථාපනය වන්නේ [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs) එකෙන් සාමාන්‍ය pacman පැකේජ ලෙස බැවින්, යාවත්කාලීනයක් මඟින් [නවතම Omarchy නිකුතුව](https://github.com/nomarchs/nomarchy/releases) ස්ථාපනය කරයි, ඔබේ පද්ධතිය නවතම තත්ත්වය සමඟ සමමුහුර්ත කර ගැනීමට ඉතිරිව ඇති ඕනෑම සංක්‍රමණයක් ක්‍රියාත්මක කරයි, සහ [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) එකෙන් සහ [AUR](https://aur.archlinux.org/) එකෙන් (ඔබ AUR පැකේජ කිසිවක් ස්ථාපනය කර ඇත්නම්) සියලුම පද්ධති පැකේජ යාවත්කාලීන කරයි.
 
 නව නිකුතු එළිදැක්වූ විට, ඔබේ ඔරලෝසුවේ දකුණු පසින් රවුම් ඊතල අයිකනයක් දිස් වේ. එය ක්ලික් කරන්න, යාවත්කාලීන කිරීමේ ක්‍රියාවලිය ආරම්භ වේ.
 
@@ -10,7 +10,7 @@ Omarchy ම ස්ථාපනය වන්නේ [Omarchy Package Repository](h
 
 ### නාලිකා හතරක්
 
-Omarchy යාවත්කාලීන වන්නේ stable, RC, edge, සහ dev යන නාලිකා හතර ඔස්සේය. නව ස්ථාපන ආරම්භ වන්නේ [නිල නිකුතු](https://github.com/omacom/omarchy/releases/) අනුගමනය කරන stable නාලිකාවෙන්, මෙන්ම නවතම තත්ත්වයට වඩා මාසයක් පිටුපසින් ධාවනය වන [stable Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) එකෙන්, එවිට වින්‍යාස වෙනස්කම් අවශ්‍ය වන ඕනෑම නව නොගැලපීමක් මිනිසුන්ට ගැටලු ඇති කිරීමට පෙර අපට අල්ලා ගත හැකිය.
+Omarchy යාවත්කාලීන වන්නේ stable, RC, edge, සහ dev යන නාලිකා හතර ඔස්සේය. නව ස්ථාපන ආරම්භ වන්නේ [නිල නිකුතු](https://github.com/nomarchs/nomarchy/releases/) අනුගමනය කරන stable නාලිකාවෙන්, මෙන්ම නවතම තත්ත්වයට වඩා මාසයක් පිටුපසින් ධාවනය වන [stable Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) එකෙන්, එවිට වින්‍යාස වෙනස්කම් අවශ්‍ය වන ඕනෑම නව නොගැලපීමක් මිනිසුන්ට ගැටලු ඇති කිරීමට පෙර අපට අල්ලා ගත හැකිය.
 
 නමුත් එම විය හැකි ගැටලු හඳුනා ගැනීමට උදව් කිරීමට ඔබ කැමති නම්, ඔබට edge නාලිකාවෙන් ධාවනය විය හැකිය. එවිට ඔබේ Omarchy පැකේජ නවතම සංවර්ධන බිල්ඩ් අනුගමනය කරමින් පවතිනු ඇති අතර, නවතම Arch පැකේජ ලබා ගත හැකි වූ වහාම ඒවාට යාවත්කාලීන වීමට ඔබට ඉඩ සලසයි. ඔබ Linux සමඟ පළපුරුදු නම්, සහ ගැටලු ඇති පද්ධතියක් යථා තත්ත්වයට පත් කරන ආකාරය දන්නේ නම් පමණක් මෙය කළ යුතුය.
 

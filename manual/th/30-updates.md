@@ -2,7 +2,7 @@
 
 Omarchy และแพ็กเกจของคุณจะได้รับการอัปเดตให้ทันสมัยอยู่เสมอผ่าน _อัปเดต > Omarchy_ ในเมนู Omarchy (`Super + Space`)
 
-ตัว Omarchy เองติดตั้งเป็นแพ็กเกจ pacman ปกติจาก [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs) ดังนั้นการอัปเดตจะติดตั้ง [รุ่นล่าสุดของ Omarchy](https://github.com/omacom/omarchy/releases) รันการย้ายข้อมูลที่ค้างอยู่ทั้งหมดเพื่อให้ระบบของคุณสอดคล้องกับรุ่นล่าสุด และอัปเดตแพ็กเกจระบบทั้งหมดจาก [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) และ [AUR](https://aur.archlinux.org/) (หากคุณติดตั้งแพ็กเกจ AUR ใด ๆ ไว้)
+ตัว Omarchy เองติดตั้งเป็นแพ็กเกจ pacman ปกติจาก [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs) ดังนั้นการอัปเดตจะติดตั้ง [รุ่นล่าสุดของ Omarchy](https://github.com/nomarchs/nomarchy/releases) รันการย้ายข้อมูลที่ค้างอยู่ทั้งหมดเพื่อให้ระบบของคุณสอดคล้องกับรุ่นล่าสุด และอัปเดตแพ็กเกจระบบทั้งหมดจาก [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) และ [AUR](https://aur.archlinux.org/) (หากคุณติดตั้งแพ็กเกจ AUR ใด ๆ ไว้)
 
 เมื่อมีรุ่นใหม่ออกมา ไอคอนลูกศรวงกลมจะปรากฏทางด้านขวาของนาฬิกาของคุณ คลิกที่ไอคอนนั้นแล้วกระบวนการอัปเดตจะเริ่มขึ้น
 
@@ -10,7 +10,7 @@ Omarchy และแพ็กเกจของคุณจะได้รับ
 
 ### สี่ช่องทาง
 
-Omarchy อัปเดตผ่านสี่ช่องทาง ได้แก่ stable, RC, edge และ dev การติดตั้งใหม่จะเริ่มต้นที่ช่องทาง stable ซึ่งติดตาม [รุ่นอย่างเป็นทางการ](https://github.com/omacom/omarchy/releases/) รวมถึง [Omarchy Arch mirror แบบ stable](https://github.com/omacom-io/omarchy-mirror) ที่ตามหลังรุ่นล่าสุดอยู่หนึ่งเดือน เพื่อให้เราตรวจพบความไม่เข้ากันใหม่ ๆ ที่ต้องเปลี่ยนการตั้งค่าก่อนที่จะก่อปัญหาให้กับผู้ใช้
+Omarchy อัปเดตผ่านสี่ช่องทาง ได้แก่ stable, RC, edge และ dev การติดตั้งใหม่จะเริ่มต้นที่ช่องทาง stable ซึ่งติดตาม [รุ่นอย่างเป็นทางการ](https://github.com/nomarchs/nomarchy/releases/) รวมถึง [Omarchy Arch mirror แบบ stable](https://github.com/omacom-io/omarchy-mirror) ที่ตามหลังรุ่นล่าสุดอยู่หนึ่งเดือน เพื่อให้เราตรวจพบความไม่เข้ากันใหม่ ๆ ที่ต้องเปลี่ยนการตั้งค่าก่อนที่จะก่อปัญหาให้กับผู้ใช้
 
 แต่หากคุณอยากช่วยตรวจหาปัญหาที่อาจเกิดขึ้นเหล่านั้น คุณสามารถใช้ช่องทาง edge ได้ ช่องทางนี้จะทำให้แพ็กเกจ Omarchy ของคุณติดตามบิลด์พัฒนาล่าสุด และให้คุณอัปเดตเป็นแพ็กเกจ Arch ล่าสุดได้ทันทีที่มีให้ใช้งาน คุณควรทำเช่นนี้ก็ต่อเมื่อคุณมีประสบการณ์กับ Linux และรู้วิธีคืนระบบที่มีปัญหา
 

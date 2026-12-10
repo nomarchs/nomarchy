@@ -2,7 +2,7 @@
 
 Omarchyとあなたのパッケージは、Omarchyメニュー（`Super + Space`）の_Update > Omarchy_から最新の状態に保てます。
 
-Omarchy自体は、[Omarchyパッケージリポジトリ](https://github.com/omacom-io/omarchy-pkgs)から通常のpacmanパッケージとしてインストールされます。そのため、アップデートでは[Omarchyの最新リリース](https://github.com/omacom/omarchy/releases)がインストールされ、保留中の移行処理がすべて実行されてシステムが最新版に同期し、[Omarchy Archミラー](https://github.com/omacom-io/omarchy-mirror)と[AUR](https://aur.archlinux.org/)（AURパッケージをインストールしている場合）からすべてのシステムパッケージが更新されます。
+Omarchy自体は、[Omarchyパッケージリポジトリ](https://github.com/nomarchs/nomarchy-pkgs)から通常のpacmanパッケージとしてインストールされます。そのため、アップデートでは[Omarchyの最新リリース](https://github.com/nomarchs/nomarchy/releases)がインストールされ、保留中の移行処理がすべて実行されてシステムが最新版に同期し、[Omarchy Archミラー](https://github.com/omacom-io/omarchy-mirror)と[AUR](https://aur.archlinux.org/)（AURパッケージをインストールしている場合）からすべてのシステムパッケージが更新されます。
 
 新しいリリースが公開されると、時計の右側に円形の矢印アイコンが表示されます。それをクリックすれば、アップデート処理が開始されます。
 
@@ -10,7 +10,7 @@ Omarchy自体は、[Omarchyパッケージリポジトリ](https://github.com/om
 
 ### 4つのチャンネル
 
-Omarchyは、stable、RC、edge、devの4つのチャンネルで更新されます。新規インストールではstableチャンネルから始まります。これは[公式リリース](https://github.com/omacom/omarchy/releases/)を追跡し、あわせて最新の状態より1か月遅れて運用されている[stable版Omarchy Archミラー](https://github.com/omacom-io/omarchy-mirror)も追跡します。これにより、設定変更が必要な新しい非互換性があれば、それが人々に問題を引き起こす前に把握できます。
+Omarchyは、stable、RC、edge、devの4つのチャンネルで更新されます。新規インストールではstableチャンネルから始まります。これは[公式リリース](https://github.com/nomarchs/nomarchy/releases/)を追跡し、あわせて最新の状態より1か月遅れて運用されている[stable版Omarchy Archミラー](https://github.com/omacom-io/omarchy-mirror)も追跡します。これにより、設定変更が必要な新しい非互換性があれば、それが人々に問題を引き起こす前に把握できます。
 
 しかし、そうした潜在的な問題を見つける手伝いをしたいなら、edgeチャンネルで運用できます。これにより、Omarchyパッケージは最新の開発ビルドを追跡し続け、最新のArchパッケージが利用可能になり次第アップデートできます。これはLinuxに精通し、問題が起きたシステムの復旧方法を知っている人にだけおすすめします。
 

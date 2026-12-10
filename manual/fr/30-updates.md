@@ -2,7 +2,7 @@
 
 Omarchy et vos paquets sont maintenus à jour via _Mise à jour > Omarchy_ dans le menu Omarchy (`Super + Space`).
 
-Omarchy lui-même est installé sous forme de paquets pacman ordinaires depuis le [dépôt de paquets Omarchy](https://github.com/omacom-io/omarchy-pkgs), donc une mise à jour installe [la dernière version d'Omarchy](https://github.com/omacom/omarchy/releases), exécute toutes les migrations en attente pour synchroniser votre système avec la dernière version, et met à jour tous les paquets système depuis le [miroir Arch d'Omarchy](https://github.com/omacom-io/omarchy-mirror) et [AUR](https://aur.archlinux.org/) (si vous avez installé des paquets AUR).
+Omarchy lui-même est installé sous forme de paquets pacman ordinaires depuis le [dépôt de paquets Omarchy](https://github.com/nomarchs/nomarchy-pkgs), donc une mise à jour installe [la dernière version d'Omarchy](https://github.com/nomarchs/nomarchy/releases), exécute toutes les migrations en attente pour synchroniser votre système avec la dernière version, et met à jour tous les paquets système depuis le [miroir Arch d'Omarchy](https://github.com/omacom-io/omarchy-mirror) et [AUR](https://aur.archlinux.org/) (si vous avez installé des paquets AUR).
 
 Quand de nouvelles versions sortent, une icône en forme de flèche circulaire apparaît à droite de votre horloge. Cliquez dessus et le processus de mise à jour démarre.
 
@@ -10,7 +10,7 @@ Quand de nouvelles versions sortent, une icône en forme de flèche circulaire a
 
 ### Quatre canaux
 
-Omarchy est mis à jour via quatre canaux : stable, RC, edge et dev. Les nouvelles installations démarrent sur le canal stable, qui suit les [versions officielles](https://github.com/omacom/omarchy/releases/), ainsi que le [miroir Arch stable d'Omarchy](https://github.com/omacom-io/omarchy-mirror) qui a un mois de retard sur les dernières versions, pour que nous puissions détecter les nouvelles incompatibilités qui exigent des changements de configuration avant qu'elles ne posent problème aux gens.
+Omarchy est mis à jour via quatre canaux : stable, RC, edge et dev. Les nouvelles installations démarrent sur le canal stable, qui suit les [versions officielles](https://github.com/nomarchs/nomarchy/releases/), ainsi que le [miroir Arch stable d'Omarchy](https://github.com/omacom-io/omarchy-mirror) qui a un mois de retard sur les dernières versions, pour que nous puissions détecter les nouvelles incompatibilités qui exigent des changements de configuration avant qu'elles ne posent problème aux gens.
 
 Mais si vous voulez aider à repérer ces problèmes potentiels, vous pouvez passer sur le canal edge. Vos paquets Omarchy suivront alors les dernières versions de développement, et vous pourrez mettre à jour vers les derniers paquets Arch dès qu'ils sont disponibles. Ne le faites que si vous avez de l'expérience avec Linux et que vous savez récupérer un système qui a des problèmes.
 

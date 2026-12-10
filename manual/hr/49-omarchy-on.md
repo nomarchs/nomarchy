@@ -26,4 +26,4 @@ Omarchy je zapravo Arch + Hyprland, ali Henry Sipp je [prenio bit postave na Nix
 
 ### Nešto drugo!
 
-Ako pokušavate pokrenuti Omarchy na konfiguraciji koja nije zadana, trebali biste se pridružiti kanalu #omarchy-on-other na [našem Discordu zajednice](https://discord.gg/tXFUdasqhY).
+Ako pokušavate pokrenuti Omarchy na konfiguraciji koja nije zadana, trebali biste se pridružiti kanalu #omarchy-on-other na [našem Discordu zajednice](https://github.com/nomarchs/nomarchy/discussions).

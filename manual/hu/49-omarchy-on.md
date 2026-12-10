@@ -26,4 +26,4 @@ Az Omarchy valójában Arch + Hyprland, de Henry Sipp [portolta a beállítás l
 
 ### Valami más!
 
-Ha az Omarchyt egy nem alapértelmezett konfiguráción próbálod futtatni, csatlakoznod kell a #omarchy-on-other csatornához [a közösségi Discordunkon](https://discord.gg/tXFUdasqhY).
+Ha az Omarchyt egy nem alapértelmezett konfiguráción próbálod futtatni, csatlakoznod kell a #omarchy-on-other csatornához [a közösségi Discordunkon](https://github.com/nomarchs/nomarchy/discussions).

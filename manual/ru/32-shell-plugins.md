@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Это запускает те же проверки, которые оболочка выполняет во время загрузки: версию схемы, обязательные поля, id, который не зарезервирован, точки входа, являющиеся безопасными относительными путями и действительно существующие, точку входа для каждого заявленного вами вида и отсутствие символических ссылок где-либо внутри папки.
 
-О разработке плагинов см. [справочник по оболочке](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) и [каталог плагинов первого уровня](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+О разработке плагинов см. [справочник по оболочке](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) и [каталог плагинов первого уровня](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Делитесь своими со всем миром
 

@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Det kører de samme tjek, som skallen gør ved indlæsningstid: skemaversionen, de påkrævede felter, et id, der ikke er reserveret, indgangspunkter, der er sikre relative stier og faktisk eksisterer, et indgangspunkt for hver type, du gjorde krav på, og ingen symlinks nogen steder inde i mappen.
 
-Til plugin-udvikling, se [shell-referencen](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) og [katalog over førsteparts-plugins](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Til plugin-udvikling, se [shell-referencen](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) og [katalog over førsteparts-plugins](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Dele dine med verden
 

@@ -26,4 +26,4 @@ Omarchy kweli ni Arch + Hyprland, lakini Henry Sipp [amehamisha kiini cha usanid
 
 ### Kitu kingine!
 
-Kama unajaribu kufanya Omarchy iendeshwe kwenye usanidi ambao si wa chaguomsingi, unapaswa kujiunga na chaneli ya #omarchy-on-other kwenye [Discord ya jumuiya yetu](https://discord.gg/tXFUdasqhY).
+Kama unajaribu kufanya Omarchy iendeshwe kwenye usanidi ambao si wa chaguomsingi, unapaswa kujiunga na chaneli ya #omarchy-on-other kwenye [Discord ya jumuiya yetu](https://github.com/nomarchs/nomarchy/discussions).

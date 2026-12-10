@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Bu, kabuğun yükleme sırasında yaptığı aynı kontrolleri çalıştırır: şema sürümü, gerekli alanlar, ayrılmamış bir kimlik, güvenli göreli yollar olan ve gerçekten var olan giriş noktaları, talep ettiğiniz her tür için bir giriş noktası ve klasör içinde hiçbir sembolik bağ yok.
 
-Eklenti geliştirme için, [kabuk referansına](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) ve [birinci taraf eklenti kataloğuna](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md) bakın.
+Eklenti geliştirme için, [kabuk referansına](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) ve [birinci taraf eklenti kataloğuna](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md) bakın.
 
 ## Kendinizinkini dünyayla paylaşmak
 

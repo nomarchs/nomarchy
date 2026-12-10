@@ -2,7 +2,7 @@
 
 Omarchy tiek instalēta, izmantojot ISO. Varat izvēlēties starp pilna diska instalāciju, kas pārņem visu disku, vai instalāciju brīvajā vietā, kas ievieto Omarchy nepiešķirtajā vietā diskā — tā jūs veicat dubulto palaišanu līdzās Windows vai citai OS (skatiet [dubultās palaišanas instalāciju](50-dual-boot-install.md) — ņemiet vērā, ka vispirms Windows būs jāizslēdz BitLocker). Abos gadījumos instalācija pēc noklusējuma izmanto pilnu šifrēšanu, un pilna diska opcija izdzēsīs atlasīto disku, tāpēc pirms esoša diska izmantošanas noteikti izveidojiet rezerves kopiju!
 
-Vispirms [lejupielādējiet Omarchy ISO](https://omarchy.org/), ievietojiet to USB zibatmiņā (izmantojiet [Rufus](https://rufus.ie/) operētājsistēmā Windows, [balenaEtcher](https://etcher.balena.io/) operētājsistēmā Mac vai [caligula](https://github.com/ifd3f/caligula) operētājsistēmā Linux) un palaidiet no zibatmiņas.
+Vispirms [lejupielādējiet Omarchy ISO](https://github.com/nomarchs/nomarchy), ievietojiet to USB zibatmiņā (izmantojiet [Rufus](https://rufus.ie/) operētājsistēmā Windows, [balenaEtcher](https://etcher.balena.io/) operētājsistēmā Mac vai [caligula](https://github.com/ifd3f/caligula) operētājsistēmā Linux) un palaidiet no zibatmiņas.
 
 _BIOS ir jāizslēdz Secure Boot un/vai TPM. Tie ir jāizslēdz, lai varētu instalēt Omarchy. Tās ir Microsoft drošības shēmas, kas paredzētas Windows un ar Microsoft saistītajām Linux distribūcijām._
 
@@ -40,4 +40,4 @@ Omarchy runā 50 valodās — tajā pašā kopumā kā omarchy.org — un angļu
 
 ### Palīdzība, ja esat iestrēdzis
 
-Ja esat iestrēdzis, parasti varat atrast kādu, kas vēlas palīdzēt, kanālā _#omarchy-help_ [kopienas Discord](https://omarchy.org/discord).
+Ja esat iestrēdzis, parasti varat atrast kādu, kas vēlas palīdzēt, kanālā _#omarchy-help_ [kopienas Discord](https://github.com/nomarchs/nomarchy/discussions).

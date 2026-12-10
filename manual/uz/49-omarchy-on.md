@@ -26,4 +26,4 @@ Omarchy haqiqatan Arch + Hyprland, ammo Henry Sipp [sozlashning mohiyatini NixOS
 
 ### Boshqa biror narsa!
 
-Agar siz Omarchy ni standart boʻlmagan konfiguratsiyada ishlatishga urinayotgan boʻlsangiz, [hamjamiyat Discordimizda](https://discord.gg/tXFUdasqhY) #omarchy-on-other kanaliga qoʻshilishingiz kerak.
+Agar siz Omarchy ni standart boʻlmagan konfiguratsiyada ishlatishga urinayotgan boʻlsangiz, [hamjamiyat Discordimizda](https://github.com/nomarchs/nomarchy/discussions) #omarchy-on-other kanaliga qoʻshilishingiz kerak.

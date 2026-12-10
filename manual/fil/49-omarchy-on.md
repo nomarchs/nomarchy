@@ -26,4 +26,4 @@ Ang Omarchy ay talagang Arch + Hyprland, pero si Henry Sipp ay [nag-port ng esen
 
 ### Ibang bagay!
 
-Kung sinusubukan mong paganahin ang Omarchy sa isang konpigurasyong hindi ang default, dapat kang sumali sa channel na #omarchy-on-other sa [aming Discord ng komunidad](https://discord.gg/tXFUdasqhY).
+Kung sinusubukan mong paganahin ang Omarchy sa isang konpigurasyong hindi ang default, dapat kang sumali sa channel na #omarchy-on-other sa [aming Discord ng komunidad](https://github.com/nomarchs/nomarchy/discussions).

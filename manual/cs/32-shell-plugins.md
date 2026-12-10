@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Tím se spustí stejné kontroly, které shell provádí při načítání: verzi schématu, povinná pole, id, které není vyhrazené, vstupní body, které jsou bezpečnými relativními cestami a skutečně existují, vstupní bod pro každý druh, který jste si nárokovali, a žádné symbolické odkazy nikde uvnitř složky.
 
-Pro vývoj zásuvných modulů se podívejte na [referenci shellu](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) a [katalog zásuvných modulů první strany](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Pro vývoj zásuvných modulů se podívejte na [referenci shellu](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) a [katalog zásuvných modulů první strany](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Sdílení vašich modulů se světem
 

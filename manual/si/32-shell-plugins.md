@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 එය ෂෙලය පූරණය කිරීමේදී කරන පරීක්ෂාවන්ම පවත්වාගෙන යයි: යෝජනා අනුවාදය, අවශ්‍ය ක්ෂේත්‍ර, රක්ෂිත නොවන id එක, ආරක්ෂිත සාපේක්ෂ මාර්ග සහ සැබවින්ම පවතින ඇතුළු වීමේ ලක්ෂ්‍ය, ඔබ හිමිකම් පෑ සෑම වර්ගයක් සඳහාම ඇතුළු වීමේ ලක්ෂ්‍යයක්, සහ නාමාවලිය ඇතුළත කොහේකවත් අනුලකුණු සබැඳි නැත.
 
-ප්ලගින සංවර්ධනය සඳහා, [ෂෙල් යොමුව](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) සහ [පළමු-පාර්ශවීය ප්ලගින නාමවාලිය](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md) බලන්න.
+ප්ලගින සංවර්ධනය සඳහා, [ෂෙල් යොමුව](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) සහ [පළමු-පාර්ශවීය ප්ලගින නාමවාලිය](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md) බලන්න.
 
 ## ඔබේ ඒවා ලෝකය සමඟ බෙදාගැනීම
 

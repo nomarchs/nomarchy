@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 这会运行 shell 在加载时做的相同检查：架构版本、必需字段、未被保留的 id、安全相对路径且确实存在的入口点、你声明的每个 kind 都有一个入口点，以及文件夹内任何地方都没有符号链接。
 
-有关插件开发，请参阅 [shell 参考](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) 和[第一方插件目录](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md)。
+有关插件开发，请参阅 [shell 参考](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) 和[第一方插件目录](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md)。
 
 ## 与全世界分享你的插件
 

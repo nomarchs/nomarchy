@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 यह वही जाँच चलाता है जो शेल लोड समय पर करता है: स्कीमा संस्करण, आवश्यक फ़ील्ड, आरक्षित न होने वाली id, सुरक्षित सापेक्ष पथ वाले और वास्तव में मौजूद प्रवेश बिंदु, आपके द्वारा दावा किए गए हर प्रकार के लिए एक प्रवेश बिंदु, और फ़ोल्डर के अंदर कहीं भी कोई सिमलिंक नहीं।
 
-प्लगइन डेवलपमेंट के लिए, [शेल संदर्भ](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) और [प्रथम-पक्ष प्लगइन कैटलॉग](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md) देखें।
+प्लगइन डेवलपमेंट के लिए, [शेल संदर्भ](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) और [प्रथम-पक्ष प्लगइन कैटलॉग](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md) देखें।
 
 ## अपना दुनिया के साथ साझा करना
 

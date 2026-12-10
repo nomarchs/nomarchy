@@ -2,7 +2,7 @@
 
 Omarchy og pökkunum þínum er haldið uppfærðum í gegnum _Update > Omarchy_ í Omarchy-valmyndinni (`Super + Space`).
 
-Omarchy sjálft er sett upp sem venjulegir pacman-pakkar frá [pakkageymslu Omarchy](https://github.com/omacom-io/omarchy-pkgs), svo uppfærsla setur upp [nýjustu útgáfu Omarchy](https://github.com/omacom/omarchy/releases), keyrir allar biðjandi flutninga til að samstilla kerfið þitt við það nýjasta og uppfærir alla kerfispakka frá [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) og [AUR](https://aur.archlinux.org/) (ef þú hefur sett upp einhverja AUR-pakka).
+Omarchy sjálft er sett upp sem venjulegir pacman-pakkar frá [pakkageymslu Omarchy](https://github.com/nomarchs/nomarchy-pkgs), svo uppfærsla setur upp [nýjustu útgáfu Omarchy](https://github.com/nomarchs/nomarchy/releases), keyrir allar biðjandi flutninga til að samstilla kerfið þitt við það nýjasta og uppfærir alla kerfispakka frá [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) og [AUR](https://aur.archlinux.org/) (ef þú hefur sett upp einhverja AUR-pakka).
 
 Þegar nýjar útgáfur koma út birtist tákn með hringör hægra megin við klukkuna þína. Smelltu á það og uppfærsluferlið hefst.
 
@@ -10,7 +10,7 @@ Omarchy sjálft er sett upp sem venjulegir pacman-pakkar frá [pakkageymslu Omar
 
 ### Fjórar rásir
 
-Omarchy er uppfært eftir fjórum rásum: stable, RC, edge og dev. Nýjar uppsetningar byrja á stable-rásinni, sem fylgir [opinberum útgáfum](https://github.com/omacom/omarchy/releases/), sem og [stöðuga Omarchy Arch-speglinum](https://github.com/omacom-io/omarchy-mirror) sem er einum mánuði á eftir því nýjasta, svo við getum gripið nýjan ósamrýmanleika sem krefst stillingabreytinga áður en hann veldur fólki vandræðum.
+Omarchy er uppfært eftir fjórum rásum: stable, RC, edge og dev. Nýjar uppsetningar byrja á stable-rásinni, sem fylgir [opinberum útgáfum](https://github.com/nomarchs/nomarchy/releases/), sem og [stöðuga Omarchy Arch-speglinum](https://github.com/omacom-io/omarchy-mirror) sem er einum mánuði á eftir því nýjasta, svo við getum gripið nýjan ósamrýmanleika sem krefst stillingabreytinga áður en hann veldur fólki vandræðum.
 
 En ef þú vilt hjálpa til við að koma auga á þessi hugsanlegu vandamál geturðu keyrt á edge-rásinni. Þá munu Omarchy-pakkarnir þínir fylgja nýjustu þróunarútgáfum og þú getur uppfært í nýjustu Arch-pakkana um leið og þeir verða fáanlegir. Þú ættir aðeins að gera þetta ef þú hefur reynslu af Linux og veist hvernig á að bjarga kerfi sem lendir í vandræðum.
 

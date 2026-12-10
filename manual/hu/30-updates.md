@@ -2,7 +2,7 @@
 
 Az Omarchy és a csomagjaid naprakészen tartása az Omarchy menüben (`Super + Space`) található _Frissítés > Omarchy_ ponttal történik.
 
-Az Omarchy maga szokásos pacman csomagokként települ az [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs) tárolóból, így egy frissítés telepíti [a legújabb Omarchy kiadást](https://github.com/omacom/omarchy/releases), lefuttatja az összes függőben lévő migrációt, hogy a rendszered szinkronba kerüljön a legújabbal, és frissíti az összes rendszercsomagot az [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) tükörről és az [AUR](https://aur.archlinux.org/) tárolóból (ha telepítettél bármilyen AUR csomagot).
+Az Omarchy maga szokásos pacman csomagokként települ az [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs) tárolóból, így egy frissítés telepíti [a legújabb Omarchy kiadást](https://github.com/nomarchs/nomarchy/releases), lefuttatja az összes függőben lévő migrációt, hogy a rendszered szinkronba kerüljön a legújabbal, és frissíti az összes rendszercsomagot az [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) tükörről és az [AUR](https://aur.archlinux.org/) tárolóból (ha telepítettél bármilyen AUR csomagot).
 
 Amikor új kiadások érkeznek, egy kör alakú nyíl ikon jelenik meg az órád jobb oldalán. Kattints rá, és a frissítési folyamat elindul.
 
@@ -10,7 +10,7 @@ Amikor új kiadások érkeznek, egy kör alakú nyíl ikon jelenik meg az órád
 
 ### Négy csatorna
 
-Az Omarchy négy csatornán frissül: stable, RC, edge és dev. Az új telepítések a stable csatornán indulnak, amely a [hivatalos kiadásokat](https://github.com/omacom/omarchy/releases/) követi, valamint a [stable Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) tükröt, amely egy hónappal lemaradva követi a legújabbat, így még azelőtt elkaphatjuk az esetleges új inkompatibilitásokat, amelyek konfigurációs változtatásokat igényelnek, mielőtt problémát okoznának bárkinek.
+Az Omarchy négy csatornán frissül: stable, RC, edge és dev. Az új telepítések a stable csatornán indulnak, amely a [hivatalos kiadásokat](https://github.com/nomarchs/nomarchy/releases/) követi, valamint a [stable Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) tükröt, amely egy hónappal lemaradva követi a legújabbat, így még azelőtt elkaphatjuk az esetleges új inkompatibilitásokat, amelyek konfigurációs változtatásokat igényelnek, mielőtt problémát okoznának bárkinek.
 
 De ha szívesen segítenél kiszúrni ezeket a lehetséges problémákat, futtathatod az edge csatornát. Így az Omarchy csomagjaid a legújabb fejlesztői buildeket követik, és a legújabb Arch csomagokra is frissíthetsz, amint elérhetővé válnak. Csak akkor tedd ezt, ha tapasztalt Linux-felhasználó vagy, és tudod, hogyan kell helyreállítani egy problémás rendszert.
 

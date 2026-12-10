@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 那會執行 shell 在載入時執行的相同檢查：綱要版本、必填欄位、未被保留的 id、安全的相對路徑且實際存在的進入點、你所聲稱的每個種類都有進入點，以及資料夾內任何地方都沒有符號連結。
 
-關於外掛程式開發，請參閱 [shell 參考文件](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md)和[第一方外掛程式目錄](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md)。
+關於外掛程式開發，請參閱 [shell 參考文件](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md)和[第一方外掛程式目錄](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md)。
 
 ## 與世界分享你的成果
 

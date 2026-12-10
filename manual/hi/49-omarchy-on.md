@@ -26,4 +26,4 @@ Omarchy वास्तव में Arch + Hyprland है, लेकिन Hen
 
 ### कुछ और!
 
-अगर आप Omarchy को किसी ऐसे कॉन्फ़िगरेशन पर चलाने का प्रयास कर रहे हैं जो डिफ़ॉल्ट नहीं है, तो आपको [हमारे समुदाय Discord](https://discord.gg/tXFUdasqhY) पर #omarchy-on-other चैनल से जुड़ना चाहिए।
+अगर आप Omarchy को किसी ऐसे कॉन्फ़िगरेशन पर चलाने का प्रयास कर रहे हैं जो डिफ़ॉल्ट नहीं है, तो आपको [हमारे समुदाय Discord](https://github.com/nomarchs/nomarchy/discussions) पर #omarchy-on-other चैनल से जुड़ना चाहिए।

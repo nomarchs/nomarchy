@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Tas palaiž tās pašas pārbaudes, ko čaula veic ielādes laikā: shēmas versiju, nepieciešamos laukus, nerezervētu identifikatoru, drošus relatīvus ceļus, kas patiesībā pastāv, — ieejas punktu katram jūsu pieprasītajam veidam, un nevienu simbolisko saiti nekādā vietā mapes iekšienē.
 
-Par spraudņu izstrādi skatiet [čaulas atsauci](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) un [pirmās puses spraudņu katalogu](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Par spraudņu izstrādi skatiet [čaulas atsauci](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) un [pirmās puses spraudņu katalogu](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Sava koplietošana ar pasauli
 

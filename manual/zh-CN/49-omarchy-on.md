@@ -26,4 +26,4 @@ Omarchy 本质上是 Arch + Hyprland，但 Henry Sipp 已经[将该设置的本�
 
 ### 其他东西！
 
-如果你试图将 Omarchy 运行在非默认配置上，你应该加入[我们社区 Discord](https://discord.gg/tXFUdasqhY) 中的 #omarchy-on-other 频道。
+如果你试图将 Omarchy 运行在非默认配置上，你应该加入[我们社区 Discord](https://github.com/nomarchs/nomarchy/discussions) 中的 #omarchy-on-other 频道。

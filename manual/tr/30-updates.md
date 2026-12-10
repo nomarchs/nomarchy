@@ -2,7 +2,7 @@
 
 Omarchy ve paketleriniz, Omarchy menüsündeki (`Super + Space`) _Update > Omarchy_ aracılığıyla güncel tutulur.
 
-Omarchy'nin kendisi, [Omarchy Paket Deposu](https://github.com/omacom-io/omarchy-pkgs) üzerinden normal pacman paketleri olarak kurulur; dolayısıyla bir güncelleme [en son Omarchy sürümünü](https://github.com/omacom/omarchy/releases) kurar, sisteminizi en son sürümle senkronize etmek için bekleyen tüm geçişleri çalıştırır ve [Omarchy Arch Yansısı](https://github.com/omacom-io/omarchy-mirror) ile [AUR](https://aur.archlinux.org/) üzerindeki tüm sistem paketlerini günceller (herhangi bir AUR paketi kurduysanız).
+Omarchy'nin kendisi, [Omarchy Paket Deposu](https://github.com/nomarchs/nomarchy-pkgs) üzerinden normal pacman paketleri olarak kurulur; dolayısıyla bir güncelleme [en son Omarchy sürümünü](https://github.com/nomarchs/nomarchy/releases) kurar, sisteminizi en son sürümle senkronize etmek için bekleyen tüm geçişleri çalıştırır ve [Omarchy Arch Yansısı](https://github.com/omacom-io/omarchy-mirror) ile [AUR](https://aur.archlinux.org/) üzerindeki tüm sistem paketlerini günceller (herhangi bir AUR paketi kurduysanız).
 
 Yeni sürümler çıktığında, saatinizin sağında bir daire ok simgesi görünecektir. Ona tıklayın, güncelleme işlemi başlayacaktır.
 
@@ -10,7 +10,7 @@ Yeni sürümler çıktığında, saatinizin sağında bir daire ok simgesi gör�
 
 ### Dört kanal
 
-Omarchy dört kanal üzerinden güncellenir: stable, RC, edge ve dev. Yeni kurulumlar, [resmi sürümleri](https://github.com/omacom/omarchy/releases/) takip eden stable kanalıyla başlar. Aynı zamanda bir ay geriden gelen [kararlı Omarchy Arch yansısını](https://github.com/omacom-io/omarchy-mirror) kullanır; böylece yapılandırma değişikliği gerektiren yeni uyumsuzlukları, insanlara sorun çıkarmadan önce yakalayabiliriz.
+Omarchy dört kanal üzerinden güncellenir: stable, RC, edge ve dev. Yeni kurulumlar, [resmi sürümleri](https://github.com/nomarchs/nomarchy/releases/) takip eden stable kanalıyla başlar. Aynı zamanda bir ay geriden gelen [kararlı Omarchy Arch yansısını](https://github.com/omacom-io/omarchy-mirror) kullanır; böylece yapılandırma değişikliği gerektiren yeni uyumsuzlukları, insanlara sorun çıkarmadan önce yakalayabiliriz.
 
 Ama bu olası sorunları tespit etmeye yardımcı olmak isterseniz, edge kanalında çalışabilirsiniz. Bu, Omarchy paketlerinizin en son geliştirme derlemelerini takip etmesini sağlar ve en son Arch paketlerine çıkar çıkmaz güncellemenize olanak tanır. Bunu yalnızca Linux konusunda deneyimliyseniz ve sorun yaşayan bir sistemi nasıl kurtaracağınızı biliyorsanız yapmalısınız.
 

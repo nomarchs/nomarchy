@@ -2,7 +2,7 @@
 
 Omarchy s'installe à l'aide d'une ISO. Vous pouvez choisir entre une installation sur l'intégralité du disque, qui s'empare de tout le disque, ou une installation dans l'espace libre, qui place Omarchy dans l'espace non alloué d'un disque — c'est comme ça que vous démarrez en dual boot aux côtés de Windows ou d'un autre OS (voir [installation en dual boot](50-dual-boot-install.md) — notez que vous devrez d'abord désactiver BitLocker dans Windows). Dans les deux cas, l'installation active le chiffrement complet par défaut, et l'option d'installation sur l'intégralité du disque effacera le disque sélectionné, alors assurez-vous de faire une sauvegarde avant d'en utiliser un existant !
 
-[Téléchargez l'ISO d'Omarchy](https://omarchy.org/) d'abord, mettez-la sur une clé USB (utilisez [Rufus](https://rufus.ie/) sur Windows, [balenaEtcher](https://etcher.balena.io/) sur Mac, ou [caligula](https://github.com/ifd3f/caligula) sur Linux), et démarrez depuis la clé.
+[Téléchargez l'ISO d'Omarchy](https://github.com/nomarchs/nomarchy) d'abord, mettez-la sur une clé USB (utilisez [Rufus](https://rufus.ie/) sur Windows, [balenaEtcher](https://etcher.balena.io/) sur Mac, ou [caligula](https://github.com/ifd3f/caligula) sur Linux), et démarrez depuis la clé.
 
 _Vous devez désactiver Secure Boot et/ou TPM dans le BIOS. Vous devez les désactiver pour pouvoir installer Omarchy. Ce sont des dispositifs de sécurité de Microsoft pensés pour Windows et les distributions Linux affiliées à Microsoft._
 
@@ -40,4 +40,4 @@ Omarchy parle 50 langues — le même ensemble que omarchy.org — et l'anglais 
 
 ### De l'aide si vous êtes bloqué
 
-Si vous êtes bloqué, vous pouvez généralement trouver quelqu'un prêt à vous aider dans le canal _#omarchy-help_ sur [le Discord de la communauté](https://omarchy.org/discord).
+Si vous êtes bloqué, vous pouvez généralement trouver quelqu'un prêt à vous aider dans le canal _#omarchy-help_ sur [le Discord de la communauté](https://github.com/nomarchs/nomarchy/discussions).

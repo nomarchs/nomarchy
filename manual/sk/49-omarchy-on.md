@@ -26,4 +26,4 @@ Omarchy je vlastne Arch + Hyprland, ale Henry Sipp [preniesol podstatu nastaveni
 
 ### Niečo iné!
 
-Ak sa pokúšate rozbehnúť Omarchy na konfigurácii, ktorá nie je predvolená, mali by ste sa pripojiť ku kanálu #omarchy-on-other na [našom komunitnom Discorde](https://discord.gg/tXFUdasqhY).
+Ak sa pokúšate rozbehnúť Omarchy na konfigurácii, ktorá nie je predvolená, mali by ste sa pripojiť ku kanálu #omarchy-on-other na [našom komunitnom Discorde](https://github.com/nomarchs/nomarchy/discussions).

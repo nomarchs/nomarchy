@@ -26,4 +26,4 @@ Omarchy patiesībā ir Arch + Hyprland, bet Henry Sipp ir [pārnesis iestatījum
 
 ### Kaut kas cits!
 
-Ja mēģināt panākt, lai Omarchy darbotos konfigurācijā, kas nav noklusējuma, jums vajadzētu pievienoties kanālam #omarchy-on-other [mūsu kopienas Discord](https://discord.gg/tXFUdasqhY).
+Ja mēģināt panākt, lai Omarchy darbotos konfigurācijā, kas nav noklusējuma, jums vajadzētu pievienoties kanālam #omarchy-on-other [mūsu kopienas Discord](https://github.com/nomarchs/nomarchy/discussions).

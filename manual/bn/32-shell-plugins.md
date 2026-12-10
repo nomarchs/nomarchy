@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 এটি লোডের সময় শেল যেসব যাচাই চালায় সেগুলোই চালায়: স্কিমার সংস্করণ, আবশ্যিক ক্ষেত্রগুলো, সংরক্ষিত নয় এমন একটি আইডি, নিরাপদ আপেক্ষিক পাথ এবং আসলে বিদ্যমান এন্ট্রি পয়েন্ট, আপনি দাবি করা প্রতিটি ধরনের জন্য একটি এন্ট্রি পয়েন্ট এবং ফোল্ডারের ভেতরে কোথাও কোনো সিমলিংক না থাকা।
 
-প্লাগিন ডেভেলপমেন্টের জন্য, [শেল রেফারেন্স](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) এবং [প্রথম-পক্ষের প্লাগিন ক্যাটালগ](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md) দেখুন।
+প্লাগিন ডেভেলপমেন্টের জন্য, [শেল রেফারেন্স](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) এবং [প্রথম-পক্ষের প্লাগিন ক্যাটালগ](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md) দেখুন।
 
 ## নিজেরটা বিশ্বের সঙ্গে ভাগ করা
 

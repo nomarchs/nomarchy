@@ -26,4 +26,4 @@ Omarchy er í raun Arch + Hyprland, en Henry Sipp hefur [fært kjarna uppsetning
 
 ### Eitthvað annað!
 
-Ef þú ert að reyna að fá Omarchy til að keyra á stillingu sem er ekki sjálfgildin skaltu ganga til liðs við #omarchy-on-other rásina á [samfélags Discord](https://discord.gg/tXFUdasqhY) okkar.
+Ef þú ert að reyna að fá Omarchy til að keyra á stillingu sem er ekki sjálfgildin skaltu ganga til liðs við #omarchy-on-other rásina á [samfélags Discord](https://github.com/nomarchs/nomarchy/discussions) okkar.

@@ -26,4 +26,4 @@ Omarchy واقعی Arch + Hyprland ہے، لیکن Henry Sipp نے [سیٹ اپ 
 
 ### کچھ اور!
 
-اگر آپ Omarchy کو ایسی کنفگریشن پر چلانے کی کوشش کر رہے ہیں جو طے شدہ نہیں ہے تو آپ کو [ہماری کمیونٹی Discord](https://discord.gg/tXFUdasqhY) پر #omarchy-on-other چینل میں شامل ہونا چاہیے۔
+اگر آپ Omarchy کو ایسی کنفگریشن پر چلانے کی کوشش کر رہے ہیں جو طے شدہ نہیں ہے تو آپ کو [ہماری کمیونٹی Discord](https://github.com/nomarchs/nomarchy/discussions) پر #omarchy-on-other چینل میں شامل ہونا چاہیے۔

@@ -2,7 +2,7 @@
 
 Coinnítear Omarchy agus do phacáistí cothrom le dáta trí _Nuashonrú > Omarchy_ sa roghchlár Omarchy (`Super + Space`).
 
-Suiteáiltear Omarchy féin mar ghnáthphacáistí pacman ó [Stór Pacáistí Omarchy](https://github.com/omacom-io/omarchy-pkgs), mar sin suiteálann nuashonrú [an eisiúint is déanaí de Omarchy](https://github.com/omacom/omarchy/releases), ritheann sé aon aistrithe atá ar feitheamh chun do chóras a chur i gcomhréir leis an leagan is déanaí, agus nuashonraíonn sé gach pacáiste córais ó [Scáthán Arch Omarchy](https://github.com/omacom-io/omarchy-mirror) agus [AUR](https://aur.archlinux.org/) (má tá aon phacáistí AUR suiteáilte agat).
+Suiteáiltear Omarchy féin mar ghnáthphacáistí pacman ó [Stór Pacáistí Omarchy](https://github.com/nomarchs/nomarchy-pkgs), mar sin suiteálann nuashonrú [an eisiúint is déanaí de Omarchy](https://github.com/nomarchs/nomarchy/releases), ritheann sé aon aistrithe atá ar feitheamh chun do chóras a chur i gcomhréir leis an leagan is déanaí, agus nuashonraíonn sé gach pacáiste córais ó [Scáthán Arch Omarchy](https://github.com/omacom-io/omarchy-mirror) agus [AUR](https://aur.archlinux.org/) (má tá aon phacáistí AUR suiteáilte agat).
 
 Nuair a dhéantar eisiúintí nua, beidh deilbhín saigheade ciorclaí le feiceáil ar thaobh na láimhe deise de do chlog. Cliceáil é agus tosóidh an próiseas nuashonraithe.
 
@@ -10,7 +10,7 @@ Nuair a dhéantar eisiúintí nua, beidh deilbhín saigheade ciorclaí le feice�
 
 ### Ceithre chainéal
 
-Nuashonraítear Omarchy ar cheithre chainéal: stable, RC, edge, agus dev. Tosaíonn suiteálacha nua ar an gcainéal stable, a leanann na [heisiúintí oifigiúla](https://github.com/omacom/omarchy/releases/), chomh maith leis an [scáthán cobhsaí Arch Omarchy](https://github.com/omacom-io/omarchy-mirror) atá mí amháin taobh thiar den leagan is déanaí, ionas gur féidir linn aon neamh-chomhoiriúnachtaí nua a dteastaíonn athruithe cumraíochta uathu a aimsiú sula gcruthaíonn siad fadhbanna do dhaoine.
+Nuashonraítear Omarchy ar cheithre chainéal: stable, RC, edge, agus dev. Tosaíonn suiteálacha nua ar an gcainéal stable, a leanann na [heisiúintí oifigiúla](https://github.com/nomarchs/nomarchy/releases/), chomh maith leis an [scáthán cobhsaí Arch Omarchy](https://github.com/omacom-io/omarchy-mirror) atá mí amháin taobh thiar den leagan is déanaí, ionas gur féidir linn aon neamh-chomhoiriúnachtaí nua a dteastaíonn athruithe cumraíochta uathu a aimsiú sula gcruthaíonn siad fadhbanna do dhaoine.
 
 Ach más mian leat cabhrú leis na fadhbanna féideartha sin a aimsiú, is féidir leat rith ar an gcainéal edge. Coinneoidh sé sin do phacáistí Omarchy ag leanúint na leaganacha forbartha is déanaí, agus ligfidh sé duit nuashonrú chuig na pacáistí Arch is déanaí a luaithe a bhíonn siad ar fáil. Níor cheart duit é seo a dhéanamh ach amháin má tá taithí agat ar Linux, agus má tá a fhios agat conas córas a bhfuil fadhbanna aige a athshlánú.
 

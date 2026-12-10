@@ -2,7 +2,7 @@
 
 Omarchy und deine Pakete hältst du über _Update > Omarchy_ im Omarchy-Menü (`Super + Space`) auf dem neuesten Stand.
 
-Omarchy selbst wird als reguläre pacman-Pakete aus dem [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs) installiert, sodass ein Update [die neueste Omarchy-Version](https://github.com/omacom/omarchy/releases) installiert, alle ausstehenden Migrationen ausführt, um dein System mit der neuesten Version abzugleichen, und alle Systempakete aus dem [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) und der [AUR](https://aur.archlinux.org/) aktualisiert (falls du AUR-Pakete installiert hast).
+Omarchy selbst wird als reguläre pacman-Pakete aus dem [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs) installiert, sodass ein Update [die neueste Omarchy-Version](https://github.com/nomarchs/nomarchy/releases) installiert, alle ausstehenden Migrationen ausführt, um dein System mit der neuesten Version abzugleichen, und alle Systempakete aus dem [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) und der [AUR](https://aur.archlinux.org/) aktualisiert (falls du AUR-Pakete installiert hast).
 
 Wenn neue Versionen erscheinen, wird rechts neben deiner Uhr ein Symbol mit einem kreisförmigen Pfeil angezeigt. Klicke darauf, und der Update-Vorgang startet.
 
@@ -10,7 +10,7 @@ Wenn neue Versionen erscheinen, wird rechts neben deiner Uhr ein Symbol mit eine
 
 ### Vier Kanäle
 
-Omarchy wird über vier Kanäle aktualisiert: stable, RC, edge und dev. Neue Installationen starten auf dem stable-Kanal, der den [offiziellen Versionen](https://github.com/omacom/omarchy/releases/) folgt, sowie dem [stabilen Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror), der einen Monat hinter dem neuesten Stand liegt, damit wir neue Inkompatibilitäten, die Konfigurationsänderungen erfordern, abfangen können, bevor sie den Leuten Probleme bereiten.
+Omarchy wird über vier Kanäle aktualisiert: stable, RC, edge und dev. Neue Installationen starten auf dem stable-Kanal, der den [offiziellen Versionen](https://github.com/nomarchs/nomarchy/releases/) folgt, sowie dem [stabilen Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror), der einen Monat hinter dem neuesten Stand liegt, damit wir neue Inkompatibilitäten, die Konfigurationsänderungen erfordern, abfangen können, bevor sie den Leuten Probleme bereiten.
 
 Aber wenn du helfen möchtest, diese potenziellen Probleme aufzuspüren, kannst du auf dem edge-Kanal laufen. Damit folgen deine Omarchy-Pakete den neuesten Entwicklungs-Builds, und du kannst auf die neuesten Arch-Pakete aktualisieren, sobald sie verfügbar sind. Du solltest das nur tun, wenn du Erfahrung mit Linux hast und weißt, wie du ein System wiederherstellst, das Probleme hat.
 

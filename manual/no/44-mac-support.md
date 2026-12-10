@@ -2,7 +2,7 @@
 
 Omarchy har innebygd støtte for **Intel-Mac-er**. Det finnes et par kjente begrensninger akkurat nå, men så lenge du er klar over dem og er OK med det, kan du blåse nytt liv i de gamle Mac-ene dine ved å installere Omarchy.
 
-Vær oppmerksom på at installasjon på en Mac med M-serien ikke støttes direkte på dette tidspunktet. Du kan finne ut mer om statusen for dette i #omarchy-on-other på vår [Discord](https://discord.gg/tXFUdasqhY).
+Vær oppmerksom på at installasjon på en Mac med M-serien ikke støttes direkte på dette tidspunktet. Du kan finne ut mer om statusen for dette i #omarchy-on-other på vår [Discord](https://github.com/nomarchs/nomarchy/discussions).
 
 I en enkel test klarte vi å oppnå 36 % bedre ytelse på en 2019 MacBook Pro bare ved å installere Omarchy.
 
@@ -39,7 +39,7 @@ Installasjonsprogrammet oppdager Mac-maskinvare og tar i bruk de nødvendige fik
 
 ### Kjente begrensninger
 
-Medlemmer av fellesskapet jobber hele tiden med løsninger på disse utfordringene, så hvis de er problematiske for deg, bli med i #omarchy-on-other på vår [Discord](https://discord.gg/tXFUdasqhY) og se om det finnes oppdaterte metoder for å løse dem.
+Medlemmer av fellesskapet jobber hele tiden med løsninger på disse utfordringene, så hvis de er problematiske for deg, bli med i #omarchy-on-other på vår [Discord](https://github.com/nomarchs/nomarchy/discussions) og se om det finnes oppdaterte metoder for å løse dem.
 
 #### Enheter med T1-brikke
 

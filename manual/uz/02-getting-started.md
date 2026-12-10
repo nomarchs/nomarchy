@@ -2,7 +2,7 @@
 
 Omarchy ISO yordamida o'rnatiladi. Siz butun diskni egallaydigan to'liq diskka o'rnatishni yoki Omarchyni diskdagi ajratilmagan bo'sh joyga joylashtiradigan bo'sh joyga o'rnatishni tanlashingiz mumkin — Windows yoki boshqa OT bilan birga dual boot qilish shunday amalga oshiriladi (qarang: [dual-boot o'rnatish](50-dual-boot-install.md) — e'tibor bering, avval Windows'da BitLocker'ni o'chirishingiz kerak bo'ladi). Har qanday holatda ham o'rnatishda standart bo'yicha to'liq shifrlash yoqiladi va to'liq disk varianti tanlangan diskdagi barcha narsani o'chirib yuboradi, shuning uchun mavjud diskdan foydalanishdan oldin albatta zaxira nusxasini oling!
 
-Avval [Omarchy ISO'sini yuklab oling](https://omarchy.org/), uni USB flechkaga yozing (Windows'da [Rufus](https://rufus.ie/), Mac'da [balenaEtcher](https://etcher.balena.io/) yoki Linux'da [caligula](https://github.com/ifd3f/caligula) dan foydalaning) va flechkadan yuklang.
+Avval [Omarchy ISO'sini yuklab oling](https://github.com/nomarchs/nomarchy), uni USB flechkaga yozing (Windows'da [Rufus](https://rufus.ie/), Mac'da [balenaEtcher](https://etcher.balena.io/) yoki Linux'da [caligula](https://github.com/ifd3f/caligula) dan foydalaning) va flechkadan yuklang.
 
 _BIOS'da Secure Boot va/yoki TPM'ni o'chirishingiz shart. Omarchy'ni o'rnata olish uchun bularni o'chirishingiz kerak. Bular Windows va Microsoft'ga aloqador Linux distributivlari uchun mo'ljallangan Microsoft xavfsizlik sxemalari._
 
@@ -40,4 +40,4 @@ Omarchy 50 ta tilda gapiradi — omarchy.org'dagi bilan bir xil to'plam — va s
 
 ### Agar tiqilib qolsangiz, yordam
 
-Agar tiqilib qolsangiz, odatda [jamiyat Discord](https://omarchy.org/discord)'idagi _#omarchy-help_ kanalida yordam berishga tayyor kishini topishingiz mumkin.
+Agar tiqilib qolsangiz, odatda [jamiyat Discord](https://github.com/nomarchs/nomarchy/discussions)'idagi _#omarchy-help_ kanalida yordam berishga tayyor kishini topishingiz mumkin.

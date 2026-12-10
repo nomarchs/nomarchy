@@ -2,7 +2,7 @@
 
 Omarchy và các gói của bạn luôn được cập nhật thông qua _Cập nhật > Omarchy_ trong menu Omarchy (`Super + Space`).
 
-Bản thân Omarchy được cài đặt dưới dạng các gói pacman thông thường từ [Kho gói Omarchy](https://github.com/omacom-io/omarchy-pkgs), vì vậy một lần cập nhật sẽ cài đặt [bản phát hành Omarchy mới nhất](https://github.com/omacom/omarchy/releases), chạy mọi quá trình di chuyển đang chờ xử lý để đồng bộ hệ thống của bạn với phiên bản mới nhất, và cập nhật tất cả các gói hệ thống từ [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) và [AUR](https://aur.archlinux.org/) (nếu bạn đã cài đặt bất kỳ gói AUR nào).
+Bản thân Omarchy được cài đặt dưới dạng các gói pacman thông thường từ [Kho gói Omarchy](https://github.com/nomarchs/nomarchy-pkgs), vì vậy một lần cập nhật sẽ cài đặt [bản phát hành Omarchy mới nhất](https://github.com/nomarchs/nomarchy/releases), chạy mọi quá trình di chuyển đang chờ xử lý để đồng bộ hệ thống của bạn với phiên bản mới nhất, và cập nhật tất cả các gói hệ thống từ [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) và [AUR](https://aur.archlinux.org/) (nếu bạn đã cài đặt bất kỳ gói AUR nào).
 
 Khi có bản phát hành mới, một biểu tượng mũi tên vòng tròn sẽ xuất hiện ở bên phải đồng hồ của bạn. Nhấp vào nó và quá trình cập nhật sẽ bắt đầu.
 
@@ -10,7 +10,7 @@ Khi có bản phát hành mới, một biểu tượng mũi tên vòng tròn s�
 
 ### Bốn kênh
 
-Omarchy được cập nhật theo bốn kênh: stable, RC, edge và dev. Các bản cài đặt mới bắt đầu trên kênh stable, kênh này theo dõi các [bản phát hành chính thức](https://github.com/omacom/omarchy/releases/), cũng như [mirror Arch ổn định của Omarchy](https://github.com/omacom-io/omarchy-mirror) đang chạy chậm hơn phiên bản mới nhất một tháng, để chúng tôi có thể phát hiện mọi sự không tương thích mới cần thay đổi cấu hình trước khi chúng gây ra vấn đề cho mọi người.
+Omarchy được cập nhật theo bốn kênh: stable, RC, edge và dev. Các bản cài đặt mới bắt đầu trên kênh stable, kênh này theo dõi các [bản phát hành chính thức](https://github.com/nomarchs/nomarchy/releases/), cũng như [mirror Arch ổn định của Omarchy](https://github.com/omacom-io/omarchy-mirror) đang chạy chậm hơn phiên bản mới nhất một tháng, để chúng tôi có thể phát hiện mọi sự không tương thích mới cần thay đổi cấu hình trước khi chúng gây ra vấn đề cho mọi người.
 
 Nhưng nếu bạn muốn giúp phát hiện những vấn đề tiềm ẩn đó, bạn có thể chạy trên kênh edge. Điều đó sẽ giữ cho các gói Omarchy của bạn theo dõi các bản dựng phát triển mới nhất, và cho phép bạn cập nhật lên các gói Arch mới nhất ngay khi chúng có sẵn. Bạn chỉ nên làm điều này nếu bạn có kinh nghiệm với Linux, và biết cách khôi phục một hệ thống gặp sự cố.
 

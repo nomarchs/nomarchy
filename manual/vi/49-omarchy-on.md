@@ -26,4 +26,4 @@ Omarchy thực sự là Arch + Hyprland, nhưng Henry Sipp đã [chuyển tinh t
 
 ### Thứ gì đó khác!
 
-Nếu bạn đang cố gắng cho Omarchy chạy trên một cấu hình không phải mặc định, bạn nên tham gia kênh #omarchy-on-other trên [Discord cộng đồng](https://discord.gg/tXFUdasqhY) của chúng tôi.
+Nếu bạn đang cố gắng cho Omarchy chạy trên một cấu hình không phải mặc định, bạn nên tham gia kênh #omarchy-on-other trên [Discord cộng đồng](https://github.com/nomarchs/nomarchy/discussions) của chúng tôi.

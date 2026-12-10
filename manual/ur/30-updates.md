@@ -2,7 +2,7 @@
 
 Omarchy اور آپ کے پیکجز کو Omarchy مینیو (`Super + Space`) میں _Update > Omarchy_ کے ذریعے اپ ٹو ڈیٹ رکھا جاتا ہے۔
 
-Omarchy خود [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs) سے باقاعدہ pacman پیکجز کے طور پر انسٹال ہوتا ہے، اس لیے اپ ڈیٹ [تازہ ترین Omarchy ریلیز](https://github.com/omacom/omarchy/releases) انسٹال کرتی ہے، آپ کے سسٹم کو تازہ ترین کے ساتھ ہم آہنگ کرنے کے لیے کوئی بھی زیر التوا مائیگریشنز چلاتی ہے، اور [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) اور [AUR](https://aur.archlinux.org/) سے تمام سسٹم پیکجز اپ ڈیٹ کرتی ہے (اگر آپ نے کوئی AUR پیکجز انسٹال کیے ہوں)۔
+Omarchy خود [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs) سے باقاعدہ pacman پیکجز کے طور پر انسٹال ہوتا ہے، اس لیے اپ ڈیٹ [تازہ ترین Omarchy ریلیز](https://github.com/nomarchs/nomarchy/releases) انسٹال کرتی ہے، آپ کے سسٹم کو تازہ ترین کے ساتھ ہم آہنگ کرنے کے لیے کوئی بھی زیر التوا مائیگریشنز چلاتی ہے، اور [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) اور [AUR](https://aur.archlinux.org/) سے تمام سسٹم پیکجز اپ ڈیٹ کرتی ہے (اگر آپ نے کوئی AUR پیکجز انسٹال کیے ہوں)۔
 
 جب نئی ریلیزز جاری ہوتی ہیں، تو آپ کی گھڑی کے دائیں طرف ایک دائرہ نما تیر کا آئیکن ظاہر ہوگا۔ اس پر کلک کریں اور اپ ڈیٹ کا عمل شروع ہو جائے گا۔
 
@@ -10,7 +10,7 @@ Omarchy خود [Omarchy Package Repository](https://github.com/omacom-io/omarchy
 
 ### چار چینلز
 
-Omarchy کو چار چینلز کے ساتھ اپ ڈیٹ کیا جاتا ہے: stable، RC، edge، اور dev۔ نئی انسٹالیشنز stable چینل سے شروع ہوتی ہیں، جو [سرکاری ریلیزز](https://github.com/omacom/omarchy/releases/) کے ساتھ ساتھ [مستحکم Omarchy Arch مرر](https://github.com/omacom-io/omarchy-mirror) کو بھی فالو کرتا ہے جو تازہ ترین سے ایک ماہ پیچھے چل رہا ہے، تاکہ ہم کسی بھی نئی عدم مطابقت کو، جس کے لیے کنفگ میں تبدیلیوں کی ضرورت ہو، لوگوں کے لیے مسائل پیدا کرنے سے پہلے ہی پکڑ سکیں۔
+Omarchy کو چار چینلز کے ساتھ اپ ڈیٹ کیا جاتا ہے: stable، RC، edge، اور dev۔ نئی انسٹالیشنز stable چینل سے شروع ہوتی ہیں، جو [سرکاری ریلیزز](https://github.com/nomarchs/nomarchy/releases/) کے ساتھ ساتھ [مستحکم Omarchy Arch مرر](https://github.com/omacom-io/omarchy-mirror) کو بھی فالو کرتا ہے جو تازہ ترین سے ایک ماہ پیچھے چل رہا ہے، تاکہ ہم کسی بھی نئی عدم مطابقت کو، جس کے لیے کنفگ میں تبدیلیوں کی ضرورت ہو، لوگوں کے لیے مسائل پیدا کرنے سے پہلے ہی پکڑ سکیں۔
 
 لیکن اگر آپ ان ممکنہ مسائل کو تلاش کرنے میں مدد کرنا چاہتے ہیں، تو آپ edge چینل پر چل سکتے ہیں۔ اس سے آپ کے Omarchy پیکجز تازہ ترین ڈویلپمنٹ بلڈز کو فالو کرتے رہیں گے، اور آپ تازہ ترین Arch پیکجز دستیاب ہوتے ہی ان پر اپ ڈیٹ کر سکیں گے۔ آپ کو یہ صرف اسی صورت میں کرنا چاہیے جب آپ Linux کے تجربہ کار ہوں، اور جانتے ہوں کہ مسائل کا شکار سسٹم کو کیسے بحال کیا جائے۔
 

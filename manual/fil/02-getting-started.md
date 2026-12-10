@@ -2,7 +2,7 @@
 
 Ini-install ang Omarchy gamit ang isang ISO. Maaari kang pumili sa pagitan ng full-disk install, na sasakupin ang buong drive, o ng free-space install, na maglalagay ng Omarchy sa hindi pa nakalaang espasyo sa isang drive — ganyan ka magdu-dual boot kasama ng Windows o ng isa pang OS (tingnan ang [pag-install na dual-boot](50-dual-boot-install.md) — tandaan na kailangan mo munang i-off ang BitLocker sa Windows). Alinman ang piliin mo, naka-full encryption ang installation bilang default, at buburahin ng full-disk na opsyon ang napiling drive, kaya siguraduhing mag-backup bago gumamit ng dati nang drive!
 
-[I-download ang Omarchy ISO](https://omarchy.org/) muna, ilagay ito sa isang USB stick (gamitin ang [Rufus](https://rufus.ie/) sa Windows, ang [balenaEtcher](https://etcher.balena.io/) sa Mac, o ang [caligula](https://github.com/ifd3f/caligula) sa Linux), at mag-boot mula sa stick.
+[I-download ang Omarchy ISO](https://github.com/nomarchs/nomarchy) muna, ilagay ito sa isang USB stick (gamitin ang [Rufus](https://rufus.ie/) sa Windows, ang [balenaEtcher](https://etcher.balena.io/) sa Mac, o ang [caligula](https://github.com/ifd3f/caligula) sa Linux), at mag-boot mula sa stick.
 
 _Kailangan mong i-off ang Secure Boot at/o TPM sa BIOS. Kailangan mong i-off ang mga ito para ma-install mo ang Omarchy. Mga security scheme ito ng Microsoft na ginawa para sa Windows at sa mga Linux distribution na kaakibat ng Microsoft._
 
@@ -40,4 +40,4 @@ Nagsasalita ang Omarchy ng 50 wika — ang parehong set ng omarchy.org — at In
 
 ### Tulong kung hindi ka maka-usad
 
-Kung hindi ka maka-usad, karaniwan kang makakahanap ng taong handang tumulong sa _#omarchy-help_ channel sa [Discord ng komunidad](https://omarchy.org/discord).
+Kung hindi ka maka-usad, karaniwan kang makakahanap ng taong handang tumulong sa _#omarchy-help_ channel sa [Discord ng komunidad](https://github.com/nomarchs/nomarchy/discussions).

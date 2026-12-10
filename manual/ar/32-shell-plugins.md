@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 هذا يشغّل الفحوصات نفسها التي يقوم بها shell في وقت التحميل: إصدار المخطط (schema version)، والحقول المطلوبة، ومعرّف ليس محجوزًا، ونقاط إدخال هي مسارات نسبية آمنة وموجودة فعليًا، ونقطة إدخال لكل نوع ادعيته، ولا روابط رمزية في أي مكان داخل المجلد.
 
-من أجل تطوير الإضافات، انظر [مرجع shell](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) و[كتالوج الإضافات الأساسية](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+من أجل تطوير الإضافات، انظر [مرجع shell](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) و[كتالوج الإضافات الأساسية](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## مشاركة ما تريده مع العالم
 

@@ -2,7 +2,7 @@
 
 Omarchy has built-in support for **Intel Macs without a T2 chip**. There are a couple of known limitations at the moment, but as long as you're aware and OK with those; you can breathe some new life into your old Macs by loading Omarchy. Macs with a T2 chip (2018 to 2020) are not supported, see below.
 
-Please note that installing on an M-series Mac is not directly supported at this time. You can find out more about the state of this in #omarchy-on-other in our [Discord](https://discord.gg/tXFUdasqhY).
+Please note that installing on an M-series Mac is not directly supported at this time. You can find out more about the state of this in our [GitHub Discussions](https://github.com/nomarchs/nomarchy/discussions).
 
  ![macbook-omarchy](images/macbook-omarchy.webp)
 
@@ -37,7 +37,7 @@ The installer detects Mac hardware and applies the needed fixes automatically: B
 
 ### Known Limitations
 
-Members of the community are constantly working on solutions to these challenges so if these are problematic for you, join #omarchy-on-other in our [Discord](https://discord.gg/tXFUdasqhY) and see if there's any up-to-date methods for resolving these.
+Members of the community are constantly working on solutions to these challenges so if these are problematic for you, ask in our [GitHub Discussions](https://github.com/nomarchs/nomarchy/discussions) and see if there's any up-to-date methods for resolving these.
 
 #### Devices with T1 Chip
 
