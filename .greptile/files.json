@@ -33,8 +33,7 @@
       "description": "Migration model, format, ordering and when tests are kept",
       "scope": [
         "migrations/**",
-        "bin/omarchy-migrate*",
-        "bin/omarchy-upgrade-to-quattro"
+        "bin/omarchy-migrate*"
       ]
     },
     {
