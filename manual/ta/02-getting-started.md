@@ -2,7 +2,7 @@
 
 Omarchy ஒரு ISO மூலம் நிறுவப்படுகிறது. முழு வட்டையும் கைப்பற்றும் முழு-வட்டு நிறுவல், அல்லது ஒரு வட்டில் ஒதுக்கப்படாத இடத்தில் Omarchy ஐ வைக்கும் காலி-இட நிறுவல் ஆகியவற்றில் ஒன்றை நீங்கள் தேர்வு செய்யலாம் — Windows அல்லது வேறொரு OS உடன் இணைந்து dual boot செய்வது இப்படித்தான் (பார்க்கவும் [dual-boot நிறுவல்](50-dual-boot-install.md) — நீங்கள் முதலில் Windows இல் BitLocker ஐ அணைக்க வேண்டும் என்பதைக் கவனியுங்கள்). எப்படி இருந்தாலும், நிறுவல் இயல்பாகவே முழு குறியாக்கத்துடன் வருகிறது, முழு-வட்டு விருப்பம் தேர்ந்தெடுக்கப்பட்ட வட்டை அழித்துவிடும், எனவே ஏற்கனவே உள்ள வட்டைப் பயன்படுத்துவதற்கு முன் கண்டிப்பாக காப்புப்பிரதி எடுத்துக்கொள்ளுங்கள்!
 
-முதலில் [Omarchy ISO ஐப் பதிவிறக்கி](https://github.com/nomarchs/nomarchy), அதை ஒரு USB stick இல் போடுங்கள் (Windows இல் [Rufus](https://rufus.ie/), Mac இல் [balenaEtcher](https://etcher.balena.io/), அல்லது Linux இல் [caligula](https://github.com/ifd3f/caligula) பயன்படுத்தவும்), பின்னர் அந்த stick இலிருந்து boot செய்யுங்கள்.
+முதலில் [Omarchy ISO ஐப் பதிவிறக்கி](https://iso.nomarchy.dev/), அதை ஒரு USB stick இல் போடுங்கள் (Windows இல் [Rufus](https://rufus.ie/), Mac இல் [balenaEtcher](https://etcher.balena.io/), அல்லது Linux இல் [caligula](https://github.com/ifd3f/caligula) பயன்படுத்தவும்), பின்னர் அந்த stick இலிருந்து boot செய்யுங்கள்.
 
 _நீங்கள் BIOS இல் Secure Boot மற்றும்/அல்லது TPM ஐ அணைக்க வேண்டும். Omarchy ஐ நிறுவ முடிய வேண்டுமென்றால் இவற்றை அணைத்தே ஆக வேண்டும். இவை Windows மற்றும் Microsoft உடன் இணைந்த Linux விநியோகங்களுக்காக உருவாக்கப்பட்ட Microsoft பாதுகாப்புத் திட்டங்கள்._
 

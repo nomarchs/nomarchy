@@ -32,4 +32,4 @@ Omarchy-র সেটিংস প্যাকেজ আপডেট বা স�
 
 সব ISO স্বাক্ষর এবং Omarchy রেপো প্যাকেজের জন্য পাবলিক কী হলো `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([openpgp.org-এ যাচাই করুন](https://keys.openpgp.org/search?q=pkgs%40omarchy.org))। `omarchy/omarchy-keyring` প্যাকেজেও এটি রয়েছে এবং সম্ভাব্য যেকোনো আপডেট নির্বিঘ্নে পৌঁছে দিতে এটি ব্যবহার করা হবে।
 
-যেকোনো ISO রিলিজের স্বাক্ষর আপনি তার URL-এ `.sig` যোগ করে পেতে পারেন, যেমন `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`।
+যেকোনো ISO রিলিজের স্বাক্ষর আপনি তার URL-এ `.sig` যোগ করে পেতে পারেন, যেমন `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`।

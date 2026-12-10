@@ -32,4 +32,4 @@ Bu masalaga hushyor bo'ling: u yoqilgan paytda, foydalanuvchingiz sifatida ishla
 
 Barcha ISO imzolari va Omarchy repo paketi uchun ochiq kalit `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([openpgp.org da tekshiring](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). `omarchy/omarchy-keyring` paketi ham buni o'z ichiga oladi va har qanday bo'lajak yangilanishlarni muammosiz tarqatish uchun ishlatiladi.
 
-Har qanday ISO relizining imzosini uning URL manziliga `.sig` qo'shish orqali topishingiz mumkin, masalan, `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Har qanday ISO relizining imzosini uning URL manziliga `.sig` qo'shish orqali topishingiz mumkin, masalan, `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

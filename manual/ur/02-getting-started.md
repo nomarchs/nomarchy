@@ -2,7 +2,7 @@
 
 Omarchy ایک ISO کے ذریعے انسٹال کیا جاتا ہے۔ آپ فل ڈسک انسٹال کے درمیان انتخاب کر سکتے ہیں، جو پوری ڈرائیو پر قبضہ کر لیتا ہے، یا فری اسپیس انسٹال، جو Omarchy کو ڈرائیو کی غیر مختص شدہ جگہ میں رکھتا ہے — اسی طرح آپ Windows یا کسی دوسرے OS کے ساتھ ڈوئل بوٹ کرتے ہیں (دیکھیں [ڈوئل بوٹ انسٹال](50-dual-boot-install.md) — نوٹ کریں کہ آپ کو پہلے Windows میں BitLocker بند کرنا ہوگا)۔ دونوں صورتوں میں، انسٹالیشن بطور ڈیفالٹ مکمل انکرپشن کے ساتھ ہوتی ہے، اور فل ڈسک آپشن منتخب ڈرائیو کو صاف کر دے گا، لہٰذا موجودہ ڈرائیو استعمال کرنے سے پہلے بیک اپ ضرور لے لیں!
 
-پہلے [Omarchy ISO ڈاؤن لوڈ کریں](https://github.com/nomarchs/nomarchy)، اسے USB اسٹک پر ڈالیں (Windows پر [Rufus](https://rufus.ie/)، Mac پر [balenaEtcher](https://etcher.balena.io/)، یا Linux پر [caligula](https://github.com/ifd3f/caligula) استعمال کریں)، اور اسٹک سے بوٹ کریں۔
+پہلے [Omarchy ISO ڈاؤن لوڈ کریں](https://iso.nomarchy.dev/)، اسے USB اسٹک پر ڈالیں (Windows پر [Rufus](https://rufus.ie/)، Mac پر [balenaEtcher](https://etcher.balena.io/)، یا Linux پر [caligula](https://github.com/ifd3f/caligula) استعمال کریں)، اور اسٹک سے بوٹ کریں۔
 
 _آپ کو BIOS میں Secure Boot اور/یا TPM بند کرنا ہوگا۔ Omarchy انسٹال کرنے کے قابل ہونے کے لیے آپ کو یہ بند کرنے ہوں گے۔ یہ Microsoft کی سیکیورٹی اسکیمیں ہیں جو Windows اور Microsoft سے وابستہ Linux ڈسٹری بیوشنز کے لیے بنائی گئی ہیں۔_
 

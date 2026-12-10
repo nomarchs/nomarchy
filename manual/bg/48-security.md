@@ -32,4 +32,4 @@ Omarchy приема сигурността изключително серио�
 
 Публичният ключ за всички подписи на ISO и пакетите от хранилището на Omarchy е `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([проверете в openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Пакетът `omarchy/omarchy-keyring` също го съдържа и ще се използва за безпроблемно разпространение на евентуални актуализации.
 
-Можете да намерите подписа за всяка версия на ISO, като добавите `.sig` към нейния URL, като `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Можете да намерите подписа за всяка версия на ISO, като добавите `.sig` към нейния URL, като `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

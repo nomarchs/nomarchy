@@ -2,7 +2,7 @@
 
 Omarchy একটি ISO ব্যবহার করে ইনস্টল করা হয়। আপনি ফুল-ডিস্ক ইনস্টল বেছে নিতে পারেন, যা পুরো ড্রাইভটি দখল করে নেয়, অথবা ফ্রি-স্পেস ইনস্টল বেছে নিতে পারেন, যা একটি ড্রাইভের বরাদ্দহীন জায়গায় Omarchy বসায় — এভাবেই আপনি Windows বা অন্য কোনো OS-এর পাশাপাশি ডুয়াল বুট করেন (দেখুন [ডুয়াল-বুট ইনস্টল](50-dual-boot-install.md) — মনে রাখবেন যে আপনাকে প্রথমে Windows-এ BitLocker বন্ধ করতে হবে)। যেভাবেই হোক, ইনস্টলেশনে ডিফল্ট হিসেবে ফুল এনক্রিপশন থাকে, এবং ফুল-ডিস্ক অপশনটি নির্বাচিত ড্রাইভটি মুছে ফেলবে, তাই বিদ্যমান কোনো ড্রাইভ ব্যবহার করার আগে অবশ্যই ব্যাকআপ নিয়ে নিন!
 
-প্রথমে [Omarchy ISO ডাউনলোড করুন](https://github.com/nomarchs/nomarchy), এটি একটি USB স্টিকে রাখুন (Windows-এ [Rufus](https://rufus.ie/), Mac-এ [balenaEtcher](https://etcher.balena.io/), অথবা Linux-এ [caligula](https://github.com/ifd3f/caligula) ব্যবহার করুন), এবং সেই স্টিক থেকে বুট করুন।
+প্রথমে [Omarchy ISO ডাউনলোড করুন](https://iso.nomarchy.dev/), এটি একটি USB স্টিকে রাখুন (Windows-এ [Rufus](https://rufus.ie/), Mac-এ [balenaEtcher](https://etcher.balena.io/), অথবা Linux-এ [caligula](https://github.com/ifd3f/caligula) ব্যবহার করুন), এবং সেই স্টিক থেকে বুট করুন।
 
 _আপনাকে অবশ্যই BIOS-এ Secure Boot এবং/অথবা TPM বন্ধ করতে হবে। Omarchy ইনস্টল করতে পারার জন্য আপনাকে এগুলো বন্ধ করতেই হবে। এগুলো Windows এবং Microsoft-অনুমোদিত Linux ডিস্ট্রিবিউশনগুলোর জন্য তৈরি Microsoft নিরাপত্তা ব্যবস্থা।_
 

@@ -32,4 +32,4 @@ Tingues-ho clar: mentre està activat, qualsevol cosa que s'executi com el teu u
 
 La clau pública per a totes les signatures de les ISO i el paquet del repositori d'Omarchy és `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([verifica a openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). El paquet `omarchy/omarchy-keyring` també conté aquesta clau i s'utilitzarà per desplegar sense problemes qualsevol actualització potencial.
 
-Pots trobar la signatura de qualsevol versió ISO afegint `.sig` a la seva URL, com `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Pots trobar la signatura de qualsevol versió ISO afegint `.sig` a la seva URL, com `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

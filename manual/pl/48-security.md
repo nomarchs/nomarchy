@@ -32,4 +32,4 @@ Bądź tego w pełni świadomy: gdy jest to włączone, wszystko działające ja
 
 Klucz publiczny dla wszystkich podpisów ISO i pakietu repozytorium Omarchy to `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([zweryfikuj na openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Pakiet `omarchy/omarchy-keyring` również go zawiera i zostanie użyty do bezproblemowego wdrożenia wszelkich potencjalnych aktualizacji.
 
-Podpis dla dowolnego wydania ISO znajdziesz, dodając `.sig` do jego adresu URL, na przykład `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Podpis dla dowolnego wydania ISO znajdziesz, dodając `.sig` do jego adresu URL, na przykład `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

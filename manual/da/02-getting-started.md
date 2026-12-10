@@ -2,7 +2,7 @@
 
 Omarchy installeres ved hjælp af en ISO. Du kan vælge mellem en installation på hele disken, som overtager hele drevet, eller en installation på ledig plads, som placerer Omarchy på den ikke-allokerede plads på et drev — det er sådan, du dual booter sammen med Windows eller et andet OS (se [dual-boot-installation](50-dual-boot-install.md) — bemærk, at du først skal slå BitLocker fra i Windows). Uanset hvad er fuld kryptering standard ved installationen, og valget med hele disken vil slette det valgte drev, så sørg for at tage en backup, før du bruger et eksisterende drev!
 
-[Download Omarchy-ISO'en](https://github.com/nomarchs/nomarchy) først, læg den på en USB-nøgle (brug [Rufus](https://rufus.ie/) på Windows, [balenaEtcher](https://etcher.balena.io/) på Mac eller [caligula](https://github.com/ifd3f/caligula) på Linux), og boot fra nøglen.
+[Download Omarchy-ISO'en](https://iso.nomarchy.dev/) først, læg den på en USB-nøgle (brug [Rufus](https://rufus.ie/) på Windows, [balenaEtcher](https://etcher.balena.io/) på Mac eller [caligula](https://github.com/ifd3f/caligula) på Linux), og boot fra nøglen.
 
 _Du skal slå Secure Boot og/eller TPM fra i BIOS. Du er nødt til at slå dem fra for at kunne installere Omarchy. Det er Microsoft-sikkerhedsordninger beregnet til Windows og Microsoft-tilknyttede Linux-distributioner._
 

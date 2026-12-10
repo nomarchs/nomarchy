@@ -32,4 +32,4 @@ Omarchy کے سیٹنگز پیکیج کو اپ ڈیٹ یا ہٹانے سے اس 
 
 تمام ISO دستخطوں اور Omarchy ریپو پیکیج کے لیے عوامی کلید `40DFB630FF42BCFFB047046CF0134EE680CAC571` ہے ([openpgp.org پر تصدیق کریں](https://keys.openpgp.org/search?q=pkgs%40omarchy.org))۔ `omarchy/omarchy-keyring` پیکیج میں بھی یہ موجود ہے اور اسے کسی بھی ممکنہ اپ ڈیٹ کو بغیر کسی رکاوٹ کے جاری کرنے کے لیے استعمال کیا جائے گا۔
 
-آپ کسی بھی ISO ریلیز کے لیے اس کے URL میں `.sig` شامل کر کے دستخط تلاش کر سکتے ہیں، جیسے `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`۔
+آپ کسی بھی ISO ریلیز کے لیے اس کے URL میں `.sig` شامل کر کے دستخط تلاش کر سکتے ہیں، جیسے `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`۔

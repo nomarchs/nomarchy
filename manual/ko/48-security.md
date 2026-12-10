@@ -32,4 +32,4 @@ Omarchy의 settings 패키지를 업데이트하거나 제거하면, 만료 지�
 
 모든 ISO 서명과 Omarchy repo 패키지를 위한 공개 키는 `40DFB630FF42BCFFB047046CF0134EE680CAC571`이다([openpgp.org에서 검증](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). `omarchy/omarchy-keyring` 패키지에도 이것이 포함되어 있으며, 잠재적인 업데이트를 원활히 배포하는 데 사용될 것이다.
 
-모든 ISO 릴리스의 서명은 해당 URL에 `.sig`를 추가해 찾을 수 있다, 예: `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+모든 ISO 릴리스의 서명은 해당 URL에 `.sig`를 추가해 찾을 수 있다, 예: `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

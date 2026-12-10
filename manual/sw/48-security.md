@@ -32,4 +32,4 @@ Kuwa mwangalifu kuhusu hili: wakati umewashwa, chochote kinachoendeshwa kama mtu
 
 Ufunguo wa umma kwa sahihi zote za ISO na kifurushi cha hazina ya Omarchy ni `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([thibitisha katika openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Kifurushi cha `omarchy/omarchy-keyring` kina hii pia na kitatumika kusambaza masasisho yoyote yanayowezekana bila mshono.
 
-Unaweza kupata sahihi kwa toleo lolote la ISO kwa kuongeza `.sig` kwenye URL yake, kama `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Unaweza kupata sahihi kwa toleo lolote la ISO kwa kuongeza `.sig` kwenye URL yake, kama `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

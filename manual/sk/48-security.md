@@ -32,4 +32,4 @@ Buďte v tejto veci triezvi: kým je to zapnuté, čokoľvek bežiace pod vaší
 
 Verejný kľúč pre všetky podpisy ISO a balíčky repozitára Omarchy je `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([overiť na openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Balíček `omarchy/omarchy-keyring` ho tiež obsahuje a bude sa používať na bezproblémové zavedenie všetkých potenciálnych aktualizácií.
 
-Podpis pre ktorékoľvek vydanie ISO nájdete pridaním `.sig` k jeho URL, napríklad `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Podpis pre ktorékoľvek vydanie ISO nájdete pridaním `.sig` k jeho URL, napríklad `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

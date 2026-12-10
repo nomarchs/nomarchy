@@ -32,4 +32,4 @@ Omarchy לוקחת אבטחה ברצינות רבה מאוד. זו אמורה ל
 
 המפתח הציבורי עבור כל חתימות ה-ISO וחבילת מאגר Omarchy הוא `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([אמתו ב-openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). חבילת `omarchy/omarchy-keyring` מכילה גם זאת ותשמש להפצת כל עדכון פוטנציאלי בצורה חלקה.
 
-אתה יכול למצוא את החתימה עבור כל מהדורת ISO על ידי הוספת `.sig` לכתובת ה-URL שלה, כמו `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+אתה יכול למצוא את החתימה עבור כל מהדורת ISO על ידי הוספת `.sig` לכתובת ה-URL שלה, כמו `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

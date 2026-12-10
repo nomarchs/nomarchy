@@ -32,4 +32,4 @@ Omarchy の設定パッケージを更新または削除すると、その有効
 
 すべての ISO 署名と Omarchy リポジトリパッケージの公開鍵は `40DFB630FF42BCFFB047046CF0134EE680CAC571` です（[openpgp.org で確認](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)）。`omarchy/omarchy-keyring` パッケージにもこれが含まれており、潜在的な更新をシームレスに展開するために使用されます。
 
-ISO リリースの署名は、その URL に `.sig` を追加することで見つけることができます。例：`https://iso.omarchy.org/omarchy-x.x.x.iso.sig`。
+ISO リリースの署名は、その URL に `.sig` を追加することで見つけることができます。例：`https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`。

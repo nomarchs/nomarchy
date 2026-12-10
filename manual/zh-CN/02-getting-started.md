@@ -2,7 +2,7 @@
 
 Omarchy 使用 ISO 安装。你可以选择全盘安装，它会接管整个驱动器；也可以选择空闲空间安装，它会把 Omarchy 放到驱动器上的未分配空间中——这就是与 Windows 或其他操作系统并存双系统启动的方式（见[双系统启动安装](50-dual-boot-install.md)——注意，你需要先在 Windows 中关闭 BitLocker）。无论哪种方式，安装默认都会启用全盘加密，而且全盘选项会擦除所选驱动器，所以在使用现有驱动器之前，务必做好备份！
 
-先[下载 Omarchy ISO](https://github.com/nomarchs/nomarchy)，把它写入 U 盘（在 Windows 上使用 [Rufus](https://rufus.ie/)，在 Mac 上使用 [balenaEtcher](https://etcher.balena.io/)，在 Linux 上使用 [caligula](https://github.com/ifd3f/caligula)），然后从 U 盘启动。
+先[下载 Omarchy ISO](https://iso.nomarchy.dev/)，把它写入 U 盘（在 Windows 上使用 [Rufus](https://rufus.ie/)，在 Mac 上使用 [balenaEtcher](https://etcher.balena.io/)，在 Linux 上使用 [caligula](https://github.com/ifd3f/caligula)），然后从 U 盘启动。
 
 _你必须在 BIOS 中关闭 Secure Boot 和/或 TPM。你必须关闭这些才能安装 Omarchy。它们是为 Windows 和与微软相关的 Linux 发行版设计的微软安全方案。_
 

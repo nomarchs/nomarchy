@@ -32,4 +32,4 @@ Sii lucido su questo punto: mentre è attivo, qualsiasi cosa in esecuzione come 
 
 La chiave pubblica per tutte le firme delle ISO e per il pacchetto del repository di Omarchy è `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([verifica su openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Anche il pacchetto `omarchy/omarchy-keyring` la contiene e verrà usato per distribuire senza intoppi eventuali aggiornamenti.
 
-Puoi trovare la firma di qualsiasi release ISO aggiungendo `.sig` al suo URL, come `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Puoi trovare la firma di qualsiasi release ISO aggiungendo `.sig` al suo URL, come `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

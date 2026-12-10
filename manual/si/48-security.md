@@ -32,4 +32,4 @@ Omarchy හි settings පැකේජය යාවත්කාලීන කි
 
 සියලුම ISO අත්සන් සහ Omarchy repo පැකේජය සඳහා වූ පොදු යතුර `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([openpgp.org හිදී සත්‍යාපනය කරන්න](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)) වේ. `omarchy/omarchy-keyring` පැකේජයේද මෙය අඩංගු වන අතර ඕනෑම විය හැකි යාවත්කාලීනයක් බාධාවකින් තොරව නිකුත් කිරීමට එය භාවිතා කරනු ඇත.
 
-ඕනෑම ISO නිකුතුවක් සඳහා වූ අත්සන ඔබට එහි URL එකට `.sig` එකතු කිරීමෙන් සොයා ගත හැකිය, `https://iso.omarchy.org/omarchy-x.x.x.iso.sig` වැනි.
+ඕනෑම ISO නිකුතුවක් සඳහා වූ අත්සන ඔබට එහි URL එකට `.sig` එකතු කිරීමෙන් සොයා ගත හැකිය, `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig` වැනි.

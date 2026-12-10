@@ -32,4 +32,4 @@ Omarchyn asetuspaketin päivittäminen tai poistaminen lopettaa jokaisen väliai
 
 Kaikkien ISO-allekirjoitusten ja Omarchy-pakettivarastopaketin julkinen avain on `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([tarkista openpgp.orgissa](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Paketti `omarchy/omarchy-keyring` sisältää tämän myös, ja sitä käytetään mahdollisten päivitysten saumattomaan levittämiseen.
 
-Löydät minkä tahansa ISO-julkaisun allekirjoituksen lisäämällä sen URL-osoitteeseen `.sig`, esimerkiksi `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Löydät minkä tahansa ISO-julkaisun allekirjoituksen lisäämällä sen URL-osoitteeseen `.sig`, esimerkiksi `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

@@ -32,4 +32,4 @@ Omarchy nustatymų paketo atnaujinimas arba pašalinimas užbaigia bet kurį lai
 
 Viešasis raktas, skirtas visiems ISO parašams ir Omarchy repo paketui, yra `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([patikrinti openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). `omarchy/omarchy-keyring` pakete jis taip pat yra ir bus naudojamas sklandžiai diegti bet kokius galimus atnaujinimus.
 
-Bet kurios ISO laidos parašą galite rasti pridėję `.sig` prie jos URL, pavyzdžiui, `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Bet kurios ISO laidos parašą galite rasti pridėję `.sig` prie jos URL, pavyzdžiui, `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

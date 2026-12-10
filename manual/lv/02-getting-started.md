@@ -2,7 +2,7 @@
 
 Omarchy tiek instalēta, izmantojot ISO. Varat izvēlēties starp pilna diska instalāciju, kas pārņem visu disku, vai instalāciju brīvajā vietā, kas ievieto Omarchy nepiešķirtajā vietā diskā — tā jūs veicat dubulto palaišanu līdzās Windows vai citai OS (skatiet [dubultās palaišanas instalāciju](50-dual-boot-install.md) — ņemiet vērā, ka vispirms Windows būs jāizslēdz BitLocker). Abos gadījumos instalācija pēc noklusējuma izmanto pilnu šifrēšanu, un pilna diska opcija izdzēsīs atlasīto disku, tāpēc pirms esoša diska izmantošanas noteikti izveidojiet rezerves kopiju!
 
-Vispirms [lejupielādējiet Omarchy ISO](https://github.com/nomarchs/nomarchy), ievietojiet to USB zibatmiņā (izmantojiet [Rufus](https://rufus.ie/) operētājsistēmā Windows, [balenaEtcher](https://etcher.balena.io/) operētājsistēmā Mac vai [caligula](https://github.com/ifd3f/caligula) operētājsistēmā Linux) un palaidiet no zibatmiņas.
+Vispirms [lejupielādējiet Omarchy ISO](https://iso.nomarchy.dev/), ievietojiet to USB zibatmiņā (izmantojiet [Rufus](https://rufus.ie/) operētājsistēmā Windows, [balenaEtcher](https://etcher.balena.io/) operētājsistēmā Mac vai [caligula](https://github.com/ifd3f/caligula) operētājsistēmā Linux) un palaidiet no zibatmiņas.
 
 _BIOS ir jāizslēdz Secure Boot un/vai TPM. Tie ir jāizslēdz, lai varētu instalēt Omarchy. Tās ir Microsoft drošības shēmas, kas paredzētas Windows un ar Microsoft saistītajām Linux distribūcijām._
 

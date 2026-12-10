@@ -32,4 +32,4 @@ Fahami perkara ini dengan jelas: semasa ia dihidupkan, apa sahaja yang berjalan 
 
 Kunci awam untuk semua tandatangan ISO dan pakej repo Omarchy ialah `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([sahkan di openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Pakej `omarchy/omarchy-keyring` turut mengandungi kunci ini dan akan digunakan untuk melancarkan sebarang kemas kini yang berpotensi dengan lancar.
 
-Anda boleh mendapatkan tandatangan untuk mana-mana keluaran ISO dengan menambahkan `.sig` pada URL-nya, seperti `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Anda boleh mendapatkan tandatangan untuk mana-mana keluaran ISO dengan menambahkan `.sig` pada URL-nya, seperti `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

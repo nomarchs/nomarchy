@@ -2,7 +2,7 @@
 
 Suiteáiltear Omarchy le ISO. Is féidir leat roghnú idir suiteáil lán-diosca, a ghlacann seilbh ar an tiomántán ar fad, nó suiteáil spáis shaor, a chuireann Omarchy sa spás neamhleithdháilte ar thiomántán — sin é an chaoi a ndéanann tú dé-thosú taobh le Windows nó córas oibriúcháin eile (féach [suiteáil dé-thosaithe](50-dual-boot-install.md) — tabhair faoi deara go mbeidh ort BitLocker a mhúchadh in Windows ar dtús). Cibé bealach, criptiú iomlán is ea an réamhshocrú don tsuiteáil, agus scriosfaidh an rogha lán-diosca an tiomántán roghnaithe, mar sin déan cinnte cúltaca a dhéanamh sula n-úsáideann tú ceann atá ann cheana!
 
-[Íoslódáil ISO Omarchy](https://github.com/nomarchs/nomarchy) ar dtús, cuir ar mhéaróg USB é (úsáid [Rufus](https://rufus.ie/) ar Windows, [balenaEtcher](https://etcher.balena.io/) ar Mac, nó [caligula](https://github.com/ifd3f/caligula) ar Linux), agus tosaigh ón méaróg.
+[Íoslódáil ISO Omarchy](https://iso.nomarchy.dev/) ar dtús, cuir ar mhéaróg USB é (úsáid [Rufus](https://rufus.ie/) ar Windows, [balenaEtcher](https://etcher.balena.io/) ar Mac, nó [caligula](https://github.com/ifd3f/caligula) ar Linux), agus tosaigh ón méaróg.
 
 _Caithfidh tú Secure Boot agus/nó TPM a mhúchadh sa BIOS. Caithfidh tú iad seo a mhúchadh le go mbeidh tú in ann Omarchy a shuiteáil. Is scéimeanna slándála de chuid Microsoft iad atá ceaptha do Windows agus do dháiltí Linux atá cleamhnaithe le Microsoft._
 

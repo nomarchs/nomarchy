@@ -32,4 +32,4 @@ Soyez lucide sur ce point : tant que c'est activé, tout ce qui s'exécute sous 
 
 La clé publique pour toutes les signatures d'ISO et les paquets du dépôt Omarchy est `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([vérifier sur openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Le paquet `omarchy/omarchy-keyring` la contient également et sera utilisé pour déployer d'éventuelles mises à jour en toute transparence.
 
-Vous pouvez trouver la signature de n'importe quelle version ISO en ajoutant `.sig` à son URL, comme `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Vous pouvez trouver la signature de n'importe quelle version ISO en ajoutant `.sig` à son URL, comme `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

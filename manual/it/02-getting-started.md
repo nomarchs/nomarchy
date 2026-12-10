@@ -2,7 +2,7 @@
 
 Omarchy si installa usando una ISO. Puoi scegliere tra un'installazione su disco intero, che occupa l'intero disco, o un'installazione nello spazio libero, che mette Omarchy nello spazio non allocato di un disco — è così che fai dual boot insieme a Windows o a un altro sistema operativo (vedi [installazione dual-boot](50-dual-boot-install.md) — tieni presente che dovrai prima disattivare BitLocker in Windows). In ogni caso, l'installazione prevede per impostazione predefinita la crittografia completa, e l'opzione su disco intero cancellerà il disco selezionato, quindi assicurati di fare un backup prima di usarne uno esistente!
 
-[Scarica la ISO di Omarchy](https://github.com/nomarchs/nomarchy) per prima cosa, mettila su una chiavetta USB (usa [Rufus](https://rufus.ie/) su Windows, [balenaEtcher](https://etcher.balena.io/) su Mac, o [caligula](https://github.com/ifd3f/caligula) su Linux), e avvia dalla chiavetta.
+[Scarica la ISO di Omarchy](https://iso.nomarchy.dev/) per prima cosa, mettila su una chiavetta USB (usa [Rufus](https://rufus.ie/) su Windows, [balenaEtcher](https://etcher.balena.io/) su Mac, o [caligula](https://github.com/ifd3f/caligula) su Linux), e avvia dalla chiavetta.
 
 _Devi disattivare Secure Boot e/o TPM nel BIOS. Devi disattivarli per poter installare Omarchy. Sono schemi di sicurezza Microsoft pensati per Windows e per le distribuzioni Linux affiliate a Microsoft._
 

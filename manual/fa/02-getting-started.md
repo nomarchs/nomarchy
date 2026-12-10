@@ -2,7 +2,7 @@
 
 Omarchy با استفاده از یک ISO نصب می‌شود. می‌توانید بین نصب روی کل دیسک، که کل درایو را در اختیار می‌گیرد، یا نصب در فضای خالی، که Omarchy را در فضای تخصیص‌نیافته روی یک درایو قرار می‌دهد، یکی را انتخاب کنید — این همان روشی است که با آن در کنار Windows یا یک سیستم‌عامل دیگر بوت دوگانه انجام می‌دهید (به [نصب بوت دوگانه](50-dual-boot-install.md) مراجعه کنید — توجه داشته باشید که ابتدا باید BitLocker را در Windows خاموش کنید). در هر صورت، نصب به‌صورت پیش‌فرض با رمزگذاری کامل انجام می‌شود، و گزینه کل دیسک درایو انتخاب‌شده را پاک خواهد کرد، پس حتماً قبل از استفاده از یک درایو موجود از آن نسخه پشتیبان بگیرید!
 
-ابتدا [ISO مربوط به Omarchy را دانلود کنید](https://github.com/nomarchs/nomarchy)، آن را روی یک حافظه USB قرار دهید (از [Rufus](https://rufus.ie/) در Windows، [balenaEtcher](https://etcher.balena.io/) در Mac، یا [caligula](https://github.com/ifd3f/caligula) در Linux استفاده کنید)، و از روی همان حافظه بوت کنید.
+ابتدا [ISO مربوط به Omarchy را دانلود کنید](https://iso.nomarchy.dev/)، آن را روی یک حافظه USB قرار دهید (از [Rufus](https://rufus.ie/) در Windows، [balenaEtcher](https://etcher.balena.io/) در Mac، یا [caligula](https://github.com/ifd3f/caligula) در Linux استفاده کنید)، و از روی همان حافظه بوت کنید.
 
 _باید Secure Boot و/یا TPM را در BIOS خاموش کنید. برای اینکه بتوانید Omarchy را نصب کنید باید این‌ها را خاموش کنید. این‌ها طرح‌های امنیتی Microsoft هستند که برای Windows و توزیع‌های Linux وابسته به Microsoft در نظر گرفته شده‌اند._
 

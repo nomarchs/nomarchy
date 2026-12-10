@@ -32,4 +32,4 @@ Bí soiléir faoi seo: fad atá sé ar siúl, is féidir le haon rud atá ag rit
 
 Is í an eochair phoiblí le haghaidh sínithe ISO go léir agus phacáiste stór Omarchy ná `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([fíoraigh ag openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Tá sé seo sa phacáiste `omarchy/omarchy-keyring` freisin agus úsáidfear é chun aon nuashonruithe féideartha a rolladh amach go réidh.
 
-Is féidir leat síniú aon eisiúna ISO a fháil trí `.sig` a chur lena URL, cosúil le `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Is féidir leat síniú aon eisiúna ISO a fháil trí `.sig` a chur lena URL, cosúil le `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

@@ -32,4 +32,4 @@ Sei dir darüber im Klaren: Solange es aktiviert ist, kann alles, was als dein B
 
 Der öffentliche Schlüssel für alle ISO-Signaturen und Omarchy-Repo-Pakete ist `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([bei openpgp.org verifizieren](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Das Paket `omarchy/omarchy-keyring` enthält diesen ebenfalls und wird verwendet, um mögliche Updates nahtlos auszurollen.
 
-Du findest die Signatur für jedes ISO-Release, indem du `.sig` an dessen URL anhängst, wie `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Du findest die Signatur für jedes ISO-Release, indem du `.sig` an dessen URL anhängst, wie `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

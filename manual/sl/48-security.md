@@ -32,4 +32,4 @@ Pri tem imejte odprte oči: medtem ko je vklopljeno, lahko vse, kar teče kot va
 
 Javni ključ za vse podpise ISO in pakete repozitorija Omarchy je `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([preverite na openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Paket `omarchy/omarchy-keyring` vsebuje tudi ta ključ in bo uporabljen za nemoteno uvajanje morebitnih posodobitev.
 
-Podpis za katero koli izdajo ISO najdete tako, da njenemu URL-ju dodate `.sig`, kot na primer `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Podpis za katero koli izdajo ISO najdete tako, da njenemu URL-ju dodate `.sig`, kot na primer `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

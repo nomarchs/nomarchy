@@ -32,4 +32,4 @@ Hafðu það alveg á hreinu varðandi þetta: á meðan þetta er virkt getur a
 
 Opinberi lykillinn fyrir allar ISO-undirritanir og Omarchy repo-pakka er `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([staðfestu á openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Pakkinn `omarchy/omarchy-keyring` inniheldur þetta einnig og verður notaður til að koma hugsanlegum uppfærslum út óaðfinnanlega.
 
-Þú getur fundið undirritunina fyrir hvaða ISO-útgáfu sem er með því að bæta `.sig` við vefslóð hennar, eins og `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Þú getur fundið undirritunina fyrir hvaða ISO-útgáfu sem er með því að bæta `.sig` við vefslóð hennar, eins og `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.

@@ -32,4 +32,4 @@ Vær klarøjet omkring denne: mens den er slået til, kan alt, der kører som di
 
 Den offentlige nøgle til alle ISO-signaturer og Omarchy repo package er `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([bekræft på openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Pakken `omarchy/omarchy-keyring` indeholder også denne og vil blive brugt til problemfrit at udrulle eventuelle potentielle opdateringer.
 
-Du kan finde signaturen for enhver ISO-udgivelse ved at tilføje `.sig` til dens URL, som `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+Du kan finde signaturen for enhver ISO-udgivelse ved at tilføje `.sig` til dens URL, som `https://iso.nomarchy.dev/omarchy-x.x.x.iso.sig`.
