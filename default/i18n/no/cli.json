@@ -200,7 +200,6 @@
   "monitor.unsafeName": "Avviser usikkert skjermnavn",
   "nordvpn.rebootNow": "Start på nytt nå for å kunne bruke NordVPN?",
   "openclaw.deleteData": "Slett også ~/.openclaw (%1: samtaler, minner, påloggingsinformasjon, nedlastede plugin-er og selve OpenClaw)?",
-  "perplexity.deleteData": "Slett også Perplexity-dataene dine (%1: pålogginger, innstillinger, hemmelig hvelv og enhetsidentitet)?",
   "plugin.barSection": "I hvilken barseksjon skal %1 plasseres?",
   "plugin.cloneTitle": "Klon plugin",
   "plugin.confirmAdd": "Klon og legg til denne plugin-en?",

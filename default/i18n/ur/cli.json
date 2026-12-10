@@ -200,7 +200,6 @@
   "monitor.unsafeName": "غیر محفوظ مانیٹر نام مسترد ہے",
   "nordvpn.rebootNow": "NordVPN قابل استعمال بنانے کے لیے ابھی ری بوٹ کریں؟",
   "openclaw.deleteData": "کیا ~/.openclaw بھی حذف کریں (%1: چیٹس، یادیں، اسناد، ڈاؤن لوڈ پلگ انز، اور OpenClaw خود)؟",
-  "perplexity.deleteData": "کیا اپنا Perplexity ڈیٹا بھی حذف کریں (%1: لاگ انز، ترتیبات، خفیہ والٹ اور ڈیوائس شناخت)؟",
   "plugin.barSection": "%1 کو کس بار سیکشن میں رکھیں؟",
   "plugin.cloneTitle": "پلگ ان کلون کریں",
   "plugin.confirmAdd": "یہ پلگ ان کلون کر کے شامل کریں؟",

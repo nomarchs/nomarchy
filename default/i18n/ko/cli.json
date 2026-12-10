@@ -198,7 +198,6 @@
   "monitor.unsafeName": "안전하지 않은 모니터 이름을 거부합니다",
   "nordvpn.rebootNow": "NordVPN을 사용할 수 있도록 지금 재부팅할까요?",
   "openclaw.deleteData": "~/.openclaw (%1: 채팅, 메모리, 자격 증명, 다운로드한 플러그인 및 OpenClaw 자체)도 삭제할까요?",
-  "perplexity.deleteData": "Perplexity 데이터 (%1: 로그인, 설정, 비밀 보관함 및 기기 식별 정보)도 삭제할까요?",
   "plugin.barSection": "%1을 어느 바 섹션에 배치할까요?",
   "plugin.cloneTitle": "플러그인 복제",
   "plugin.confirmAdd": "이 플러그인을 복제하고 추가할까요?",

@@ -200,7 +200,6 @@
   "monitor.unsafeName": "Onveilige monitornaam geweigerd",
   "nordvpn.rebootNow": "Nu opnieuw opstarten om NordVPN te kunnen gebruiken?",
   "openclaw.deleteData": "Ook ~/.openclaw verwijderen (%1: chats, herinneringen, inloggegevens, gedownloade plugins en OpenClaw zelf)?",
-  "perplexity.deleteData": "Ook je Perplexity-gegevens verwijderen (%1: inloggegevens, instellingen, geheimenkluis en apparaatidentiteit)?",
   "plugin.barSection": "%1 in welke balksectie plaatsen?",
   "plugin.cloneTitle": "Plugin klonen",
   "plugin.confirmAdd": "Deze plugin klonen en toevoegen?",

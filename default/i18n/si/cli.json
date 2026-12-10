@@ -200,7 +200,6 @@
   "monitor.unsafeName": "අනාරක්ෂිත මොනිටර නාමය ප්‍රතික්ෂේප කරයි",
   "nordvpn.rebootNow": "NordVPN භාවිතා කිරීමට දැන් නැවත පණගන්වන්නද?",
   "openclaw.deleteData": "~/.openclaw ද මකා දමන්නද (%1: කතාබහ, මතකයන්, අක්තපත්‍ර, බාගත් කළ ප්ලගීන, සහ OpenClawම)?",
-  "perplexity.deleteData": "ඔබගේ Perplexity දත්ත ද මකන්නද (%1: පිවිසුම්, සැකසුම්, රහස් සුරක්ෂිතාගාරය සහ උපාංග අනන්‍යතාව)?",
   "plugin.barSection": "%1 කුමන තීරු කොටසෙහි තබන්නද?",
   "plugin.cloneTitle": "ප්ලගීනය ක්ලෝන කරන්න",
   "plugin.confirmAdd": "මෙම ප්ලගීනය ක්ලෝන කර එක් කරන්නද?",

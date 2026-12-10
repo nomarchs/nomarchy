@@ -200,7 +200,6 @@
   "monitor.unsafeName": "অনিরাপদ মনিটর নাম প্রত্যাখ্যান করা হচ্ছে",
   "nordvpn.rebootNow": "NordVPN ব্যবহারযোগ্য করতে এখনই রিবুট করবেন?",
   "openclaw.deleteData": "~/.openclaw-ও মুছবেন (%1: চ্যাট, স্মৃতি, ক্রেডেনশিয়াল, ডাউনলোড করা প্লাগইন এবং OpenClaw নিজেই)?",
-  "perplexity.deleteData": "আপনার Perplexity ডেটাও মুছবেন (%1: লগইন, সেটিংস, গোপন ভল্ট এবং ডিভাইস পরিচয়)?",
   "plugin.barSection": "%1 কোন বার বিভাগে রাখবেন?",
   "plugin.cloneTitle": "প্লাগইন ক্লোন করুন",
   "plugin.confirmAdd": "এই প্লাগইন ক্লোন করে যোগ করবেন?",

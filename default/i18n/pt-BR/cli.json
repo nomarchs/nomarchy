@@ -202,7 +202,6 @@
   "monitor.unsafeName": "Nome de monitor inseguro recusado",
   "nordvpn.rebootNow": "Reiniciar agora para poder usar o NordVPN?",
   "openclaw.deleteData": "Excluir também ~/.openclaw (%1: conversas, memórias, credenciais, plugins baixados e o próprio OpenClaw)?",
-  "perplexity.deleteData": "Excluir também seus dados do Perplexity (%1: logins, configurações, cofre de segredos e identidade do dispositivo)?",
   "plugin.barSection": "Colocar %1 em qual seção da barra?",
   "plugin.cloneTitle": "Clonar plugin",
   "plugin.confirmAdd": "Clonar e adicionar este plugin?",

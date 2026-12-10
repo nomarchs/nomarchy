@@ -198,7 +198,6 @@
   "monitor.unsafeName": "拒绝不安全的显示器名称",
   "nordvpn.rebootNow": "立即重启以使 NordVPN 可用？",
   "openclaw.deleteData": "是否同时删除 ~/.openclaw（%1：聊天记录、记忆、凭据、已下载插件及 OpenClaw 本身）？",
-  "perplexity.deleteData": "是否同时删除您的 Perplexity 数据（%1：登录信息、设置、机密保管库和设备标识）？",
   "plugin.barSection": "将 %1 放在栏的哪个区域？",
   "plugin.cloneTitle": "克隆插件",
   "plugin.confirmAdd": "克隆并添加此插件？",

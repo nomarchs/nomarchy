@@ -200,7 +200,6 @@
   "monitor.unsafeName": "Güvenli olmayan monitör adı reddediliyor",
   "nordvpn.rebootNow": "NordVPN'in kullanılabilir hale gelmesi için şimdi yeniden başlatılsın mı?",
   "openclaw.deleteData": "~/.openclaw da silinsin mi (%1: sohbetler, anılar, kimlik bilgileri, indirilen eklentiler ve OpenClaw'ın kendisi)?",
-  "perplexity.deleteData": "Perplexity verileriniz de silinsin mi (%1: giriş bilgileri, ayarlar, gizli kasa ve cihaz kimliği)?",
   "plugin.barSection": "%1 hangi çubuk bölümüne yerleştirilsin?",
   "plugin.cloneTitle": "Eklentiyi klonla",
   "plugin.confirmAdd": "Bu eklenti klonlanıp eklensin mi?",

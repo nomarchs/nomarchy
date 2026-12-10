@@ -202,7 +202,6 @@
   "monitor.unsafeName": "Nume de monitor nesigur refuzat",
   "nordvpn.rebootNow": "Repornește acum pentru a putea folosi NordVPN?",
   "openclaw.deleteData": "Ștergi și ~/.openclaw (%1: conversații, amintiri, date de autentificare, pluginuri descărcate și OpenClaw în sine)?",
-  "perplexity.deleteData": "Ștergi și datele Perplexity (%1: autentificări, setări, seif secret și identitatea dispozitivului)?",
   "plugin.barSection": "În ce secțiune a barei plasezi %1?",
   "plugin.cloneTitle": "Clonează pluginul",
   "plugin.confirmAdd": "Clonezi și adaugi acest plugin?",

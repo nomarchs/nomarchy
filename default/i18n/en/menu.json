@@ -815,9 +815,6 @@
   "install.service.nordvpn": {
     "label": "NordVPN"
   },
-  "install.service.notion": {
-    "label": "Notion"
-  },
   "install.service.once": {
     "label": "ONCE"
   },
@@ -863,17 +860,11 @@
   "install.terminal.kitty": {
     "label": "Kitty"
   },
-  "install.ai.amp": {
-    "label": "Amp Desktop"
-  },
   "install.ai.chatgpt": {
     "label": "ChatGPT Desktop"
   },
   "install.ai.claude": {
     "label": "Claude Desktop"
-  },
-  "install.ai.grok-bot": {
-    "label": "Grok Bot"
   },
   "install.ai.hermes": {
     "label": "Hermes Desktop"
@@ -886,9 +877,6 @@
   },
   "install.ai.openclaw": {
     "label": "OpenClaw"
-  },
-  "install.ai.perplexity": {
-    "label": "Perplexity"
   },
   "install.ai.t3-code": {
     "label": "T3 Code"
@@ -1082,9 +1070,6 @@
   "remove.service.ssh-agent": {
     "label": "SSH Agent"
   },
-  "remove.ai.amp": {
-    "label": "Amp Desktop"
-  },
   "remove.ai.chatgpt": {
     "label": "ChatGPT Desktop"
   },
@@ -1097,9 +1082,6 @@
   "remove.dictation.voxtype": {
     "label": "Voxtype"
   },
-  "remove.ai.grok-bot": {
-    "label": "Grok Bot"
-  },
   "remove.ai.lm-studio": {
     "label": "LM Studio"
   },
@@ -1108,9 +1090,6 @@
   },
   "remove.ai.openclaw": {
     "label": "OpenClaw"
-  },
-  "remove.ai.perplexity": {
-    "label": "Perplexity"
   },
   "remove.ai.t3-code": {
     "label": "T3 Code"

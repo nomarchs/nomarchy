@@ -204,7 +204,6 @@
   "monitor.unsafeName": "Zavrnitev nevarnega imena zaslona",
   "nordvpn.rebootNow": "Znova zagnati zdaj, da bo NordVPN uporaben?",
   "openclaw.deleteData": "Izbrisati tudi ~/.openclaw (%1: klepete, spomine, poverilnice, prenesene vtičnike in sam OpenClaw)?",
-  "perplexity.deleteData": "Izbrisati tudi vaše podatke Perplexity (%1: prijave, nastavitve, trezor skrivnosti in identiteto naprave)?",
   "plugin.barSection": "V kateri odsek vrstice postaviti %1?",
   "plugin.cloneTitle": "Kloniraj vtičnik",
   "plugin.confirmAdd": "Klonirati in dodati ta vtičnik?",

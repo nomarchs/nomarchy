@@ -202,7 +202,6 @@
   "monitor.unsafeName": "Es rebutja un nom de monitor no segur",
   "nordvpn.rebootNow": "Reiniciar ara per poder utilitzar NordVPN?",
   "openclaw.deleteData": "Suprimir també ~/.openclaw (%1: xats, records, credencials, complements descarregats i el mateix OpenClaw)?",
-  "perplexity.deleteData": "Suprimir també les dades de Perplexity (%1: inicis de sessió, configuració, caixa forta de secrets i identitat del dispositiu)?",
   "plugin.barSection": "En quina secció de la barra voleu col·locar %1?",
   "plugin.cloneTitle": "Clonar el complement",
   "plugin.confirmAdd": "Clonar i afegir aquest complement?",

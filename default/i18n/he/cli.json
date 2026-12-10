@@ -202,7 +202,6 @@
   "monitor.unsafeName": "שם מסך לא בטוח נדחה",
   "nordvpn.rebootNow": "לאתחל עכשיו כדי לאפשר שימוש ב-NordVPN?",
   "openclaw.deleteData": "למחוק גם את ~/.openclaw (%1: שיחות, זיכרונות, פרטי התחברות, תוספים שהורדו, ו-OpenClaw עצמו)?",
-  "perplexity.deleteData": "למחוק גם את נתוני Perplexity שלך (%1: התחברויות, הגדרות, כספת סודות וזהות המכשיר)?",
   "plugin.barSection": "באיזה חלק של הסרגל למקם את %1?",
   "plugin.cloneTitle": "שיבוט תוסף",
   "plugin.confirmAdd": "לשבט ולהוסיף את התוסף הזה?",

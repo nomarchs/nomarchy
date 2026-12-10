@@ -202,7 +202,6 @@
   "monitor.unsafeName": "Одбијање небезбедног имена монитора",
   "nordvpn.rebootNow": "Поново покренути сада да би NordVPN постао употребљив?",
   "openclaw.deleteData": "Обрисати и ~/.openclaw (%1: ћаскања, сећања, приступне податке, преузете додатке и сам OpenClaw)?",
-  "perplexity.deleteData": "Обрисати и Perplexity податке (%1: пријаве, подешавања, трезор тајни и идентитет уређаја)?",
   "plugin.barSection": "У који део траке поставити %1?",
   "plugin.cloneTitle": "Клонирање додатка",
   "plugin.confirmAdd": "Клонирати и додати овај додатак?",
