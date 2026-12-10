@@ -299,8 +299,9 @@ Each graphical user has `nomarchy-migrate-notify.service`, started once per logi
 through `WantedBy=graphical-session.target` and ordered after that target so
 notification actions can safely launch through UWSM. The `nomarchy-pkgs`
 PKGBUILD has shipped `nomarchy-update-user-notify.service` as a symlink onto
-it, so users enabled under the old unit name keep working before they reach
-migration `1785095882`.
+it, so users enabled under the old unit name keep working. The upstream migration
+that repointed those links (Omarchy's `1785095882`) was removed with the other
+upstream migrations.
 It runs `nomarchy-migrate-notify` as
 that user, which checks `nomarchy-migrate --pending`. If this user has missing
 migration state, it shows a notification that opens a terminal for

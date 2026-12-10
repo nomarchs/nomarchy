@@ -215,8 +215,8 @@ Fallbacks:
   `nomarchy-migrate-notify.service`. Users set up before the rename hold an
   absolute `graphical-session.target.wants` symlink to the old path, and the
   migration that repoints it only runs for users who run an update — the
-  opposite of who the notifier is for. The alias can be dropped once installs
-  have run migration `1785095882`.
+  opposite of who the notifier is for. That upstream migration (Omarchy's
+  `1785095882`) was removed with the other upstream migrations.
 - The notifier is ordered after `graphical-session.target`, so an action that
   launches through `uwsm-app` cannot block the target that gates UWSM's app
   daemon.

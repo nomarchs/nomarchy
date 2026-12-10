@@ -1,7 +1,7 @@
 #!/bin/bash
 #
 # Verifies the security posture of an installed system: the unprivileged
-# session-to-root paths closed for 4.0.2 (blanket input-group grant, shipped
+# session-to-root paths closed upstream in Omarchy 4.0.2 (blanket input-group grant, shipped
 # asdcontrol sudoers authorization) and the SSH hardening flow.
 #
 # The sshd section reconfigures the machine (enables sshd, opens the firewall,

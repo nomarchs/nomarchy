@@ -1,8 +1,8 @@
 ---
 name: nomarchy-app
 description: >
-  Build a new desktop app for Nomarchy the way Nomarchy's own apps are built
-  (Hype, Monologue, Omacut): C++ and Qt Quick, compiled with qmake6 and make
+  Build a new desktop app for Nomarchy the way the bundled apps from the
+  Omarchy project are built (Hype, Monologue, Omacut): C++ and Qt Quick, compiled with qmake6 and make
   into a single binary, following the Nomarchy theme live, and installed as an
   Arch package so it shows up in the app launcher. Use when asked to make,
   build, or scaffold an app, tool, utility, or GUI program for the desktop.
@@ -12,7 +12,7 @@ description: >
 
 # Building a Nomarchy App
 
-Nomarchy's own apps are dead simple on purpose: one window, one job, driven
+The apps Nomarchy bundles from the Omarchy project are dead simple on purpose: one window, one job, driven
 from the keyboard, following the desktop theme, and installed like any other
 package. Build new ones the same way. `templates.md` has the starter files;
 the published apps are the reference for anything bigger:

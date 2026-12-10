@@ -153,7 +153,7 @@ notify_alias = 'ln -sfn nomarchy-migrate-notify.service "$pkgdir/usr/lib/systemd
 if notify_alias not in pkgbuild:
   errors.append(
     "PKGBUILD does not ship the nomarchy-update-user-notify.service compatibility "
-    "alias, so users who have not run migration 1785095882 lose the login notifier"
+    "alias, so users enabled under the old unit name lose the login notifier"
   )
 
 alpm_hooks = [

@@ -16,13 +16,13 @@ By default, Nomarchy already ships with an assortment of default apps:
 
 ## HEY
 
-[HEY](https://www.hey.com/) is an email and calendar service that serves as a great alternative to people tired of Gmail, Outlook, or Apple Mail. It's made by [37signals](https://37signals.com/) where Nomarchy originated.
+[HEY](https://www.hey.com/) is an email and calendar service that serves as a great alternative to people tired of Gmail, Outlook, or Apple Mail. It's made by [37signals](https://37signals.com/), where Omarchy originated.
 
 You can start HEY Email using `Super + Shift + E`, jump straight to composing a new email using `Super + Shift + Alt + E`, and start HEY Calendar using `Super + Shift + C`.
 
 ## Basecamp
 
-[Basecamp](https://basecamp.com/) is a project management service that helps small teams move faster and make more progress. Instead of patching together a mishmash of Trello, Slack, Asana, Notion, or whatever, you can have it all in one place with Basecamp. It's made by [37signals](https://37signals.com/) where Nomarchy originated.
+[Basecamp](https://basecamp.com/) is a project management service that helps small teams move faster and make more progress. Instead of patching together a mishmash of Trello, Slack, Asana, Notion, or whatever, you can have it all in one place with Basecamp. It's made by [37signals](https://37signals.com/), where Omarchy originated.
 
 You can start Basecamp using the application launcher (`Super + Space`)
 
@@ -70,7 +70,7 @@ You start Zoom using the application launcher (`Super + Space`).
 
 ## Discord
 
-[Discord](https://discord.com/) is where most gaming and open source communities hang out, including [Nomarchy's own](https://discord.gg/tXFUdasqhY).
+[Discord](https://discord.com/) is where most gaming and open source communities hang out.
 
 You start Discord using the application launcher (`Super + Space`).
 

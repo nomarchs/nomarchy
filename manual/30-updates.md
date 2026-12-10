@@ -2,7 +2,7 @@
 
 Nomarchy and your packages are kept up to date via _Update > Nomarchy_ in the Nomarchy menu (`Super + Space`).
 
-Nomarchy itself is installed as regular pacman packages from the [Nomarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs), so an update installs [the latest Nomarchy release](https://github.com/nomarchs/nomarchy/releases), runs any pending migrations to get your system in sync with the latest, and updates all system packages from the [Nomarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) and [AUR](https://aur.archlinux.org/) (if you have installed any AUR packages).
+Nomarchy itself is installed as regular pacman packages from the [Nomarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs), so an update installs [the latest Nomarchy release](https://github.com/nomarchs/nomarchy/releases), runs any pending migrations to get your system in sync with the latest, and updates all system packages from Arch Linux's mirrors and the [AUR](https://aur.archlinux.org/) (if you have installed any AUR packages).
 
 When new releases are made, a circle arrow icon will appear to the right of your clock. Click it and the update process will start.
 
@@ -18,7 +18,7 @@ You can switch between the two using _Update > Channel_ from the Nomarchy menu (
 
 ### Switching kernels
 
-Nomarchy boots its own `linux-omarchy` kernel, but you can keep others installed next to it, like the stock Arch `linux` kernel or an experimental build you're testing. When there's more than one, _Update > Kernel_ in the Nomarchy menu lists them with a check next to the one that boots by default. Pick another, enter your password once, and it'll boot after the next restart. The other kernels stay in the boot menu, so you can still pick one by hand if the new default gives you trouble. In the terminal, it's `nomarchy-kernel` to see the current default, `nomarchy-kernel list` for what's installed, and `nomarchy-kernel set <kernel>` to switch.
+Nomarchy boots Arch's stock `linux` kernel, but you can keep others installed next to it, like `linux-lts` or an experimental build you're testing. When there's more than one, _Update > Kernel_ in the Nomarchy menu lists them with a check next to the one that boots by default. Pick another, enter your password once, and it'll boot after the next restart. The other kernels stay in the boot menu, so you can still pick one by hand if the new default gives you trouble. In the terminal, it's `nomarchy-kernel` to see the current default, `nomarchy-kernel list` for what's installed, and `nomarchy-kernel set <kernel>` to switch.
 
 ### Firmware updates
 

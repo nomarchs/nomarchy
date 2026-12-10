@@ -101,7 +101,7 @@ Exit behavior:
 Output is one pending migration per line:
 
 ```text
-1781158082.sh
+<unix timestamp>.sh
 ```
 
 ## Creating a migration

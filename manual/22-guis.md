@@ -24,7 +24,7 @@ You start Obsidian with `Super + Shift + O`. To use theme syncing, you must sele
 
 ## Omawrite
 
-[Omawrite](https://github.com/omacom-io/omawrite) is Nomarchy's own dead-simple Markdown writing app. No vaults, no plugins, just you and the words.
+[Omawrite](https://github.com/omacom-io/omawrite) is a dead-simple Markdown writing app from the Omarchy project. No vaults, no plugins, just you and the words.
 
 You start Omawrite with `Super + Shift + W`.
 
@@ -65,19 +65,19 @@ You start LibreOffice via the application launcher (`Super + Space`).
 
 ## Hype
 
-[Hype](https://github.com/omacom/hype) is Nomarchy's own dead-simple presentation app. Your deck is a single Markdown file with its images and videos beside it: write each slide below a live preview, drag slides into order, then present fullscreen or export to PDF and PowerPoint. It even picks up your Nomarchy theme.
+[Hype](https://github.com/omacom/hype) is a dead-simple presentation app from the Omarchy project. Your deck is a single Markdown file with its images and videos beside it: write each slide below a live preview, drag slides into order, then present fullscreen or export to PDF and PowerPoint. It even picks up your Nomarchy theme.
 
 You start Hype via the application launcher (`Super + Space`). Press `?` inside it to see every shortcut.
 
 ## Signed
 
-[Signed](https://github.com/omacom/signed) is Nomarchy's own dead-simple way to sign PDFs and fill them in. Put your saved signature, text, and today's date anywhere on a page, then save a signed copy beside the original. See [Filling out PDFs](27-filling-out-pdfs.md) for how.
+[Signed](https://github.com/omacom/signed) is a dead-simple app from the Omarchy project to sign PDFs and fill them in. Put your saved signature, text, and today's date anywhere on a page, then save a signed copy beside the original. See [Filling out PDFs](27-filling-out-pdfs.md) for how.
 
 You start Signed via the application launcher (`Super + Space`), or open a PDF with it from the file manager.
 
 ## Omacalc
 
-[Omacalc](https://github.com/omacom-io/omacalc) is Nomarchy's own dead-simple calculator, which opens in a floating window.
+[Omacalc](https://github.com/omacom-io/omacalc) is a dead-simple calculator from the Omarchy project, which opens in a floating window.
 
 You start Omacalc with `Super + Shift + Q` (or the calculator key, if your keyboard has one).
 
@@ -95,13 +95,13 @@ You start mpv via the application launcher (`Super + Space`) or just double-clic
 
 ## Omacut
 
-[Omacut](https://github.com/omacom-io/omacut) is Nomarchy's own dead-simple video trimmer. When all you need is to cut the start and end off a clip, it beats firing up a full video editor.
+[Omacut](https://github.com/omacom-io/omacut) is a dead-simple video trimmer from the Omarchy project. When all you need is to cut the start and end off a clip, it beats firing up a full video editor.
 
 You start Omacut via the application launcher (`Super + Space`).
 
 ## Monologue
 
-[Monologue](https://github.com/omacom/monologue) is Nomarchy's own dead-simple webcam recorder. Choose your camera and microphone once, then press `Space` to record, and again to pause and resume the same take. It always records at your camera's highest resolution, with a live microphone meter so you can check your levels before you start.
+[Monologue](https://github.com/omacom/monologue) is a dead-simple webcam recorder from the Omarchy project. Choose your camera and microphone once, then press `Space` to record, and again to pause and resume the same take. It always records at your camera's highest resolution, with a live microphone meter so you can check your levels before you start.
 
 Stop the take and it opens right away in a built-in editor. Double-click a clip to split it, drag the handles to trim each piece, and remove the parts you don't want. Then save it as an MP4. Your original recording is kept until you discard it, so you can always come back and cut it differently.
 

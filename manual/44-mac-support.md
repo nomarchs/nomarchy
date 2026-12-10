@@ -82,4 +82,4 @@ The 2017 27-inch iMac has no T2 chip, so the installer sets it up like the other
 - The brightness control has no effect
 - Sleep hangs the machine; only a power cycle recovers it
 
-A community patcher for this model fixes the display, sound and brightness: [nomarchy-imac18-3](https://github.com/ahmadtv/nomarchy-imac18-3).
+A community patcher written for Omarchy on this model fixes the display, sound and brightness: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
