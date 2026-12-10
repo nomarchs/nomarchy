@@ -37,12 +37,6 @@ case "$1" in
       omarchy)
         [[ $2 == "omarchy" ]]; exit $?
         ;;
-      omarchy-dev)
-        [[ $2 == "omarchy-dev" ]]; exit $?
-        ;;
-      both)
-        [[ $2 == "omarchy" || $2 == "omarchy-dev" ]]; exit $?
-        ;;
       none)
         exit 1
         ;;
@@ -124,29 +118,8 @@ fi
 grep -q '^omarchy ' "$stdout" || fail "update checker prints omarchy updates"
 ! grep -q '^omarchy-settings ' "$stdout" || fail "update checker ignores omarchy-settings updates"
 ! grep -q '^linux ' "$stdout" || fail "update checker ignores non-Omarchy package updates"
-! grep -q '^omarchy-dev ' "$stdout" || fail "update checker ignores omarchy-dev when omarchy is installed"
+! grep -q '^omarchy-dev ' "$stdout" || fail "update checker ignores omarchy-dev"
 pass "update checker detects installed omarchy package updates"
-
-if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=omarchy-dev; then
-  status=0
-else
-  status=$?
-fi
-[[ $status -eq 0 ]] || fail "update checker exits successfully when omarchy-dev update is available"
-grep -q '^omarchy-dev ' "$stdout" || fail "update checker prints omarchy-dev updates"
-! grep -q '^omarchy-settings-dev ' "$stdout" || fail "update checker ignores omarchy-settings-dev updates"
-! grep -q '^omarchy ' "$stdout" || fail "update checker ignores omarchy when omarchy-dev is installed"
-pass "update checker detects installed omarchy-dev package updates"
-
-if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=both; then
-  status=0
-else
-  status=$?
-fi
-[[ $status -eq 0 ]] || fail "update checker prefers omarchy-dev when both packages are installed"
-grep -q '^omarchy-dev ' "$stdout" || fail "update checker prints omarchy-dev when both packages are installed"
-! grep -q '^omarchy ' "$stdout" || fail "update checker ignores omarchy when omarchy-dev is installed"
-pass "update checker prefers omarchy-dev over omarchy"
 
 if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=none; then
   status=0
@@ -155,7 +128,7 @@ else
 fi
 [[ $status -eq 1 ]] || fail "update checker exits non-zero when no Omarchy package is installed"
 [[ ! -s $stderr ]] || fail "update checker is quiet when no Omarchy package is installed"
-pass "update checker ignores systems without omarchy or omarchy-dev installed"
+pass "update checker ignores systems without omarchy installed"
 
 if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=none TEST_INSTALLED_PACKAGE=omarchy; then
   status=0
