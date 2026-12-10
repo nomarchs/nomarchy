@@ -14,7 +14,8 @@ export OMARCHY_UPDATE_LOGGED=1
 # omarchy and omarchy-settings. Stable's repository listed an omarchy-dev from
 # August (4.0.0.r1832) until October 2026, and the refresh before the swap is
 # a downgrade-capable upgrade. Every privileged step is a stand-in; pacman is a
-# model of that repository.
+# model of that repository. Only ARM machines still have edge and rc: x86 has
+# a single channel without -dev builds.
 python3 - "$SUDO_TEST_ROOT/bin/omarchy-channel-set" "$SUDO_TEST_ROOT" <<'PY'
 import sys
 from pathlib import Path
@@ -73,7 +74,7 @@ for source in edge dev; do
     [[ $source != "dev" ]] || root=$checkout
 
     status=0
-    OMARCHY_PATH="$root" "$root/bin/omarchy-channel-set" "$channel" >"$boundary_tmp/output" 2>&1 || status=$?
+    SUDO_TEST_PLATFORM=aarch64 OMARCHY_PATH="$root" "$root/bin/omarchy-channel-set" "$channel" >"$boundary_tmp/output" 2>&1 || status=$?
 
     if grep -q '^model:downgraded' "$SUDO_TEST_LOG"; then
       fail "$source to $channel: the refresh moved omarchy-dev onto the repository's older build" "$(<"$SUDO_TEST_LOG")"

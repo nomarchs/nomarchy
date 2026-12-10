@@ -128,29 +128,23 @@ if grep -q $'^state\tset\treboot-required$' "$log_file"; then
 fi
 pass "stable does not require reboot when already package-backed"
 
-run_channel rc
-assert_log_line $'refresh\trc' "rc refreshes the rc pacman channel"
-assert_log_line $'sudo\tenv\tOMARCHY_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tomarchy\tomarchy-settings' "rc installs rc Omarchy packages"
-assert_log_line $'unlink\t--no-reboot' "rc restores the package-backed Omarchy path without an early reboot prompt"
-assert_log_line $'update\t-y\tOMARCHY_PATH='"$package_root" "rc runs the normal update pipeline from the package-backed path"
-
 active_checkout="$test_tmp/active-checkout"
 /usr/bin/cp -a "$package_root" "$active_checkout"
 # A dev-linked login has the checkout's bin first on PATH, here twice and once
 # with a trailing slash.
-OMARCHY_TEST_PATH="$active_checkout" OMARCHY_TEST_PATH_PREFIX="$active_checkout/bin:$active_checkout/bin/:$active_checkout/bin" run_channel edge
-assert_log_line $'refresh\tedge' "edge refreshes the edge pacman channel"
-assert_log_line $'sudo\tenv\tOMARCHY_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tomarchy-dev\tomarchy-settings-dev' "edge installs development Omarchy packages"
-assert_log_line $'unlink\t--no-reboot' "edge unlinks dev without an early reboot prompt"
-assert_log_line $'state\tset\treboot-required' "edge marks reboot required when leaving dev"
-assert_log_line $'update\t-y\tOMARCHY_PATH='"$package_root" "edge runs the normal update pipeline from the package-backed path"
+OMARCHY_TEST_PATH="$active_checkout" OMARCHY_TEST_PATH_PREFIX="$active_checkout/bin:$active_checkout/bin/:$active_checkout/bin" run_channel stable
+assert_log_line $'refresh\tstable' "leaving dev refreshes the stable pacman channel"
+assert_log_line $'sudo\tenv\tOMARCHY_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tomarchy\tomarchy-settings' "leaving dev installs stable Omarchy packages"
+assert_log_line $'unlink\t--no-reboot' "leaving dev unlinks without an early reboot prompt"
+assert_log_line $'state\tset\treboot-required' "leaving dev marks reboot required"
+assert_log_line $'update\t-y\tOMARCHY_PATH='"$package_root" "leaving dev runs the normal update pipeline from the package-backed path"
 [[ $(grep -E $'^(unlink|state|update)\t' "$log_file") == $'unlink\t--no-reboot\nstate\tset\treboot-required\nupdate\t-y\tOMARCHY_PATH='"$package_root" ]] ||
-  fail "edge defers the reboot prompt until the update restart stage" "$(cat "$log_file")"
+  fail "leaving dev defers the reboot prompt until the update restart stage" "$(cat "$log_file")"
 if grep -E $'^path-at-update\t' "$log_file" | grep -Fq "$active_checkout/bin"; then
   fail "leaving dev hands the update a PATH without the unlinked checkout" "$(cat "$log_file")"
 fi
 pass "leaving dev hands the update a PATH without the unlinked checkout"
-pass "edge defers the reboot prompt until the update restart stage"
+pass "leaving dev defers the reboot prompt until the update restart stage"
 
 checkout="$test_tmp/home/omarchy"
 mkdir -p "$checkout"
@@ -159,7 +153,7 @@ if run_channel dev >"$test_tmp/occupied.out" 2>"$test_tmp/occupied.err"; then
 fi
 
 grep -q "already exists and is not a git checkout" "$test_tmp/occupied.err" || fail "dev explains occupied checkout paths" "$(cat "$test_tmp/occupied.err")"
-if grep -Fx $'refresh\tedge' "$log_file" >/dev/null; then
+if grep -Fx $'refresh\tstable' "$log_file" >/dev/null; then
   fail "dev validates checkout path before changing packages" "$(cat "$log_file")"
 fi
 pass "dev refuses occupied non-checkout paths before package changes"
@@ -167,13 +161,13 @@ pass "dev refuses occupied non-checkout paths before package changes"
 rmdir "$checkout"
 run_channel dev
 assert_log_line $'gum\tconfirm\t--default=false\tSwitch to dev channel?' "dev asks for confirmation"
-assert_log_line $'refresh\tedge' "dev refreshes the edge pacman channel"
-assert_log_line $'sudo\tenv\tOMARCHY_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tomarchy-dev\tomarchy-settings-dev' "dev installs development Omarchy packages"
-assert_log_line $'git\tclone\t--filter=blob:none\thttps://github.com/omacom/omarchy.git\t'"$checkout" "dev clones the source checkout to ~/omarchy"
+assert_log_line $'refresh\tstable' "dev refreshes x86's single pacman channel"
+assert_log_line $'sudo\tenv\tOMARCHY_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tomarchy\tomarchy-settings' "dev keeps the packaged Omarchy installed"
+assert_log_line $'git\tclone\t--filter=blob:none\thttps://github.com/nomarchs/nomarchy.git\t'"$checkout" "dev clones the source checkout to ~/omarchy"
 assert_log_line $'link\t'"$checkout"$'\t--no-reboot' "dev links ~/omarchy without an early reboot prompt"
 assert_log_line $'state\tset\treboot-required' "dev defers the reboot prompt to the update pipeline"
 assert_log_line $'update\t-y\tOMARCHY_PATH='"$checkout" "dev runs the normal update pipeline from the source checkout"
-[[ $(grep -E '^(git|link|state|refresh|sudo|update)' "$log_file") == $'git\tclone\t--filter=blob:none\thttps://github.com/omacom/omarchy.git\t'"$checkout"$'\nlink\t'"$checkout"$'\t--no-reboot\nstate\tset\treboot-required\nrefresh\tedge\nsudo\tenv\tOMARCHY_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tomarchy-dev\tomarchy-settings-dev\nupdate\t-y\tOMARCHY_PATH='"$checkout" ]] ||
+[[ $(grep -E '^(git|link|state|refresh|sudo|update)' "$log_file") == $'git\tclone\t--filter=blob:none\thttps://github.com/nomarchs/nomarchy.git\t'"$checkout"$'\nlink\t'"$checkout"$'\t--no-reboot\nstate\tset\treboot-required\nrefresh\tstable\nsudo\tenv\tOMARCHY_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tomarchy\tomarchy-settings\nupdate\t-y\tOMARCHY_PATH='"$checkout" ]] ||
   fail "dev activates the checkout before changing or updating packages" "$(cat "$log_file")"
 pass "dev activates the checkout before changing or updating packages"
 
@@ -210,7 +204,7 @@ if grep -Eq $'^(link|refresh)\t' "$log_file"; then
   fail "dev refuses an empty region profile before linking or refreshing pacman" "$(cat "$log_file")"
 fi
 mkdir -p "$checkout/default/regions/cn/pacman"
-cn_fragments=(omarchy-stable.prepend omarchy-rc.prepend omarchy-edge.prepend mirrorlist-stable.prepend mirrorlist-rc.prepend mirrorlist-edge.prepend)
+cn_fragments=(mirrorlist-stable.prepend)
 for missing in "${cn_fragments[@]}"; do
   for fragment in "${cn_fragments[@]}"; do
     if [[ $fragment == "$missing" ]]; then
@@ -238,7 +232,7 @@ pass "dev refuses a region profile missing any fragment or a helper that cannot 
 
 chmod +x "$checkout/bin/omarchy-apply-pacman"
 OMARCHY_TEST_REGION_FILE="$test_tmp/region" run_channel dev
-assert_log_line $'refresh\tedge' "dev proceeds with a checkout that supports the region"
+assert_log_line $'refresh\tstable' "dev proceeds with a checkout that supports the region"
 
 current_channel() {
   OMARCHY_TEST_VERSION_CHANNEL="$1" \

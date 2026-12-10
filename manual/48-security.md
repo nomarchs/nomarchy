@@ -30,6 +30,6 @@ Be clear-eyed about this one: while it's on, anything running as your user can d
 
 ## Signing Keys
 
-The public key for all ISO signatures and Omarchy repo package is `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([verify at openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). The `omarchy/omarchy-keyring` package contains this as well and will be used to rollout any potential updates seamlessly.
+The public key for all ISO signatures and packages in the `[nomarchy]` repository is `218E346DFA0ADB9433EC3792610DD9DAF90DFD89`. You can download it from `https://pkgs1.nomarchy.dev/nomarchy.gpg`. The `nomarchy/nomarchy-keyring` package contains it as well and will be used to roll out any future key changes seamlessly.
 
-You can find the signature for any ISO release by adding `.sig` to its URL, like `https://iso.omarchy.org/omarchy-x.x.x.iso.sig`.
+You can find the signature for any ISO release by adding `.sig` to its URL on `https://iso.nomarchy.dev/`.

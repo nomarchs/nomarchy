@@ -45,14 +45,12 @@ validate_dev_region() {
   [[ -f $region_file ]] && region=$(<"$region_file")
   [[ $region == "global" ]] && return 0
 
-  # The refresh after linking needs a runnable helper and every fragment, not
-  # just a directory with the region's name: dev refreshes edge, and leaving
-  # dev later refreshes stable or rc with this checkout's tools.
-  local profile="$checkout/default/regions/$region/pacman" fragment supported=true
+  # The refresh after linking needs a runnable helper and the fragment, not
+  # just a directory with the region's name. Regions carry x86 mirrors only,
+  # and x86 has the stable channel alone.
+  local profile="$checkout/default/regions/$region/pacman" supported=true
   [[ -x $checkout/bin/omarchy-apply-pacman ]] || supported=false
-  for fragment in omarchy-{stable,rc,edge}.prepend mirrorlist-{stable,rc,edge}.prepend; do
-    [[ -r $profile/$fragment ]] || supported=false
-  done
+  [[ -r $profile/mirrorlist-stable.prepend ]] || supported=false
   if ! $supported; then
     fail "$checkout does not support the '$region' region, so switching would drop its package repositories. Check out a branch with default/regions/$region, or remove $region_file to use global defaults."
   fi
@@ -62,7 +60,7 @@ link_dev_checkout() {
   local checkout="$1" required
   # Skip file contents only old history holds, like retired theme videos; git
   # fetches whatever a checkout needs when it needs it.
-  [[ -d $checkout/.git ]] || git clone --filter=blob:none https://github.com/omacom/omarchy.git "$checkout"
+  [[ -d $checkout/.git ]] || git clone --filter=blob:none https://github.com/nomarchs/nomarchy.git "$checkout"
   validate_dev_region "$checkout"
 
   # Check the destination before changing /etc/omarchy.conf or sudo's path.
@@ -113,8 +111,7 @@ case "$channel" in
     packages=(omarchy-dev omarchy-settings-dev)
     ;;
   dev)
-    pacman_channel=edge
-    packages=(omarchy-dev omarchy-settings-dev)
+    pacman_channel=dev
     ;;
   *)
     echo "Unknown channel: $channel" >&2
@@ -128,6 +125,14 @@ esac
 source "$OMARCHY_PATH/install/helpers/pacman.sh"
 platform=$(omarchy-hw-platform) || fail "Cannot tell this machine's platform; nothing changed."
 templates=$(omarchy_pacman_templates "$platform") || exit 1
+if [[ $channel == "dev" ]]; then
+  pacman_channel=$(omarchy_pacman_dev_channel "$platform") || exit 1
+  if [[ $pacman_channel == "edge" ]]; then
+    packages=(omarchy-dev omarchy-settings-dev)
+  else
+    packages=(omarchy omarchy-settings)
+  fi
+fi
 [[ -f $templates/pacman-$pacman_channel.conf && -f $templates/mirrorlist-$pacman_channel ]] ||
   fail "Omarchy has no $pacman_channel channel for $platform; nothing changed."
 

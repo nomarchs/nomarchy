@@ -24,12 +24,10 @@ cp -a "$ROOT/default" "$OMARCHY_PATH/"
 
 apply() { "$ROOT/bin/omarchy-apply-pacman" "$1" "$TARGET_ROOT"; }
 
-for channel in stable rc edge; do
-  apply "$channel"
-  cmp "$ROOT/default/pacman/pacman-$channel.conf" "$TARGET_ROOT/etc/pacman.conf"
-  cmp "$ROOT/default/pacman/mirrorlist-$channel" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
-done
-pass "missing region preserves all global channel templates byte for byte"
+apply stable
+cmp "$ROOT/default/pacman/pacman-stable.conf" "$TARGET_ROOT/etc/pacman.conf"
+cmp "$ROOT/default/pacman/mirrorlist-stable" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
+pass "missing region preserves the global channel templates byte for byte"
 
 chmod 600 "$TARGET_ROOT/etc/pacman.conf"
 apply stable
@@ -38,26 +36,17 @@ chmod 644 "$TARGET_ROOT/etc/pacman.conf"
 pass "refresh keeps existing config file modes"
 
 printf 'cn\n' > "$TARGET_ROOT/etc/omarchy/region"
-for channel in stable rc edge; do
-  case "$channel" in
-    stable) host=stable-mirror.omarchy ;;
-    rc) host=rc-mirror.omarchy ;;
-    edge) host=mirror.omarchy ;;
-  esac
-  apply "$channel"
-  expected=$(printf 'Server = https://%s.cn/$repo/os/$arch\nServer = https://%s.org/$repo/os/$arch' "$host" "$host")
-  [[ $(<"$TARGET_ROOT/etc/pacman.d/mirrorlist") == "$expected" ]] || fail "$channel mirror order and variables"
-  # The template plus one line: the China copy of [omarchy] ahead of .org.
-  sed "/^\[omarchy\]\$/a Server = https://pkgs.omarchy.cn/$channel/\$arch" \
-    "$ROOT/default/pacman/pacman-$channel.conf" > "$scratch/expected.conf"
-  cmp "$scratch/expected.conf" "$TARGET_ROOT/etc/pacman.conf"
-  { diff "$ROOT/default/pacman/pacman-$channel.conf" "$TARGET_ROOT/etc/pacman.conf" || true; } | grep -c '^>' | grep -qx 1 ||
-    fail "$channel China pacman.conf adds exactly one line"
-  apply "$channel"
-  cmp "$TARGET_ROOT/etc/pacman.conf.bak" "$TARGET_ROOT/etc/pacman.conf"
-  cmp "$TARGET_ROOT/etc/pacman.d/mirrorlist.bak" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
-done
-pass "China puts its channel and [omarchy] mirrors first, keeps the global ones as fallback, and is idempotent"
+apply stable
+cat "$ROOT/default/regions/cn/pacman/mirrorlist-stable.prepend" "$ROOT/default/pacman/mirrorlist-stable" > "$scratch/expected.mirrors"
+cmp "$scratch/expected.mirrors" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
+head -1 "$TARGET_ROOT/etc/pacman.d/mirrorlist" | grep -qxF 'Server = https://mirrors.tuna.tsinghua.edu.cn/archlinux/$repo/os/$arch' ||
+  fail "China's Arch mirrors come first, with the variables left for pacman"
+# [nomarchy] has no China replica, so pacman.conf is the template's.
+cmp "$ROOT/default/pacman/pacman-stable.conf" "$TARGET_ROOT/etc/pacman.conf"
+apply stable
+cmp "$TARGET_ROOT/etc/pacman.conf.bak" "$TARGET_ROOT/etc/pacman.conf"
+cmp "$TARGET_ROOT/etc/pacman.d/mirrorlist.bak" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
+pass "China puts its Arch mirrors first, keeps the global ones as fallback, leaves pacman.conf alone, and is idempotent"
 
 cp "$TARGET_ROOT/etc/pacman.conf" "$scratch/before.conf"
 cp "$TARGET_ROOT/etc/pacman.d/mirrorlist" "$scratch/before.mirrors"
@@ -75,7 +64,6 @@ printf 'cn\n' > "$TARGET_ROOT/etc/omarchy/region"
 fixture_root "$scratch/incomplete"
 mkdir -p "$scratch/incomplete/default/regions/cn/pacman"
 cp -a "$ROOT/default/pacman" "$scratch/incomplete/default/"
-cp "$ROOT/default/regions/cn/pacman/omarchy-stable.prepend" "$scratch/incomplete/default/regions/cn/pacman/"
 if OMARCHY_PATH="$scratch/incomplete" apply stable > "$scratch/error" 2>&1; then
   fail "incomplete region profile accepted"
 fi
@@ -88,12 +76,9 @@ pass "missing fragment cannot leave a half-generated config"
 # privileged path is covered in the sudo-boundary sandbox, never on the host.
 cp "$TARGET_ROOT/etc/pacman.conf" "$scratch/before.conf"
 mkdir -p "$scratch/rendered"
-"$ROOT/bin/omarchy-apply-pacman" --render rc "$scratch/rendered" "$TARGET_ROOT"
-rg -qxF 'Server = https://pkgs.omarchy.org/rc/$arch' "$scratch/rendered/pacman.conf"
-[[ $(grep -A2 -xF '[omarchy]' "$scratch/rendered/pacman.conf") == $'[omarchy]\nServer = https://pkgs.omarchy.cn/rc/$arch\nServer = https://pkgs.omarchy.org/rc/$arch' ]] ||
-  fail "render puts the China [omarchy] server first"
-[[ $(<"$scratch/rendered/mirrorlist") == $'Server = https://rc-mirror.omarchy.cn/$repo/os/$arch\nServer = https://rc-mirror.omarchy.org/$repo/os/$arch' ]] ||
-  fail "render puts the regional channel mirror first"
+"$ROOT/bin/omarchy-apply-pacman" --render stable "$scratch/rendered" "$TARGET_ROOT"
+cmp "$ROOT/default/pacman/pacman-stable.conf" "$scratch/rendered/pacman.conf"
+cmp "$scratch/expected.mirrors" "$scratch/rendered/mirrorlist" || fail "render puts the regional Arch mirrors first"
 cmp "$scratch/before.conf" "$TARGET_ROOT/etc/pacman.conf"
 pass "render builds the regional channel files without touching the target"
 
@@ -131,10 +116,11 @@ import os
 from pathlib import Path
 
 region = Path(os.environ["ROOT"]) / "default/regions/cn"
-# Mirrors of the same repositories only: no new repository, so no new signing keys.
+# Mirrors of Arch's repositories only: no new repository, so no new signing keys.
 for fragment in region.glob("pacman/*.prepend"):
+    assert fragment.name.startswith("mirrorlist-"), fragment.name
     for line in fragment.read_text().splitlines():
-        assert line.startswith("Server = https://") and ".omarchy.cn/" in line, (fragment.name, line)
+        assert line.startswith("Server = https://") and line.endswith("/archlinux/$repo/os/$arch"), (fragment.name, line)
 PY
 pass "China profile only reorders mirrors of the repositories every install already trusts"
 
