@@ -17,7 +17,7 @@ shift
 for package in "$@"; do
   case ",${NOMARCHY_TEST_PACKAGES:-}," in
     *",$package,"*)
-      echo "$package ${NOMARCHY_TEST_VERSION:-4.0.0-1}"
+      echo "$package ${NOMARCHY_TEST_VERSION:-0.1.0rc2-1}"
       exit 0
       ;;
   esac
@@ -34,7 +34,7 @@ version() {
     "$ROOT/bin/nomarchy-version"
 }
 
-[[ $(version nomarchy) == "4.0.0-1" ]] || fail "version reports the stable package"
+[[ $(version nomarchy) == "0.1.0rc2-1" ]] || fail "version reports the stable package"
 pass "version reports the stable package"
 
 # A checkout reports its hash instead, so packages are irrelevant there.
