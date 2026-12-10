@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# omarchy:summary=Overwrite the package configuration for /etc/pacman with the Omarchy default of using its dedicated mirrors and repositories, then update all packages.
+# omarchy:summary=Overwrite the package configuration for /etc/pacman with the default mirrors and repositories, then update all packages.
 # omarchy:requires-sudo=true
 
 set -e
@@ -21,8 +21,9 @@ if [[ -z $channel ]]; then
   channel=$(omarchy-channel-current) || exit 1
   case "$channel" in
     stable | rc | edge) ;;
-    # A linked checkout uses the edge packages, just like channel-set dev.
-    dev) channel=edge ;;
+    # A linked checkout uses the platform's dev repositories, just like
+    # channel-set dev.
+    dev) channel=$(omarchy_pacman_dev_channel "$platform") || exit 1 ;;
     unknown) channel=$(omarchy_pacman_default_channel "$platform") || exit 1 ;;
     *)
       echo "Cannot tell this machine's channel. No repository configuration changed." >&2

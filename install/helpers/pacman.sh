@@ -21,11 +21,25 @@ omarchy_pacman_templates() {
 
 # The channel a machine takes when none is named: stable, except on Apple
 # Silicon, whose machines have followed edge from the start and stay there
-# unless they choose another channel.
+# unless they choose another channel. x86 offers stable alone: Nomarchy
+# publishes one repository, [nomarchy], over Arch's rolling mirrors.
 omarchy_pacman_default_channel() {
   case ${1:-} in
     x86 | aarch64 | aarch64-qualcomm | aarch64-n1x | aarch64-gb10) echo stable ;;
     aarch64-apple) echo edge ;;
+    *)
+      echo "Error: Unknown platform '${1:-}'." >&2
+      return 1
+      ;;
+  esac
+}
+
+# The channel whose repositories a linked dev checkout uses, and the packages
+# it keeps installed: x86 has a single channel; ARM uses edge's -dev builds.
+omarchy_pacman_dev_channel() {
+  case ${1:-} in
+    x86) echo stable ;;
+    aarch64 | aarch64-apple | aarch64-qualcomm | aarch64-n1x | aarch64-gb10) echo edge ;;
     *)
       echo "Error: Unknown platform '${1:-}'." >&2
       return 1

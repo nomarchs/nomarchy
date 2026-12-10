@@ -8,17 +8,13 @@ When new releases are made, a circle arrow icon will appear to the right of your
 
 ![update-available](images/update-available.webp)
 
-### Four channels
+### Channels
 
-Omarchy is updated along four channels: stable, RC, edge, and dev. New installations start on the stable channel, which tracks the [official releases](https://github.com/omacom/omarchy/releases/), as well as the [stable Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) that's running one month behind the latest, so we can catch any new incompatibilities that require config changes before they cause problems for people.
+There's one package channel, stable. Omarchy's own packages come from the `[nomarchy]` repository, and everything else straight from Arch Linux's mirrors, rolling, the same as on any Arch system. Arch's repositories come first, so a package Arch ships is always Arch's build. You get Arch updates as soon as they're available, so read what an update wants to change before you confirm it, and keep snapshots enabled so you can boot back into the state before an update if something breaks.
 
-But if you'd like to help spot those potential issues, you can run on the edge channel. That'll keep your Omarchy packages tracking the latest development builds, and lets you update to the latest Arch packages as soon as they're available. You should only do this if you're experienced with Linux, and know how to recover a system that has problems.
+There's also the dev channel, which links Omarchy directly to a git checkout of [the source code](https://github.com/nomarchs/nomarchy) in `~/omarchy`. You should only use this channel if you're an experienced Linux user, working directly on Omarchy, and willing to tolerate breakage.
 
-Before any new major release, we'll be doing final validation using the RC channel. If you're interested in helping with final polishing, come hang out in #omarchy-release-candidates on the Discord.
-
-Finally, there's the dev channel, which links Omarchy directly to a git checkout of the source code in `~/omarchy`, combined with the edge packages. You should only use this channel if you're an experienced Linux user, working directly on Omarchy, and willing to tolerate breakage.
-
-You can switch between channels using _Update > Channel_ from the Omarchy menu (or `omarchy-channel-set` in the terminal).
+You can switch between the two using _Update > Channel_ from the Omarchy menu (or `omarchy-channel-set` in the terminal).
 
 ### Switching kernels
 

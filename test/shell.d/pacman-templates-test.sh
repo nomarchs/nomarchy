@@ -16,8 +16,13 @@ export OMARCHY_PATH="$ROOT"
 source "$ROOT/install/helpers/pacman.sh"
 
 platforms="x86 aarch64 aarch64-apple"
+# x86 has Nomarchy's single channel; ARM keeps Omarchy's three.
 channels_for() {
-  echo "stable rc edge"
+  if [[ $1 == "x86" ]]; then
+    echo "stable"
+  else
+    echo "stable rc edge"
+  fi
 }
 
 # ── the templates ────────────────────────────────────────────────────────────
@@ -53,29 +58,35 @@ for platform in $platforms; do
       fail "$platform has a $channel template and mirrorlist"
     list=$(repos "$templates" "$channel") || fail "$platform $channel: pacman reads the template"
     case $platform in
-      # x86 edge takes Arch's repositories first; stable and rc follow once
-      # they exist for Nomarchy.
-      x86) if [[ $channel == "edge" ]]; then expected="core extra multilib omarchy "; else expected="omarchy core extra multilib "; fi ;;
+      x86) expected="core extra multilib nomarchy " ;;
       aarch64) expected="omarchy core extra alarm " ;;
       aarch64-apple) expected="omarchy asahi-alarm core extra alarm " ;;
     esac
     [[ $list == "$expected" ]] || fail "$platform $channel: repositories in order" "$list"
-    # $arch stays literal: pacman fills it in on the machine.
-    server=$(sed -n '/^\[omarchy\]/,/^\[/s/^Server = //p' "$templates/pacman-$channel.conf")
-    [[ $server == "https://pkgs.omarchy.org/$channel/\$arch" ]] ||
-      fail "$platform $channel: Omarchy's $channel repository" "$server"
-    # The Arch mirror is the same channel's: x86's at <channel>-mirror, Arch
-    # Linux ARM's at arm-<channel>-mirror, edge without the channel.
-    case $platform in
-      x86) host=mirror.omarchy.org layout='$repo/os/$arch' ;;
-      *) host=arm-mirror.omarchy.org layout='$arch/$repo' ;;
-    esac
-    [[ $channel == "edge" ]] || host=${host/mirror/$channel-mirror}
-    mirror=$(sed -n 's/^Server = //p' "$templates/mirrorlist-$channel")
-    [[ $mirror == "https://$host/$layout" ]] || fail "$platform $channel: the $channel Arch mirror" "$mirror"
+    # $arch and $repo stay literal: pacman fills them in on the machine.
+    if [[ $platform == "x86" ]]; then
+      servers=$(sed -n '/^\[nomarchy\]/,/^\[/s/^Server = //p' "$templates/pacman-$channel.conf" | tr '\n' ' ')
+      [[ $servers == 'https://pkgs1.nomarchy.dev/$repo/$arch https://pkgs2.nomarchy.dev/$repo/$arch ' ]] ||
+        fail "x86: Nomarchy's repository on both mirrors" "$servers"
+      # Arch's own mirrors, which name no channel.
+      mirror=$(sed -n 's/^Server = //p' "$templates/mirrorlist-$channel" | head -1)
+      [[ $mirror == 'https://geo.mirror.pkgbuild.com/$repo/os/$arch' ]] || fail "x86: Arch's own mirrors" "$mirror"
+      ! grep -q 'omarchy\.org' "$templates/pacman-$channel.conf" "$templates/mirrorlist-$channel" ||
+        fail "x86: nothing comes from Omarchy's servers"
+    else
+      server=$(sed -n '/^\[omarchy\]/,/^\[/s/^Server = //p' "$templates/pacman-$channel.conf")
+      [[ $server == "https://pkgs.omarchy.org/$channel/\$arch" ]] ||
+        fail "$platform $channel: Omarchy's $channel repository" "$server"
+      # Arch Linux ARM's mirror is the same channel's: arm-<channel>-mirror,
+      # edge without the channel.
+      host=arm-mirror.omarchy.org layout='$arch/$repo'
+      [[ $channel == "edge" ]] || host=${host/mirror/$channel-mirror}
+      mirror=$(sed -n 's/^Server = //p' "$templates/mirrorlist-$channel")
+      [[ $mirror == "https://$host/$layout" ]] || fail "$platform $channel: the $channel Arch mirror" "$mirror"
+    fi
   done
 done
-pass "every platform has templates for stable, rc and edge, each with its repositories in order and its channel's mirrors"
+pass "x86 has its single channel on Nomarchy's repository and Arch's mirrors; ARM has stable, rc and edge on its channel's mirrors"
 
 # omarchy-version-channel names each template pair's channel: the menu's
 # checkmarks and a refresh with no channel go by it.
@@ -201,21 +212,27 @@ PY
 done
 pass "a refresh renders and copies the named channel, or the platform default when the current channel is unknown, then runs the hook and the upgrade"
 
-for channel in stable rc edge dev; do
-  reset_boundary
-  SUDO_TEST_CHANNEL=$channel refresh || fail "refresh preserves $channel" "$(cat "$boundary_tmp/output")"
-  expected=$channel
-  [[ $channel != "dev" ]] || expected=edge
-  grep -F "step:cp $SUDO_TEST_ROOT/default/pacman/pacman-$expected.conf " "$SUDO_TEST_LOG" >/dev/null ||
-    fail "$channel refresh uses $expected repositories" "$(events)"
-  grep -F "step:cp $SUDO_TEST_ROOT/default/pacman/mirrorlist-$expected " "$SUDO_TEST_LOG" >/dev/null ||
-    fail "$channel refresh uses $expected mirrors" "$(events)"
+for platform in x86 aarch64; do
+  case $platform in
+    x86) templates=$SUDO_TEST_ROOT/default/pacman ;;
+    aarch64) templates=$SUDO_TEST_ROOT/default/pacman/aarch64 ;;
+  esac
+  for channel in $(channels_for "$platform") dev; do
+    reset_boundary
+    SUDO_TEST_PLATFORM=$platform SUDO_TEST_CHANNEL=$channel refresh || fail "$platform refresh preserves $channel" "$(cat "$boundary_tmp/output")"
+    expected=$channel
+    [[ $channel != "dev" ]] || expected=$(omarchy_pacman_dev_channel "$platform")
+    grep -F "step:cp $templates/pacman-$expected.conf " "$SUDO_TEST_LOG" >/dev/null ||
+      fail "$platform $channel refresh uses $expected repositories" "$(events)"
+    grep -F "step:cp $templates/mirrorlist-$expected " "$SUDO_TEST_LOG" >/dev/null ||
+      fail "$platform $channel refresh uses $expected mirrors" "$(events)"
+  done
 done
-pass "a refresh with no channel preserves stable, rc and edge, and uses edge for a linked dev checkout"
+pass "a refresh with no channel preserves the current one, and uses stable on x86 and edge on ARM for a linked dev checkout"
 
 reset_boundary
-SUDO_TEST_CHANNEL=edge SUDO_TEST_CHANNEL_FAIL=1 refresh rc || fail "explicit rc overrides current edge without detecting it"
-grep -F "step:cp $SUDO_TEST_ROOT/default/pacman/pacman-rc.conf " "$SUDO_TEST_LOG" >/dev/null ||
+SUDO_TEST_PLATFORM=aarch64 SUDO_TEST_CHANNEL=edge SUDO_TEST_CHANNEL_FAIL=1 refresh rc || fail "explicit rc overrides current edge without detecting it"
+grep -F "step:cp $SUDO_TEST_ROOT/default/pacman/aarch64/pacman-rc.conf " "$SUDO_TEST_LOG" >/dev/null ||
   fail "explicit rc overrides current edge" "$(events)"
 pass "an explicit channel overrides the current channel without querying it"
 

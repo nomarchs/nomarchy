@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# omarchy:summary=Ensure the Omarchy, Arch and (on aarch64) Arch Linux ARM keyring packages are installed and populated
+# omarchy:summary=Ensure the keyring packages of every configured package repository are installed and populated
 # omarchy:requires-sudo=true
 
 # omarchy-update runs this under set -e as a trusted pre-step, so a failed recv
@@ -8,16 +8,36 @@
 # signature errors in the middle of the main transaction.
 set -euo pipefail
 
-if omarchy-pkg-missing omarchy-keyring || ! sudo pacman-key --list-keys 40DFB630FF42BCFFB047046CF0134EE680CAC571 &>/dev/null; then
-  sudo pacman-key --recv-keys 40DFB630FF42BCFFB047046CF0134EE680CAC571 --keyserver keys.openpgp.org
-  sudo pacman-key --lsign-key 40DFB630FF42BCFFB047046CF0134EE680CAC571
+# x86 installs from Nomarchy's repository and trusts Nomarchy's key. ARM
+# machines still use Omarchy's repositories, signed with Omarchy's key.
+if omarchy-hw-aarch64; then
+  repo_key=40DFB630FF42BCFFB047046CF0134EE680CAC571
+  repo_keyring=omarchy-keyring
+else
+  repo_key=218E346DFA0ADB9433EC3792610DD9DAF90DFD89
+  repo_keyring=nomarchy-keyring
+fi
+
+if omarchy-pkg-missing "$repo_keyring" || ! sudo pacman-key --list-keys "$repo_key" &>/dev/null; then
+  if [[ $repo_keyring == "nomarchy-keyring" ]]; then
+    # Nomarchy's mirrors serve the public key. Only the fingerprint above is
+    # signed locally, so a file carrying any other key earns no trust.
+    key_file=$(mktemp)
+    trap 'rm -f "$key_file"' EXIT
+    curl -fsSL --retry 3 -o "$key_file" https://pkgs1.nomarchy.dev/nomarchy.gpg ||
+      curl -fsSL --retry 3 -o "$key_file" https://pkgs2.nomarchy.dev/nomarchy.gpg
+    sudo pacman-key --add "$key_file"
+  else
+    sudo pacman-key --recv-keys "$repo_key" --keyserver keys.openpgp.org
+  fi
+  sudo pacman-key --lsign-key "$repo_key"
 
   # This is generally not a good idea, but this is a special case because we're going to be updating
   # the full set of packages in omarchy-update-system-pkgs right after this (and it needs latest keyring)!
   sudo pacman -Sy
-  omarchy-pkg-add omarchy-keyring
+  omarchy-pkg-add "$repo_keyring"
 
-  sudo pacman-key --list-keys 40DFB630FF42BCFFB047046CF0134EE680CAC571
+  sudo pacman-key --list-keys "$repo_key"
 fi
 
 # Arch Linux ARM signs every package in its repositories, archlinux-keyring
@@ -26,7 +46,7 @@ fi
 # which every update stops at "unknown trust", so check that it is valid, not
 # just present: populate it from the installed keyring, or fetch it by
 # fingerprint and sign it locally when the package is missing, the way the
-# Omarchy key is bootstrapped, and install the package with the refresh below.
+# repository key is bootstrapped, and install the package with the refresh below.
 # keys.openpgp.org does not carry it.
 alarm_key=68B3537F39A313B3E574D06777193F152BDBE6A6
 alarm_keyring_missing=0
@@ -45,14 +65,14 @@ if omarchy-hw-aarch64 && ! alarm_key_trusted; then
   fi
 fi
 
-# Ensure we have the latest archlinux-keyring and omarchy-keyring, maintainer
-# keys might have changed.
+# Ensure we have the latest archlinux-keyring and the repository's keyring,
+# maintainer keys might have changed.
 # --needed installs only a newer keyring: new or revoked keys reach the repos
 # as a new package version, and an installed version was populated when it
 # went in, so reinstalling the same one only repeats that populate.
 # An aarch64 machine's Arch Linux ARM repositories are signed with keys of
 # their own, so its keyring is kept current the same way.
-keyrings=(archlinux-keyring omarchy-keyring)
+keyrings=(archlinux-keyring "$repo_keyring")
 if omarchy-hw-aarch64 && { omarchy-pkg-present archlinuxarm-keyring || (( alarm_keyring_missing )); }; then
   keyrings+=(archlinuxarm-keyring)
 fi
@@ -84,5 +104,5 @@ fi
 
 # Say "correct" only once the key verifiably is: before the failure checks
 # above, a failed recv or reinstall still ended here with exit 0.
-sudo pacman-key --list-keys 40DFB630FF42BCFFB047046CF0134EE680CAC571 >/dev/null
+sudo pacman-key --list-keys "$repo_key" >/dev/null
 echo "Keys are correct"

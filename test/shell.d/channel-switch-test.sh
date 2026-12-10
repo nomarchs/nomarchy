@@ -58,12 +58,28 @@ PY
 run_channel() {
   "$OMARCHY_PATH/bin/omarchy-channel-set" "$@" >"$boundary_tmp/output" 2>&1
 }
-for channel in stable rc edge dev; do
+for channel in stable dev; do
   reset_boundary
   run_channel "$channel" || fail "$channel failed" "$(<"$boundary_tmp/output")"
   assert_channel_order
   pass "$channel runs the refresh hook before the transaction and hands off to one update authorization"
 done
+
+# x86 has a single channel: dev refreshes from the checkout's stable templates
+# and keeps the stable packages, since there are no -dev builds to swap to.
+grep -Eq "^step:cp $SUDO_TEST_HOME/omarchy/default/pacman/pacman-stable.conf [^ ]+/pacman.conf\$" "$SUDO_TEST_LOG" ||
+  fail "x86 dev renders the stable template" "$(<"$SUDO_TEST_LOG")"
+grep -Eq '^sudo env OMARCHY_UPDATE_PACMAN=1 pacman -S --needed --noconfirm --ask 4 omarchy omarchy-settings$' "$SUDO_TEST_LOG" ||
+  fail "x86 dev keeps omarchy and omarchy-settings" "$(<"$SUDO_TEST_LOG")"
+pass "x86 dev uses the stable repositories and packages"
+
+for channel in rc edge; do
+  reset_boundary
+  if run_channel "$channel"; then fail "x86 accepted $channel"; fi
+  if grep -Eq '^step:|^sudo ' "$SUDO_TEST_LOG"; then fail "x86 $channel was refused before any change" "$(<"$SUDO_TEST_LOG")"; fi
+  grep -q "Omarchy has no $channel channel for x86" "$boundary_tmp/output" || fail "x86 $channel: the refusal says why" "$(<"$boundary_tmp/output")"
+done
+pass "x86 refuses rc and edge before any change"
 
 # Every aarch64 platform switches to all four channels, copying its own
 # templates.

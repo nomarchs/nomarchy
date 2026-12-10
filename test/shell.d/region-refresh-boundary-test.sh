@@ -6,8 +6,8 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 source "$SHELL_TEST_DIR/fixtures/sudo-boundary-test.sh"
 copy_boundary_file bin/omarchy-refresh-pacman
 copy_boundary_file bin/omarchy-apply-pacman
-for file in default/pacman/pacman-rc.conf default/pacman/mirrorlist-rc \
-  default/regions/cn/pacman/omarchy-rc.prepend default/regions/cn/pacman/mirrorlist-rc.prepend; do
+for file in default/pacman/pacman-stable.conf default/pacman/mirrorlist-stable \
+  default/regions/cn/pacman/mirrorlist-stable.prepend; do
   copy_boundary_file "$file"
 done
 
@@ -38,15 +38,15 @@ chmod +x "$SUDO_TEST_ROOT/bin/cp"
 # Regional rendering must stay unprivileged: root only copies finished files,
 # exactly as the channel refresh did before regions existed.
 reset_boundary
-"$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" rc >"$boundary_tmp/output" 2>&1 || fail "refresh failed" "$(<"$boundary_tmp/output")"
+"$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" stable >"$boundary_tmp/output" 2>&1 || fail "refresh failed" "$(<"$boundary_tmp/output")"
 python3 - "$SUDO_TEST_LOG" "$SUDO_TEST_ROOT" <<'PY'
 import re
 import sys
 events = open(sys.argv[1]).read().splitlines()
 root = sys.argv[2]
 copies = [i for i, e in enumerate(events) if e.startswith('sudo cp ')]
-# The China render writes pacman.conf itself, so the rendered directory is the
-# one root copies from, and it is a scratch directory, never the templates.
+# Root copies from the rendered directory, a scratch directory, never the
+# templates.
 rendered = events[copies[2]].split()[-2].rsplit('/', 1)[0]
 assert not rendered.startswith(root), events
 assert [events[i] for i in copies[2:]] == [
@@ -57,9 +57,8 @@ assert not any(e.startswith('sudo ') and 'omarchy-apply-pacman' in e for e in ev
 transaction = next(i for i, e in enumerate(events) if e.startswith('step:pacman '))
 assert max(copies) < transaction, events
 PY
-sed "/^\[omarchy\]\$/r $ROOT/default/regions/cn/pacman/omarchy-rc.prepend" \
-  "$ROOT/default/pacman/pacman-rc.conf" >"$boundary_tmp/expected-pacman.conf"
-cat "$ROOT/default/regions/cn/pacman/mirrorlist-rc.prepend" "$ROOT/default/pacman/mirrorlist-rc" >"$boundary_tmp/expected-mirrorlist"
+cp "$ROOT/default/pacman/pacman-stable.conf" "$boundary_tmp/expected-pacman.conf"
+cat "$ROOT/default/regions/cn/pacman/mirrorlist-stable.prepend" "$ROOT/default/pacman/mirrorlist-stable" >"$boundary_tmp/expected-mirrorlist"
 cmp -s "$boundary_tmp/expected-pacman.conf" "$SUDO_TEST_CAPTURE/etc/pacman.conf" ||
   fail "root installs the rendered China pacman.conf" "$(diff "$boundary_tmp/expected-pacman.conf" "$SUDO_TEST_CAPTURE/etc/pacman.conf" 2>&1)"
 cmp -s "$boundary_tmp/expected-mirrorlist" "$SUDO_TEST_CAPTURE/etc/pacman.d/mirrorlist" ||
@@ -85,7 +84,7 @@ exit 1
 STUB
 chmod +x "$SUDO_TEST_ROOT/bin/omarchy-apply-pacman"
 mkdir -p "$boundary_tmp/scratch"
-if TMPDIR="$boundary_tmp/scratch" "$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" rc >"$boundary_tmp/output" 2>&1; then
+if TMPDIR="$boundary_tmp/scratch" "$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" stable >"$boundary_tmp/output" 2>&1; then
   fail "refresh succeeds after a failed render"
 fi
 mv "$boundary_tmp/omarchy-apply-pacman" "$SUDO_TEST_ROOT/bin/omarchy-apply-pacman"

@@ -15,6 +15,7 @@ mkdir -p "$stub_bin"
 # KEYRING_TEST_PKG_MISSING     exit status of omarchy-pkg-missing (default 1: installed)
 # KEYRING_TEST_LIST_FAIL_ON    which --list-keys call fails, counted per run (default: none)
 # KEYRING_TEST_RECV_STATUS     exit status of --recv-keys (default 0)
+# KEYRING_TEST_CURL_FAIL       mirrors whose key download fails: pkgs1, pkgs2 or both
 # KEYRING_TEST_REINSTALL_STATUS exit status of the archlinux-keyring refresh (default 0)
 # KEYRING_TEST_WARN=1          pacman prints --needed's notice and another warning
 # KEYRING_TEST_ALARM_TRUST     starting validity of the Arch Linux ARM key: f (trusted),
@@ -98,6 +99,22 @@ exit 0
 SH
 chmod +x "$stub_bin/sudo"
 
+cat >"$stub_bin/curl" <<'SH'
+#!/bin/bash
+
+url=${!#}
+printf 'curl\t%s\n' "$url" >>"$KEYRING_TEST_LOG"
+for host in ${KEYRING_TEST_CURL_FAIL:-}; do
+  [[ $url != "https://$host.nomarchy.dev/"* ]] || exit 22
+done
+while (( $# )); do
+  [[ $1 == "-o" ]] && printf 'key\n' >"$2"
+  shift
+done
+exit 0
+SH
+chmod +x "$stub_bin/curl"
+
 cat >"$stub_bin/omarchy-pkg-missing" <<'SH'
 #!/bin/bash
 
@@ -154,9 +171,9 @@ grep -F "Keys are correct" "$test_tmp/ok.out" >/dev/null ||
   fail "update-keyring reports success when the keyring is healthy" "$(cat "$test_tmp/ok.out")"
 pass "update-keyring reports success when the keyring is healthy"
 
-grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring$' "$log_file" ||
-  fail "update-keyring refreshes the Arch and Omarchy keyrings, installing only newer ones" "$(cat "$log_file")"
-pass "update-keyring refreshes the Arch and Omarchy keyrings, installing only newer ones"
+grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tnomarchy-keyring$' "$log_file" ||
+  fail "update-keyring refreshes the Arch and Nomarchy keyrings, installing only newer ones" "$(cat "$log_file")"
+pass "update-keyring refreshes the Arch and Nomarchy keyrings, installing only newer ones"
 
 if grep -F "is up to date" "$test_tmp/ok.err" >/dev/null || ! grep -Fx "warning: some other warning" "$test_tmp/ok.err" >/dev/null; then
   fail "update-keyring hides only the up-to-date notice of a current keyring" "$(cat "$test_tmp/ok.err")"
@@ -176,8 +193,8 @@ done
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 KEYRING_TEST_ARM=1 run_keyring >"$test_tmp/x86.out"
-grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring$' "$log_file" ||
-  fail "x86 refreshes only Arch's keyring, even with Arch Linux ARM's installed" "$(cat "$log_file")"
+grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tnomarchy-keyring$' "$log_file" ||
+  fail "x86 refreshes only Arch's and Nomarchy's keyrings, even with Arch Linux ARM's installed" "$(cat "$log_file")"
 pass "aarch64 machines also refresh Arch Linux ARM's keyring where it is installed, x86 never"
 
 # The platform package's list adds the installed keyrings it names: Apple
@@ -199,35 +216,70 @@ for listed in 'asahi-alarm-keyring;reboot' '../asahi-alarm-keyring' 'asahi-alarm
     fail "update-keyring carries on past a platform list line naming $listed" "$(cat "$test_tmp/invalid.out")"
   grep -qF "skipping $listed" "$test_tmp/invalid.out" ||
     fail "update-keyring warns about $listed" "$(cat "$test_tmp/invalid.out")"
-  grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tasahi-alarm-keyring$' "$log_file" ||
+  grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tnomarchy-keyring\tasahi-alarm-keyring$' "$log_file" ||
     fail "update-keyring skips $listed and still refreshes the valid keyrings, and nothing else" "$(cat "$log_file")"
 done
 rm -f "$platform_keyrings"
 pass "update-keyring skips a platform list line naming anything but a keyring package, with a warning"
 
-# Key and package missing: the full populate path runs and verifies at the end.
+# Key and package missing on x86: the key comes from Nomarchy's mirror, only
+# its fingerprint is signed, and the keyring package follows.
+nomarchy_key=218E346DFA0ADB9433EC3792610DD9DAF90DFD89
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 KEYRING_TEST_PKG_MISSING=0 run_keyring >"$test_tmp/populate.out"
-
 grep -F "Keys are correct" "$test_tmp/populate.out" >/dev/null ||
-  fail "update-keyring populates a missing keyring and reports success" "$(cat "$test_tmp/populate.out")"
-for expected in 'recv-keys' 'lsign-key' $'pkg-add\tomarchy-keyring'; do
+  fail "update-keyring populates a missing Nomarchy keyring and reports success" "$(cat "$test_tmp/populate.out")"
+for expected in $'^curl\thttps://pkgs1.nomarchy.dev/nomarchy.gpg$' $'^sudo\tpacman-key\t--add\t' \
+  $'^sudo\tpacman-key\t--lsign-key\t'"$nomarchy_key"'$' $'^pkg-add\tnomarchy-keyring$'; do
   grep -Eq "$expected" "$log_file" ||
-    fail "update-keyring populates a missing keyring and reports success" "$(cat "$log_file")"
+    fail "update-keyring populates a missing Nomarchy keyring and reports success" "$(cat "$log_file")"
 done
-pass "update-keyring populates a missing keyring and reports success"
+if grep -q 'recv-keys' "$log_file"; then
+  fail "x86 takes the key from Nomarchy's mirror, not a keyserver" "$(cat "$log_file")"
+fi
+pass "update-keyring populates a missing Nomarchy keyring from the mirror and reports success"
+
+: >"$log_file"
+rm -f "$test_tmp/list-calls"
+KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_CURL_FAIL=pkgs1 run_keyring >"$test_tmp/fallback.out" 2>&1 ||
+  fail "update-keyring falls back to the second mirror" "$(cat "$test_tmp/fallback.out")"
+grep -Eq $'^curl\thttps://pkgs2.nomarchy.dev/nomarchy.gpg$' "$log_file" ||
+  fail "update-keyring falls back to the second mirror" "$(cat "$log_file")"
+pass "update-keyring falls back to the second mirror for the key"
+
+# Neither mirror answering must stop the script before anything is trusted.
+: >"$log_file"
+rm -f "$test_tmp/list-calls"
+if KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_CURL_FAIL="pkgs1 pkgs2" run_keyring >"$test_tmp/curl.out" 2>&1; then
+  fail "update-keyring fails when no mirror serves the key"
+fi
+if grep -Eq 'Keys are correct' "$test_tmp/curl.out" || grep -Eq 'pacman-key\t--(add|lsign-key)' "$log_file"; then
+  fail "update-keyring stops at the failed download instead of signing anyway" "$(cat "$log_file")"
+fi
+pass "update-keyring fails when no mirror serves the key"
+
+# ARM machines still bootstrap Omarchy's key from the keyserver.
+omarchy_key=40DFB630FF42BCFFB047046CF0134EE680CAC571
+: >"$log_file"
+rm -f "$test_tmp/list-calls"
+KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=aarch64 run_keyring >"$test_tmp/arm-populate-key.out"
+for expected in $'^sudo\tpacman-key\t--recv-keys\t'"$omarchy_key" $'^sudo\tpacman-key\t--lsign-key\t'"$omarchy_key"'$' $'^pkg-add\tomarchy-keyring$'; do
+  grep -Eq "$expected" "$log_file" ||
+    fail "aarch64 populates a missing Omarchy keyring" "$(cat "$log_file")"
+done
+pass "aarch64 populates a missing Omarchy keyring from the keyserver"
 
 # recv-keys failing must stop the script, not end in "Keys are correct".
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-if KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_RECV_STATUS=1 run_keyring >"$test_tmp/recv.out" 2>&1; then
+if KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_RECV_STATUS=1 KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=aarch64 run_keyring >"$test_tmp/recv.out" 2>&1; then
   fail "update-keyring fails when recv-keys fails"
 fi
 if grep -F "Keys are correct" "$test_tmp/recv.out" >/dev/null; then
   fail "update-keyring fails when recv-keys fails" "$(cat "$test_tmp/recv.out")"
 fi
-if grep -q 'lsign-key' "$log_file"; then
+if grep -q $'lsign-key\t'"$omarchy_key" "$log_file"; then
   fail "update-keyring stops at the failed recv instead of signing anyway" "$(cat "$log_file")"
 fi
 pass "update-keyring fails when recv-keys fails"

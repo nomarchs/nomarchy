@@ -22,8 +22,8 @@ separate `omarchy-pkgs` repository, under `pkgbuilds/`):
   (`omarchy-debug`, `omarchy-debug-idle`, `omarchy-upload-log`) needed by
   the live ISO env.
 
-Two other packages live in `omarchy-pkgs` but stand alone:
-`omarchy-keyring` (GPG keys for pacman) and `omarchy-nvim` (the Neovim
+Two other packages live in `nomarchy-pkgs` but stand alone:
+`nomarchy-keyring` (GPG keys for pacman) and `omarchy-nvim` (the Neovim
 setup; independently seeds `/etc/skel`).
 
 Some trees ship in neither package and exist only in the repo: `manual/`
