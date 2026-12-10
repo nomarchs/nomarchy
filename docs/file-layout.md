@@ -26,7 +26,7 @@ Two other packages live in `nomarchy-pkgs` but stand alone:
 setup; independently seeds `/etc/skel`).
 
 Some trees ship in neither package and exist only in the repo: `manual/`
-(user manual chapters), `agents/skills/` (contributor task guides), `docs/`,
+(user manual chapters, English only), `agents/skills/` (contributor task guides), `docs/`,
 `test/`, and `plans/`.
 
 Three layers populate `$HOME`:
