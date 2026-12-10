@@ -4,11 +4,11 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# The omarchy-settings recipe ships the same files on every architecture when
+# The nomarchy-settings recipe ships the same files on every architecture when
 # the source has default/settings-runtime-profile, which lists the files that
 # decide at runtime whether they apply. Every file it lists must exist.
 profile="$ROOT/default/settings-runtime-profile"
-[[ -f $profile ]] || fail "the source marks itself for the omarchy-settings recipe"
+[[ -f $profile ]] || fail "the source marks itself for the nomarchy-settings recipe"
 
 listed=$(grep -oE '(^|[[:space:]])(etc|default)/[^ ,]*' "$profile" | sed 's/^[[:space:]]*//' | sort -u)
 [[ -n $listed ]] || fail "the runtime profile lists its files"

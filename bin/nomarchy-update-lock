@@ -1,0 +1,47 @@
+#!/bin/bash
+
+# nomarchy:summary=Run a command while holding the Nomarchy update lock
+# nomarchy:args=<held|run> [command] [args...]
+# nomarchy:hidden=true
+
+set -e
+
+lock_dir="${XDG_RUNTIME_DIR:-/tmp}"
+lock_path="$lock_dir/nomarchy-update.lock"
+
+lock_is_held() {
+  local lock_fd_path=""
+
+  [[ -n ${NOMARCHY_UPDATE_LOCK_FD:-} && -e /proc/$$/fd/$NOMARCHY_UPDATE_LOCK_FD ]] || return 1
+
+  lock_fd_path=$(readlink -f "/proc/$$/fd/$NOMARCHY_UPDATE_LOCK_FD" 2>/dev/null || true)
+  [[ $lock_fd_path == "$(readlink -m "$lock_path")" ]] &&
+    flock -n "$NOMARCHY_UPDATE_LOCK_FD"
+}
+
+case "${1:-}" in
+  held)
+    lock_is_held
+    ;;
+  run)
+    shift
+    if (( $# == 0 )); then
+      echo "Usage: nomarchy-update-lock run <command> [args...]" >&2
+      exit 2
+    fi
+
+    mkdir -p "$lock_dir" 2>/dev/null || true
+    exec {NOMARCHY_UPDATE_LOCK_FD}>"$lock_path"
+    if ! flock -n "$NOMARCHY_UPDATE_LOCK_FD"; then
+      echo "An Nomarchy update is already running."
+      exit 1
+    fi
+
+    export NOMARCHY_UPDATE_LOCK_FD
+    exec "$@"
+    ;;
+  *)
+    echo "Usage: nomarchy-update-lock <held|run> [command] [args...]" >&2
+    exit 2
+    ;;
+esac

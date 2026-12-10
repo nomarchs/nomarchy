@@ -1,1 +1,1 @@
-omarchy-apply-lock
+nomarchy-apply-lock

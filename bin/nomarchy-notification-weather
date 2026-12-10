@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# nomarchy:summary=Toggle the current weather panel
+
+nomarchy-shell shell toggle nomarchy.weather

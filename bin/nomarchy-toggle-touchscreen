@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# nomarchy:summary=Enable, disable, or toggle the touch functionality of the screen
+# nomarchy:args=[on|off|toggle]
+
+exec nomarchy-toggle-input-device touchscreen "${1:-toggle}"

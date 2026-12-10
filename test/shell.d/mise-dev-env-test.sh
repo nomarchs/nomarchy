@@ -14,17 +14,17 @@ mkdir -p "$mock_bin" "$test_home/.local/bin" "$test_home/.cargo/bin"
 
 cat >"$mock_bin/mise" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >>"$OMARCHY_TEST_MISE_LOG"
+printf '%s\n' "$*" >>"$NOMARCHY_TEST_MISE_LOG"
 SH
 chmod +x "$mock_bin/mise"
 
 export HOME="$test_home"
-export OMARCHY_TEST_MISE_LOG="$mise_log"
+export NOMARCHY_TEST_MISE_LOG="$mise_log"
 export PATH="$mock_bin:$ROOT/bin:$PATH"
 
 mise_config="$test_tmp/etc/mise/config.toml"
 miserc="$test_home/.config/mise/miserc.toml"
-export OMARCHY_MISE_CONFIG_PATH="$mise_config"
+export NOMARCHY_MISE_CONFIG_PATH="$mise_config"
 
 # Each dev env and the default tool it relies on. Python also installs Python
 # itself, through the user's config.
@@ -33,13 +33,13 @@ envs=(
   "python uv"
 )
 
-# When Omarchy declares the tool system-wide, setup installs that version and
+# When Nomarchy declares the tool system-wide, setup installs that version and
 # leaves the user config alone. mise skips the declarations for a user who
-# removed the preinstalls, and nothing declares the tool without Omarchy's
+# removed the preinstalls, and nothing declares the tool without Nomarchy's
 # config; either way it goes in the user's own config, and an opt-out stays.
 for scenario in declared opted-out undeclared; do
   mkdir -p "$(dirname "$mise_config")"
-  cp "$ROOT/etc/mise/conf.d/omarchy-tools.toml" "$mise_config"
+  cp "$ROOT/etc/mise/conf.d/nomarchy-tools.toml" "$mise_config"
   rm -f "$miserc"
 
   case $scenario in
@@ -64,7 +64,7 @@ for scenario in declared opted-out undeclared; do
     fi
 
     : >"$mise_log"
-    bash "$ROOT/bin/omarchy-install-dev-env" "$env" >/dev/null
+    bash "$ROOT/bin/nomarchy-install-dev-env" "$env" >/dev/null
 
     grep -Fx "$expected" "$mise_log" >/dev/null ||
       fail "$env setup runs '$expected' when $tool is $scenario" "$(<"$mise_log")"
@@ -84,7 +84,7 @@ done
 
 touch "$test_home/.local/bin/uv" "$test_home/.local/bin/uvx" "$test_home/.cargo/bin/uv"
 : >"$mise_log"
-bash "$ROOT/bin/omarchy-remove-dev-env" python >/dev/null
+bash "$ROOT/bin/nomarchy-remove-dev-env" python >/dev/null
 grep -Fx 'uninstall python --all' "$mise_log" >/dev/null || fail "Python removal uninstalls mise Python"
 grep -Fx 'rm -g python' "$mise_log" >/dev/null || fail "Python removal removes the global Python declaration"
 grep -q 'uv' "$mise_log" && fail "Python removal does not remove the independent uv tool"

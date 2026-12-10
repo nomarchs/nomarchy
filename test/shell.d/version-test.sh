@@ -15,9 +15,9 @@ cat >"$stub_bin/pacman" <<'STUB'
 [[ $1 == "-Q" ]] || exit 1
 shift
 for package in "$@"; do
-  case ",${OMARCHY_TEST_PACKAGES:-}," in
+  case ",${NOMARCHY_TEST_PACKAGES:-}," in
     *",$package,"*)
-      echo "$package ${OMARCHY_TEST_VERSION:-4.0.0-1}"
+      echo "$package ${NOMARCHY_TEST_VERSION:-4.0.0-1}"
       exit 0
       ;;
   esac
@@ -28,13 +28,13 @@ STUB
 chmod +x "$stub_bin/pacman"
 
 version() {
-  OMARCHY_TEST_PACKAGES="$1" \
-    OMARCHY_PATH="${2:-/usr/share/omarchy}" \
+  NOMARCHY_TEST_PACKAGES="$1" \
+    NOMARCHY_PATH="${2:-/usr/share/nomarchy}" \
     PATH="$stub_bin:$PATH" \
-    "$ROOT/bin/omarchy-version"
+    "$ROOT/bin/nomarchy-version"
 }
 
-[[ $(version omarchy) == "4.0.0-1" ]] || fail "version reports the stable package"
+[[ $(version nomarchy) == "4.0.0-1" ]] || fail "version reports the stable package"
 pass "version reports the stable package"
 
 # A checkout reports its hash instead, so packages are irrelevant there.
@@ -42,6 +42,6 @@ pass "version reports the stable package"
 pass "version reports a dev checkout"
 
 if version "" >/dev/null 2>&1; then
-  fail "version fails when no Omarchy package is installed"
+  fail "version fails when no Nomarchy package is installed"
 fi
-pass "version fails when no Omarchy package is installed"
+pass "version fails when no Nomarchy package is installed"

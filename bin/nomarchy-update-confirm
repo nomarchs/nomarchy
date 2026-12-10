@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# nomarchy:summary=Prompt for confirmation before starting an update
+
+gum style --border normal --padding "1 2" \
+  "$(nomarchy-i18n update.ready)" \
+  "" \
+  "• $(nomarchy-i18n update.cannotStop)" \
+  "• $(nomarchy-i18n update.connectPower)" \
+  "" \
+  "$(nomarchy-i18n update.whatsNew "https://github.com/nomarchs/nomarchy/releases/latest")"
+
+echo
+
+if ! gum confirm --affirmative "$(nomarchy-i18n common.yes)" --negative "$(nomarchy-i18n common.no)" "$(nomarchy-i18n update.continue)"; then
+  echo "Update cancelled"
+  exit 1
+fi

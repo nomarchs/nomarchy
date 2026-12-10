@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# nomarchy:summary=Toggle notification do-not-disturb mode
+
+state=$(nomarchy-shell notifications toggleDnd 2>/dev/null || echo "")
+nomarchy-shell -q nomarchy.indicators refresh

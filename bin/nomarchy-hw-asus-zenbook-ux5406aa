@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# nomarchy:summary=Detect ASUS Zenbook UX5406AA series laptops on Intel Panther Lake.
+
+nomarchy-hw-match "ux5406aa" && nomarchy-hw-intel-ptl

@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = nomarchy-settings
+
+[Action]
+Description = Pausing Hyprland config auto-reload for Nomarchy settings update...
+When = PreTransaction
+Depends = nomarchy
+Exec = /usr/bin/nomarchy-hyprland-reload-guard pause

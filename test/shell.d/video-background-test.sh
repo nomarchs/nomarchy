@@ -33,9 +33,9 @@ chmod +x "$test_tmp/bin/md5sum"
 
 md5_file_calls="$test_tmp/md5-file-calls"
 PATH="$test_tmp/bin:$PATH" XDG_CACHE_HOME="$test_tmp/generator-cache" MD5_FILE_CALLS="$md5_file_calls" \
-  "$ROOT/bin/omarchy-menu-images" --prepare-only "$test_tmp/backgrounds"
+  "$ROOT/bin/nomarchy-menu-images" --prepare-only "$test_tmp/backgrounds"
 
-generator_thumbnail=$(find "$test_tmp/generator-cache/omarchy/image-selector" -maxdepth 1 -type f -name '*.jpg' -print -quit)
+generator_thumbnail=$(find "$test_tmp/generator-cache/nomarchy/image-selector" -maxdepth 1 -type f -name '*.jpg' -print -quit)
 [[ -s $generator_thumbnail ]] || fail "menu image generator creates a video thumbnail"
 
 generator_row=$(XDG_CACHE_HOME="$test_tmp/generator-cache" "$ROOT/shell/plugins/image-picker/list.sh" "$test_tmp/backgrounds")
@@ -68,7 +68,7 @@ failed_rows=$(PATH="$test_tmp/bin:$PATH" XDG_CACHE_HOME="$failed_cache" MD5_FILE
   "$ROOT/shell/plugins/image-picker/list.sh" "$failed_backgrounds")
 [[ -z $failed_rows ]] || fail "direct picker omits a video whose thumbnail fails" "$failed_rows"
 
-failed_marker=$(find "$failed_cache/omarchy/image-selector" -maxdepth 1 -type f -name '*.failed' -print -quit)
+failed_marker=$(find "$failed_cache/nomarchy/image-selector" -maxdepth 1 -type f -name '*.failed' -print -quit)
 [[ -n $failed_marker ]] || fail "direct picker remembers a video the converter rejected"
 
 thumbnailer_calls="$test_tmp/thumbnailer-calls"
@@ -84,13 +84,13 @@ failed_rows=$(PATH="$test_tmp/bin:$PATH" XDG_CACHE_HOME="$failed_cache" THUMBNAI
 
 generator_failed_cache="$test_tmp/generator-failed-cache"
 PATH="$test_tmp/bin:$PATH" XDG_CACHE_HOME="$generator_failed_cache" THUMBNAILER_CALLS="$thumbnailer_calls" \
-  "$ROOT/bin/omarchy-menu-images" --prepare-only "$failed_backgrounds"
+  "$ROOT/bin/nomarchy-menu-images" --prepare-only "$failed_backgrounds"
 [[ -s $thumbnailer_calls ]] || fail "menu image generator tries a video it has not seen"
-generator_marker=$(find "$generator_failed_cache/omarchy/image-selector" -maxdepth 1 -type f -name '*.failed' -print -quit)
+generator_marker=$(find "$generator_failed_cache/nomarchy/image-selector" -maxdepth 1 -type f -name '*.failed' -print -quit)
 [[ -n $generator_marker ]] || fail "menu image generator remembers a video the converter rejected"
 rm -f "$thumbnailer_calls"
 PATH="$test_tmp/bin:$PATH" XDG_CACHE_HOME="$generator_failed_cache" THUMBNAILER_CALLS="$thumbnailer_calls" \
-  "$ROOT/bin/omarchy-menu-images" --prepare-only "$failed_backgrounds"
+  "$ROOT/bin/nomarchy-menu-images" --prepare-only "$failed_backgrounds"
 [[ ! -e $thumbnailer_calls ]] || fail "menu image generator skips a rejected video on the next open" "$(<"$thumbnailer_calls")"
 
 # A repaired file gets a fresh key, so the old marker no longer applies, and
@@ -98,7 +98,7 @@ PATH="$test_tmp/bin:$PATH" XDG_CACHE_HOME="$generator_failed_cache" THUMBNAILER_
 # the directory's mtime alone is still noticed.
 touch -d '2 minutes' "$failed_backgrounds/broken.mp4"
 PATH="$test_tmp/bin:$PATH" XDG_CACHE_HOME="$generator_failed_cache" THUMBNAILER_CALLS="$thumbnailer_calls" \
-  "$ROOT/bin/omarchy-menu-images" --prepare-only "$failed_backgrounds"
+  "$ROOT/bin/nomarchy-menu-images" --prepare-only "$failed_backgrounds"
 [[ -s $thumbnailer_calls ]] || fail "menu image generator retries a video that changed since it was rejected"
 
 timeout_backgrounds="$test_tmp/timeout-backgrounds"
@@ -112,7 +112,7 @@ SH
 timeout_rows=$(PATH="$test_tmp/bin:$PATH" XDG_CACHE_HOME="$timeout_cache" \
   "$ROOT/shell/plugins/image-picker/list.sh" "$timeout_backgrounds")
 [[ -z $timeout_rows ]] || fail "direct picker omits a video whose thumbnail timed out" "$timeout_rows"
-timeout_marker=$(find "$timeout_cache/omarchy/image-selector" -maxdepth 1 -type f -name '*.failed' -print -quit)
+timeout_marker=$(find "$timeout_cache/nomarchy/image-selector" -maxdepth 1 -type f -name '*.failed' -print -quit)
 [[ -z $timeout_marker ]] || fail "a timed out video is left to retry rather than remembered as failed"
 
 # Qt Multimedia ships for building apps; the shell itself plays video through OWE.
@@ -130,17 +130,17 @@ source <(awk '
   /^(is_video_path|snapshot_background_path|background_transition_uses_snapshots|choose_theme_background|choose_staged_theme_background|set_theme_background)\(\) \{/ { copying=1 }
   copying { print }
   copying && /^}$/ { copying=0 }
-' "$ROOT/bin/omarchy-theme-set")
+' "$ROOT/bin/nomarchy-theme-set")
 
 transition_home="$test_tmp/transition-home"
-CURRENT_THEME_PATH="$transition_home/.local/state/omarchy/current/theme"
-NEXT_THEME_PATH="$transition_home/.local/state/omarchy/current/next-theme"
-CURRENT_BACKGROUND_LINK="$transition_home/.local/state/omarchy/current/background"
-BACKGROUND_TRANSITION_CACHE="$transition_home/.cache/omarchy/background-transitions"
+CURRENT_THEME_PATH="$transition_home/.local/state/nomarchy/current/theme"
+NEXT_THEME_PATH="$transition_home/.local/state/nomarchy/current/next-theme"
+CURRENT_BACKGROUND_LINK="$transition_home/.local/state/nomarchy/current/background"
+BACKGROUND_TRANSITION_CACHE="$transition_home/.cache/nomarchy/background-transitions"
 THEME_NAME="video-test"
 PREVIOUS_THEME_NAME="$THEME_NAME"
 HOME="$transition_home"
-mkdir -p "$CURRENT_THEME_PATH/backgrounds" "$NEXT_THEME_PATH/backgrounds" "$HOME/.config/omarchy/backgrounds/$THEME_NAME"
+mkdir -p "$CURRENT_THEME_PATH/backgrounds" "$NEXT_THEME_PATH/backgrounds" "$HOME/.config/nomarchy/backgrounds/$THEME_NAME"
 printf 'old image\n' >"$CURRENT_THEME_PATH/backgrounds/old.png"
 printf 'old image staged\n' >"$NEXT_THEME_PATH/backgrounds/old.png"
 printf 'new video\n' >"$NEXT_THEME_PATH/backgrounds/new.mp4"

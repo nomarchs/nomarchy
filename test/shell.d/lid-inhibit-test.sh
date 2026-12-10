@@ -7,7 +7,7 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 # The watcher half opens its event stream with {fd}> redirection.
 (( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 401 )) || fail "this test runs under bash 4.1 or newer" "$BASH_VERSION"
 
-lid_inhibit="$ROOT/bin/omarchy-system-lid-inhibit"
+lid_inhibit="$ROOT/bin/nomarchy-system-lid-inhibit"
 
 test_tmp=$(mktemp -d)
 watch_pid=""
@@ -62,26 +62,26 @@ mkdir -p "$fake_bin"
 cat >"$fake_bin/systemd-run" <<'SH'
 #!/bin/bash
 
-if [[ -e $OMARCHY_TEST_UNIT_STATE ]]; then
-  printf 'refused\n' >>"$OMARCHY_TEST_CALL_LOG"
+if [[ -e $NOMARCHY_TEST_UNIT_STATE ]]; then
+  printf 'refused\n' >>"$NOMARCHY_TEST_CALL_LOG"
   echo "Unit already loaded" >&2
   exit 1
 fi
 
-printf 'start %s\n' "$*" >>"$OMARCHY_TEST_CALL_LOG"
-touch "$OMARCHY_TEST_UNIT_STATE"
+printf 'start %s\n' "$*" >>"$NOMARCHY_TEST_CALL_LOG"
+touch "$NOMARCHY_TEST_UNIT_STATE"
 SH
 
 cat >"$fake_bin/systemctl" <<'SH'
 #!/bin/bash
 
 case "$*" in
-  "--user is-active --quiet omarchy-lid-inhibit.service")
-    [[ -e $OMARCHY_TEST_UNIT_STATE ]]
+  "--user is-active --quiet nomarchy-lid-inhibit.service")
+    [[ -e $NOMARCHY_TEST_UNIT_STATE ]]
     ;;
-  "--user stop omarchy-lid-inhibit.service")
-    printf 'stop\n' >>"$OMARCHY_TEST_CALL_LOG"
-    rm -f "$OMARCHY_TEST_UNIT_STATE"
+  "--user stop nomarchy-lid-inhibit.service")
+    printf 'stop\n' >>"$NOMARCHY_TEST_CALL_LOG"
+    rm -f "$NOMARCHY_TEST_UNIT_STATE"
     ;;
   *)
     exit 2
@@ -93,35 +93,35 @@ cat >"$fake_bin/busctl" <<'SH'
 #!/bin/bash
 
 [[ $* == *" HandleLidSwitchDocked" ]] || exit 1
-[[ -f $OMARCHY_TEST_BUSCTL_FAIL ]] && exit 1
-printf 's "%s"\n' "$OMARCHY_TEST_DOCKED_ACTION"
+[[ -f $NOMARCHY_TEST_BUSCTL_FAIL ]] && exit 1
+printf 's "%s"\n' "$NOMARCHY_TEST_DOCKED_ACTION"
 SH
 
-cat >"$fake_bin/omarchy-hw-laptop" <<'SH'
+cat >"$fake_bin/nomarchy-hw-laptop" <<'SH'
 #!/bin/bash
 
-[[ $OMARCHY_TEST_LAPTOP == 1 ]]
+[[ $NOMARCHY_TEST_LAPTOP == 1 ]]
 SH
 
 cat >"$fake_bin/hyprctl" <<'SH'
 #!/bin/bash
 
 [[ $* == "monitors all -j" ]] || exit 0
-[[ -f $OMARCHY_TEST_HYPRCTL_FAIL ]] && exit 1
-cat "$OMARCHY_TEST_MONITORS"
+[[ -f $NOMARCHY_TEST_HYPRCTL_FAIL ]] && exit 1
+cat "$NOMARCHY_TEST_MONITORS"
 SH
 
 chmod +x "$fake_bin"/*
 
-export OMARCHY_DRM_PATH="$drm_path"
-export OMARCHY_TEST_UNIT_STATE="$unit_state"
-export OMARCHY_TEST_CALL_LOG="$call_log"
-export OMARCHY_TEST_MONITORS="$monitors"
-export OMARCHY_TEST_HYPRCTL_FAIL="$hyprctl_fail"
-export OMARCHY_TEST_BUSCTL_FAIL="$busctl_fail"
-export OMARCHY_CGROUP_PATH="$cgroup"
-export OMARCHY_TEST_DOCKED_ACTION=ignore
-export OMARCHY_TEST_LAPTOP=1
+export NOMARCHY_DRM_PATH="$drm_path"
+export NOMARCHY_TEST_UNIT_STATE="$unit_state"
+export NOMARCHY_TEST_CALL_LOG="$call_log"
+export NOMARCHY_TEST_MONITORS="$monitors"
+export NOMARCHY_TEST_HYPRCTL_FAIL="$hyprctl_fail"
+export NOMARCHY_TEST_BUSCTL_FAIL="$busctl_fail"
+export NOMARCHY_CGROUP_PATH="$cgroup"
+export NOMARCHY_TEST_DOCKED_ACTION=ignore
+export NOMARCHY_TEST_LAPTOP=1
 
 # Arguments come in pairs: connector and status. The card itself sits beside
 # its connectors, as in sysfs.
@@ -182,13 +182,13 @@ pass "a caller outside the user manager binds the inhibitor to nothing"
 
 # The watcher runs in a scope of the user manager; the inhibitor stops with it.
 reset_unit
-watcher_scope='app-Hyprland-omarchy\x2dhyprland\x2dmonitor\x2dwatch-f1fda151.scope'
+watcher_scope='app-Hyprland-nomarchy\x2dhyprland\x2dmonitor\x2dwatch-f1fda151.scope'
 printf '0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-graphical.slice/%s\n' "$watcher_scope" >"$cgroup"
 sync_inhibit
 start=$(grep '^start' "$call_log")
 # systemd-run unquotes property values: a single backslash would name a unit
 # that does not exist, and the inhibitor would never start.
-bound_scope='app-Hyprland-omarchy\\x2dhyprland\\x2dmonitor\\x2dwatch-f1fda151.scope'
+bound_scope='app-Hyprland-nomarchy\\x2dhyprland\\x2dmonitor\\x2dwatch-f1fda151.scope'
 [[ $start == *"--property=BindsTo=$bound_scope --property=After=$bound_scope "* ]] ||
   fail "the inhibitor is bound to the watcher's unit" "$start"
 printf '0::/user.slice/user-1000.slice/session-3.scope\n' >"$cgroup"
@@ -281,7 +281,7 @@ pass "HDMI and DisplayPort displays, which logind counts, take no inhibitor"
 reset_unit
 write_connectors card2-USB-2 connected
 write_monitors "$clamshell"
-OMARCHY_TEST_LAPTOP=0 sync_inhibit
+NOMARCHY_TEST_LAPTOP=0 sync_inhibit
 [[ ! -s $call_log ]] || fail "a machine without a lid takes no inhibitor" "$(<"$call_log")"
 pass "a machine without a lid takes no inhibitor"
 
@@ -289,11 +289,11 @@ pass "a machine without a lid takes no inhibitor"
 reset_unit
 write_connectors card2-eDP-1 connected card2-USB-2 connected
 write_monitors "$clamshell"
-OMARCHY_TEST_DOCKED_ACTION=suspend sync_inhibit
+NOMARCHY_TEST_DOCKED_ACTION=suspend sync_inhibit
 [[ ! -s $call_log ]] || fail "a docked lid set to suspend takes no inhibitor" "$(<"$call_log")"
 sync_inhibit
 held || fail "the inhibitor is taken under the default docked action"
-OMARCHY_TEST_DOCKED_ACTION=suspend sync_inhibit
+NOMARCHY_TEST_DOCKED_ACTION=suspend sync_inhibit
 ! held || fail "changing the docked lid action away from ignore releases the inhibitor"
 pass "the inhibitor follows logind's docked lid action"
 
@@ -322,10 +322,10 @@ pass "a USB-C display beside an HDMI one still holds the inhibitor"
 cat >"$fake_bin/socat" <<'SH'
 #!/bin/bash
 
-exec cat "$OMARCHY_TEST_EVENTS"
+exec cat "$NOMARCHY_TEST_EVENTS"
 SH
 
-for command in omarchy-hyprland-monitor-clamshell omarchy-hyprland-monitor-external-active; do
+for command in nomarchy-hyprland-monitor-clamshell nomarchy-hyprland-monitor-external-active; do
   cat >"$fake_bin/$command" <<'SH'
 #!/bin/bash
 
@@ -333,7 +333,7 @@ exit 0
 SH
 done
 
-cat >"$fake_bin/omarchy-hyprland-monitor-modeless" <<'SH'
+cat >"$fake_bin/nomarchy-hyprland-monitor-modeless" <<'SH'
 #!/bin/bash
 
 exit 1
@@ -341,11 +341,11 @@ SH
 
 # Each sync the watcher runs is logged, so the test can wait for its retries
 # and poll to have run rather than for a time.
-cat >"$fake_bin/omarchy-system-lid-inhibit" <<'SH'
+cat >"$fake_bin/nomarchy-system-lid-inhibit" <<'SH'
 #!/bin/bash
 
-printf 'sync\n' >>"$OMARCHY_TEST_SYNC_LOG"
-exec "$OMARCHY_TEST_LID_INHIBIT" "$@"
+printf 'sync\n' >>"$NOMARCHY_TEST_SYNC_LOG"
+exec "$NOMARCHY_TEST_LID_INHIBIT" "$@"
 SH
 
 chmod +x "$fake_bin"/*
@@ -359,10 +359,10 @@ start_watcher() {
   PATH="$fake_bin:$PATH" \
   XDG_RUNTIME_DIR="$test_tmp" \
   HYPRLAND_INSTANCE_SIGNATURE=test \
-  OMARCHY_TEST_EVENTS="$events" \
-  OMARCHY_TEST_SYNC_LOG="$sync_log" \
-  OMARCHY_TEST_LID_INHIBIT="$lid_inhibit" \
-    "$ROOT/bin/omarchy-hyprland-monitor-watch" &
+  NOMARCHY_TEST_EVENTS="$events" \
+  NOMARCHY_TEST_SYNC_LOG="$sync_log" \
+  NOMARCHY_TEST_LID_INHIBIT="$lid_inhibit" \
+    "$ROOT/bin/nomarchy-hyprland-monitor-watch" &
   watch_pid=$!
 
   exec {events_fd}>"$events"

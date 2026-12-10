@@ -1,9 +1,9 @@
 local paths = require("default.hypr.paths")
 
-local nvidia = paths.omarchy_path .. "/bin/omarchy-hw-nvidia"
-local nvidia_display = paths.omarchy_path .. "/bin/omarchy-hw-nvidia-display"
-local nvidia_gsp = paths.omarchy_path .. "/bin/omarchy-hw-nvidia-gsp"
-local nvidia_without_gsp = paths.omarchy_path .. "/bin/omarchy-hw-nvidia-without-gsp"
+local nvidia = paths.nomarchy_path .. "/bin/nomarchy-hw-nvidia"
+local nvidia_display = paths.nomarchy_path .. "/bin/nomarchy-hw-nvidia-display"
+local nvidia_gsp = paths.nomarchy_path .. "/bin/nomarchy-hw-nvidia-gsp"
+local nvidia_without_gsp = paths.nomarchy_path .. "/bin/nomarchy-hw-nvidia-without-gsp"
 
 -- These detectors read cached sysfs IDs rather than shelling out to lspci.
 -- lspci reads PCI config space, which resumes a runtime-suspended GPU, and on a

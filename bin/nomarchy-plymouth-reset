@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# nomarchy:summary=Restore the default Nomarchy Plymouth boot theme and SDDM login screen
+# nomarchy:requires-sudo=true
+
+set -euo pipefail
+
+"$NOMARCHY_PATH/bin/nomarchy-refresh-plymouth"
+"$NOMARCHY_PATH/bin/nomarchy-refresh-sddm"

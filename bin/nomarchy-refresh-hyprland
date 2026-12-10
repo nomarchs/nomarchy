@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# nomarchy:summary=Overwrite all the user Hyprland Lua configs in ~/.config/hypr with the Nomarchy defaults.
+
+nomarchy-refresh-config hypr/.luarc.json
+nomarchy-refresh-config hypr/autostart.lua
+nomarchy-refresh-config hypr/bindings.lua
+nomarchy-refresh-config hypr/input.lua
+nomarchy-refresh-config hypr/looknfeel.lua
+nomarchy-refresh-config hypr/hyprland.lua
+nomarchy-refresh-config hypr/monitors.lua
+
+mkdir -p ~/.local/state/nomarchy/toggles/hypr
+cp "$NOMARCHY_PATH/default/hypr/toggles/flags.lua" ~/.local/state/nomarchy/toggles/hypr/

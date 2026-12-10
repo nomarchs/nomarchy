@@ -9,8 +9,8 @@ import Quickshell
 ShellRoot {
   id: root
 
-  property string resultPath: Quickshell.env("OMARCHY_QML_TEST_RESULT")
-  property string stubPidFile: Quickshell.env("OMARCHY_QML_TEST_STUB_PID")
+  property string resultPath: Quickshell.env("NOMARCHY_QML_TEST_RESULT")
+  property string stubPidFile: Quickshell.env("NOMARCHY_QML_TEST_STUB_PID")
   property var failures: []
   property var service: null
 
@@ -35,7 +35,7 @@ ShellRoot {
   function captureFrame() {
     var screen = Quickshell.screens[0]
     var at = screen ? screen.x + "," + screen.y : "0,0"
-    Quickshell.execDetached(["grim", "-g", at + " 1x1", Quickshell.env("OMARCHY_QML_TEST_FRAME")])
+    Quickshell.execDetached(["grim", "-g", at + " 1x1", Quickshell.env("NOMARCHY_QML_TEST_FRAME")])
   }
 
   // Polls `condition` every 100 ms for up to `timeout` ms, then continues with
@@ -57,7 +57,7 @@ ShellRoot {
   }
 
   Component.onCompleted: {
-    var component = Qt.createComponent("file://" + Quickshell.env("OMARCHY_PATH") + "/shell/plugins/services/remote-session/Service.qml")
+    var component = Qt.createComponent("file://" + Quickshell.env("NOMARCHY_PATH") + "/shell/plugins/services/remote-session/Service.qml")
     if (component.status !== Component.Ready) {
       fail("remote session service failed to load: " + component.errorString())
       writeResult()

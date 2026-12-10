@@ -1,0 +1,38 @@
+#!/bin/bash
+
+# nomarchy:summary=Overwrite the package configuration for /etc/pacman with the default mirrors and repositories, then update all packages.
+# nomarchy:requires-sudo=true
+
+set -e
+
+# The channel argument is gone. Older callers still pass "stable": an older
+# nomarchy-channel-set calls a newly linked checkout's refresh that way, and
+# users have it in their notes. It names what a refresh does anyway, so it is
+# accepted; anything else is refused before any change.
+if (( $# > 1 )) || [[ -n ${1:-} && $1 != "stable" ]]; then
+  echo "Usage: nomarchy-refresh-pacman" >&2
+  exit 2
+fi
+
+# Render the templates plus this machine's regional additions as the caller,
+# so root only copies finished files. The scratch directory goes on every exit,
+# including a failed render, a refused sudo prompt, or a signal. A linked dev
+# checkout renders its own templates.
+rendered=$(mktemp -d)
+trap 'rm -rf "$rendered"' EXIT
+"$NOMARCHY_PATH/bin/nomarchy-apply-pacman" --render "$rendered"
+
+sudo cp -f /etc/pacman.conf /etc/pacman.conf.bak
+sudo cp -f /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bak
+echo "Restoring the default pacman repositories and mirrors"
+sudo cp -f "$rendered/pacman.conf" /etc/pacman.conf
+sudo cp -f "$rendered/mirrorlist" /etc/pacman.d/mirrorlist
+rm -rf "$rendered"
+
+# Allow user customization of /etc/pacman.conf before the upgrade runs, so
+# custom repositories and IgnorePkg entries shape the downgrade-capable
+# transaction below.
+nomarchy-hook pre-refresh-pacman
+
+# Reset all package DBs and then update
+nomarchy-update-pacman -Syyuu --noconfirm

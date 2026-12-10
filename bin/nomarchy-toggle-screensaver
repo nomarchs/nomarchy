@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# nomarchy:summary=Toggle screensaver availability
+
+nomarchy-toggle screensaver-off
+
+if nomarchy-toggle-enabled screensaver-off; then
+  nomarchy-notification-send -g 󱄄 "$(nomarchy-i18n screensaver.disabled)"
+else
+  nomarchy-notification-send -g 󱄄 "$(nomarchy-i18n screensaver.enabled)"
+fi

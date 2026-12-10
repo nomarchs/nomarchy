@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "omarchy.dock",
+  "id": "nomarchy.dock",
   "name": "Dock",
   "version": "1.0.0",
-  "author": "Omarchy",
+  "author": "Nomarchy",
   "description": "App dock shown on floating workspaces",
   "kinds": [
     "service"

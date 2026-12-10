@@ -1,0 +1,6 @@
+#!/bin/bash
+# nomarchy:summary=Launch emojis
+# nomarchy:group=menu
+# nomarchy:examples=nomarchy menu emoji
+
+nomarchy-shell shell toggle nomarchy.emojis

@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# nomarchy:summary=Open a config file in the user's editor and surface a toast
+# nomarchy:args=<path>
+# nomarchy:examples=nomarchy launch config-editor ~/.config/hypr/hyprland.lua
+
+path="${1-}"
+
+if [[ -z $path ]]; then
+  echo "Usage: nomarchy-launch-config-editor <path>" >&2
+  exit 1
+fi
+
+nomarchy-notification-send -u low "$(nomarchy-i18n config.editing)" "$path"
+exec nomarchy-launch-editor "$path"

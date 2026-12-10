@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# nomarchy:summary=Remove Tailscale and its bar plugin.
+# nomarchy:requires-sudo=true
+
+tailscale down 2>/dev/null || true
+systemctl --user disable --now nomarchy-tailscale-receive.service 2>/dev/null || true
+sudo systemctl disable --now tailscaled.service 2>/dev/null || true
+nomarchy-plugin-disable nomarchy.tailscale
+nomarchy-webapp-remove "Tailscale" 2>/dev/null || true
+nomarchy-pkg-drop tailscale
+
+echo ""
+echo "Tailscale has been removed."

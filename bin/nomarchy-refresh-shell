@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# nomarchy:summary=Reset shell.json to Nomarchy defaults
+# nomarchy:examples=nomarchy refresh shell
+
+set -euo pipefail
+
+nomarchy-refresh-config nomarchy/shell.json
+nomarchy-bar defaults
+
+nomarchy-restart-shell

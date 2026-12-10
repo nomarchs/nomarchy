@@ -11,11 +11,11 @@ printf 'Mains\n' >"$test_tmp/macsmc-ac/type"
 printf 'Battery\n' >"$test_tmp/CMB0/type"
 printf '1\n' >"$test_tmp/CMB0/present"
 
-OMARCHY_POWER_SUPPLY_PATH="$test_tmp" "$ROOT/bin/omarchy-battery-present" || fail "battery presence accepts non-BAT native paths"
+NOMARCHY_POWER_SUPPLY_PATH="$test_tmp" "$ROOT/bin/nomarchy-battery-present" || fail "battery presence accepts non-BAT native paths"
 pass "battery presence accepts non-BAT native paths"
 
 printf '0\n' >"$test_tmp/CMB0/present"
-if OMARCHY_POWER_SUPPLY_PATH="$test_tmp" "$ROOT/bin/omarchy-battery-present"; then
+if NOMARCHY_POWER_SUPPLY_PATH="$test_tmp" "$ROOT/bin/nomarchy-battery-present"; then
   fail "battery presence rejects an absent battery"
 fi
 pass "battery presence rejects an absent battery"
@@ -28,11 +28,11 @@ mkdir -p "$test_tmp/hidpp_battery_0"
 printf 'Battery\n' >"$test_tmp/hidpp_battery_0/type"
 printf '1\n' >"$test_tmp/hidpp_battery_0/present"
 printf 'Device\n' >"$test_tmp/hidpp_battery_0/scope"
-OMARCHY_POWER_SUPPLY_PATH="$test_tmp" "$ROOT/bin/omarchy-battery-present" || fail "battery presence accepts a System-scoped battery beside a peripheral"
+NOMARCHY_POWER_SUPPLY_PATH="$test_tmp" "$ROOT/bin/nomarchy-battery-present" || fail "battery presence accepts a System-scoped battery beside a peripheral"
 pass "battery presence accepts a System-scoped battery beside a peripheral"
 
 rm -r "$test_tmp/CMB0"
-if OMARCHY_POWER_SUPPLY_PATH="$test_tmp" "$ROOT/bin/omarchy-battery-present"; then
+if NOMARCHY_POWER_SUPPLY_PATH="$test_tmp" "$ROOT/bin/nomarchy-battery-present"; then
   fail "battery presence ignores a peripheral's Device-scoped battery"
 fi
 pass "battery presence ignores a peripheral's Device-scoped battery"

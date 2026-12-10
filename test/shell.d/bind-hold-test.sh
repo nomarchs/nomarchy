@@ -6,8 +6,8 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
 require_command lua
 
-HOME="$(mktemp -d)" OMARCHY_PATH="$ROOT" lua - <<'LUA' || fail "hold bindings pair each release with its press"
-package.path = os.getenv("OMARCHY_PATH") .. "/?.lua;" .. package.path
+HOME="$(mktemp -d)" NOMARCHY_PATH="$ROOT" lua - <<'LUA' || fail "hold bindings pair each release with its press"
+package.path = os.getenv("NOMARCHY_PATH") .. "/?.lua;" .. package.path
 
 local binds, ran = {}, {}
 hl = setmetatable({

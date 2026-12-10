@@ -4,7 +4,7 @@ o.window({ tag = "floating-window" }, { center = true })
 o.window({ tag = "floating-window" }, { size = { 875, 600 } })
 
 o.window(
-  "(org.omarchy.btop|org.omarchy.terminal|org.omarchy.bash|org.codeberg.dnkl.foot|org.gnome.NautilusPreviewer|org.gnome.Evince|Omarchy|About|TUI.float|imv|mpv)",
+  "(org.nomarchy.btop|org.nomarchy.terminal|org.nomarchy.bash|org.codeberg.dnkl.foot|org.gnome.NautilusPreviewer|org.gnome.Evince|Nomarchy|About|TUI.float|imv|mpv)",
   {
     tag = "+floating-window",
   }
@@ -20,22 +20,22 @@ o.window({
 }, { tag = "+floating-window" })
 
 -- The About fastfetch layout needs more columns than the standard float provides.
--- This size only covers the first launch: omarchy-launch-about measures the
+-- This size only covers the first launch: nomarchy-launch-about measures the
 -- rendered content, remembers the size that hugs it, and applies that as its own
 -- rule before every later launch.
-o.window("org.omarchy.about", { float = true })
-o.window("org.omarchy.about", { center = true })
-o.window("org.omarchy.about", { size = { 920, 480 } })
+o.window("org.nomarchy.about", { float = true })
+o.window("org.nomarchy.about", { center = true })
+o.window("org.nomarchy.about", { size = { 920, 480 } })
 
 o.window("omacalc", { float = true })
 
 -- Fullscreen screensaver.
-o.window("org.omarchy.screensaver", { fullscreen = true })
-o.window("org.omarchy.screensaver", { float = true })
-o.window("org.omarchy.screensaver", { animation = "slide" })
+o.window("org.nomarchy.screensaver", { fullscreen = true })
+o.window("org.nomarchy.screensaver", { float = true })
+o.window("org.nomarchy.screensaver", { animation = "slide" })
 -- The launcher picks each screensaver's workspace. A terminal mapped again as it closes lands out of sight instead,
 -- where its fullscreen rule cannot take fullscreen from a window.
-o.window("org.omarchy.screensaver", { workspace = "special:screensaver silent" })
+o.window("org.nomarchy.screensaver", { workspace = "special:screensaver silent" })
 
 -- Popped window rounding.
 o.window({ tag = "pop" }, { rounding = 8 })

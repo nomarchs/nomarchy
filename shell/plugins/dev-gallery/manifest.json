@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "omarchy.dev-gallery",
+  "id": "nomarchy.dev-gallery",
   "name": "Dev gallery",
   "version": "1.0.0",
-  "author": "Omarchy",
-  "description": "Visual reference for omarchy-shell common UI components. Summon with: omarchy-shell shell summon omarchy.dev-gallery '{}' (or run: omarchy dev ui-preview).",
+  "author": "Nomarchy",
+  "description": "Visual reference for nomarchy-shell common UI components. Summon with: nomarchy-shell shell summon nomarchy.dev-gallery '{}' (or run: nomarchy dev ui-preview).",
   "kinds": [
     "panel"
   ],

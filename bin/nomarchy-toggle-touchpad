@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# nomarchy:summary=Enable, disable, or toggle the touchpad
+# nomarchy:args=[on|off|toggle]
+
+exec nomarchy-toggle-input-device touchpad "${1:-toggle}"

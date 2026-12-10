@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# nomarchy:summary=Edit, set, or reset screensaver branding
+# nomarchy:group=branding
+# nomarchy:name=screensaver
+# nomarchy:args=<image|text|reset>
+# nomarchy:examples=nomarchy branding screensaver image | nomarchy branding screensaver text | nomarchy branding screensaver reset
+
+set -euo pipefail
+
+case "${1:-}" in
+image)
+  image=$(nomarchy-file-select --title "$(nomarchy-i18n branding.pickScreensaverImage)" --extensions "png svg")
+  if nomarchy-transcode-ascii "$image" ~/.config/nomarchy/branding/screensaver.txt; then
+    nomarchy-launch-screensaver force >/dev/null 2>&1
+  fi
+  ;;
+text)
+  nomarchy-launch-editor ~/.config/nomarchy/branding/screensaver.txt >/dev/null 2>&1 && nomarchy-launch-screensaver force >/dev/null 2>&1
+  ;;
+reset)
+  cp "$NOMARCHY_PATH/logo.txt" ~/.config/nomarchy/branding/screensaver.txt && nomarchy-launch-screensaver force >/dev/null 2>&1
+  ;;
+*)
+  echo "Usage: nomarchy-branding-screensaver <image|text|reset>" >&2
+  exit 1
+  ;;
+esac

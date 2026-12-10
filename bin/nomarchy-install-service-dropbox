@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# nomarchy:summary=Install and start the Dropbox service. Must then be authenticated via the web.
+# nomarchy:requires-sudo=true
+
+echo "Installing all dependencies..."
+nomarchy-pkg-aur-add dropbox dropbox-cli libappindicator python-gpgme nautilus-dropbox
+
+echo "Adding Dropbox to the bar..."
+nomarchy-plugin-enable nomarchy.dropbox
+
+echo "Starting Dropbox..."
+uwsm-app -- dropbox-cli start &>/dev/null &
+echo "See Dropbox icon behind  hover tray in top right and right-click for setup."

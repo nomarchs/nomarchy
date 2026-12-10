@@ -1,0 +1,28 @@
+#!/bin/bash
+
+# nomarchy:summary=Edit, set, or reset About branding
+# nomarchy:group=branding
+# nomarchy:name=about
+# nomarchy:args=<image|text|reset>
+# nomarchy:examples=nomarchy branding about image | nomarchy branding about text | nomarchy branding about reset
+
+set -euo pipefail
+
+case "${1:-}" in
+image)
+  image=$(nomarchy-file-select --title "$(nomarchy-i18n branding.pickAboutImage)" --extensions "png svg")
+  if nomarchy-transcode-ascii "$image" ~/.config/nomarchy/branding/about.txt --width 54 --height 26; then
+    nomarchy-launch-about >/dev/null 2>&1
+  fi
+  ;;
+text)
+  nomarchy-launch-editor ~/.config/nomarchy/branding/about.txt >/dev/null 2>&1 && nomarchy-launch-about >/dev/null 2>&1
+  ;;
+reset)
+  cp "$NOMARCHY_PATH/icon.txt" ~/.config/nomarchy/branding/about.txt && nomarchy-launch-about >/dev/null 2>&1
+  ;;
+*)
+  echo "Usage: nomarchy-branding-about <image|text|reset>" >&2
+  exit 1
+  ;;
+esac

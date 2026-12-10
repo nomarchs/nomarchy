@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# nomarchy:summary=Toggle single-window square aspect ratio.
+
+case $(nomarchy-hyprland-toggle single-window-aspect-ratio) in
+  on) nomarchy-notification-send -g  "$(nomarchy-i18n window.squareOn)" ;;
+  off) nomarchy-notification-send -g  "$(nomarchy-i18n window.squareOff)" ;;
+esac

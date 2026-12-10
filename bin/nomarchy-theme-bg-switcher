@@ -1,0 +1,14 @@
+#!/bin/bash
+
+# nomarchy:summary=Open the Nomarchy background switcher
+# nomarchy:group=theme
+# nomarchy:name=bg-switcher
+# nomarchy:aliases=nomarchy background
+
+theme_name=$(cat "$HOME/.local/state/nomarchy/current/theme.name" 2>/dev/null)
+current_background=$(readlink -f "$HOME/.local/state/nomarchy/current/background" 2>/dev/null)
+
+nomarchy-menu-images \
+  --selected "$current_background" \
+  "$HOME/.local/state/nomarchy/current/theme/backgrounds" \
+  "$HOME/.config/nomarchy/backgrounds/$theme_name"

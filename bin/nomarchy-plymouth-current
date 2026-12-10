@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# nomarchy:summary=Show which theme is styling the Plymouth boot screen
+# nomarchy:examples=nomarchy plymouth current
+
+# nomarchy-plymouth-set installs the theme's unlock.png as a byte-for-byte
+# copy of logo.png, so matching it back identifies the current theme.
+installed_logo=/usr/share/plymouth/themes/nomarchy/logo.png
+
+if cmp -s "$NOMARCHY_PATH/default/plymouth/logo.png" "$installed_logo"; then
+  echo default
+  exit
+fi
+
+nomarchy-plymouth-list | while read -r name; do
+  if cmp -s "$(nomarchy-theme-dir "$name")/unlock.png" "$installed_logo"; then
+    echo "$name"
+    exit
+  fi
+done

@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = nomarchy-settings
+
+[Action]
+Description = Reloading Hyprland after Nomarchy settings update...
+When = PostTransaction
+Depends = nomarchy
+Exec = /usr/bin/nomarchy-hyprland-reload-guard resume

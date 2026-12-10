@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# Factory reset's boot step through the real omarchy-lifecycle-dispatch. On
+# Factory reset's boot step through the real nomarchy-lifecycle-dispatch. On
 # x86 the generic Limine UKI path runs and the boot-package entrypoints on disk
 # never do. Subvolumes are directories, and cryptsetup is a slot-table fake.
 
@@ -18,12 +18,12 @@ awk '
   /^[a-z_]+\(\) \{/ { copying = 1 }
   copying { print }
   /^}/ { copying = 0 }
-' "$ROOT/bin/omarchy-system-factory-reset" >"$tmp/functions"
+' "$ROOT/bin/nomarchy-system-factory-reset" >"$tmp/functions"
 
 # The fake boot package: each entrypoint records its call, reset-commit its
 # standard input, and reset-verify fails on request.
 lifecycle=$tmp/lifecycle
-mac_boot=$lifecycle/usr/lib/omarchy/mac-boot
+mac_boot=$lifecycle/usr/lib/nomarchy/mac-boot
 mkdir -p "$mac_boot"
 for operation in reset-prepare reset-verify reset-commit reset-rollback; do
   cat >"$mac_boot/$operation" <<SH
@@ -42,10 +42,10 @@ set -euo pipefail
 source "$TMP/functions"
 TOP_MNT=$TMP/top
 ESP_MNT=$TMP/esp-mount
-NEXT_NAME=@omarchy-reset-next
-PROVISIONING_DIR=/var/lib/omarchy/provisioning
+NEXT_NAME=@nomarchy-reset-next
+PROVISIONING_DIR=/var/lib/nomarchy/provisioning
 LOG_FILE=$TMP/reset.log
-DISPATCH=${TEST_DISPATCH:-$ROOT/bin/omarchy-lifecycle-dispatch}
+DISPATCH=${TEST_DISPATCH:-$ROOT/bin/nomarchy-lifecycle-dispatch}
 RESET_BOOT=""
 RESET_BOOT_ERROR=""
 swap_done=0
@@ -88,7 +88,7 @@ mv() {
     echo "mv: the fixture refuses the activation" >&2
     return 1
   fi
-  if [[ -e $TMP/restore-fail && $1 == "$TOP_MNT"/@omarchy-old-* ]]; then
+  if [[ -e $TMP/restore-fail && $1 == "$TOP_MNT"/@nomarchy-old-* ]]; then
     echo "mv: the fixture refuses the restore" >&2
     return 1
   fi
@@ -158,11 +158,11 @@ device=$tmp/luks-device
 fixture() {
   rm -rf "$tmp/top" "$tmp/calls" "$tmp/screen" "$tmp/reset.log" "$tmp/committed-key" "$tmp"/*-fail
   mkdir -p "$tmp/top/@" "$tmp/top/@factory/etc" "$tmp/top/@factory/usr/bin" \
-    "$tmp/top/@factory/usr/share/omarchy/install/provisioning" "$tmp/top/@factory/boot"
+    "$tmp/top/@factory/usr/share/nomarchy/install/provisioning" "$tmp/top/@factory/boot"
   touch "$tmp/top/@/old-system" "$tmp/top/@factory/factory-system" "$tmp/esp" \
-    "$tmp/top/@factory/usr/share/omarchy/install/provisioning/omarchy-provision-owner.service"
-  printf '#!/bin/bash\n' >"$tmp/top/@factory/usr/bin/omarchy-provision-owner"
-  chmod +x "$tmp/top/@factory/usr/bin/omarchy-provision-owner"
+    "$tmp/top/@factory/usr/share/nomarchy/install/provisioning/nomarchy-provision-owner.service"
+  printf '#!/bin/bash\n' >"$tmp/top/@factory/usr/bin/nomarchy-provision-owner"
+  chmod +x "$tmp/top/@factory/usr/bin/nomarchy-provision-owner"
   printf '%s /boot vfat defaults 0 2\n' "$tmp/esp" >"$tmp/top/@factory/etc/fstab"
   : >"$device"
   printf '0 %s\n' "$current_password" >"$tmp/slots"
@@ -172,17 +172,17 @@ fixture() {
 run() {
   local mode=$1 platform=$2
   TMP=$tmp ROOT=$ROOT MODE=$mode CURRENT=$current_password DEVICE=${DEVICE-$device} TEST_DISPATCH=${TEST_DISPATCH:-} \
-    OMARCHY_LIFECYCLE_ROOT=$lifecycle PATH="$tmp/$platform/bin:$PATH" \
+    NOMARCHY_LIFECYCLE_ROOT=$lifecycle PATH="$tmp/$platform/bin:$PATH" \
     bash "$tmp/reset" >"$tmp/out" 2>&1
 }
 
 activated() {
-  [[ -e $tmp/top/@/factory-system && -f $tmp/top/@/var/lib/omarchy/provisioning/pending ]] &&
-    compgen -G "$tmp/top/@omarchy-old-*/old-system" >/dev/null
+  [[ -e $tmp/top/@/factory-system && -f $tmp/top/@/var/lib/nomarchy/provisioning/pending ]] &&
+    compgen -G "$tmp/top/@nomarchy-old-*/old-system" >/dev/null
 }
 
 untouched() {
-  [[ -e $tmp/top/@/old-system && ! -e $tmp/top/@omarchy-reset-next ]] && [[ $(cat "$tmp/slots") == "0 $current_password" ]]
+  [[ -e $tmp/top/@/old-system && ! -e $tmp/top/@nomarchy-reset-next ]] && [[ $(cat "$tmp/slots") == "0 $current_password" ]]
 }
 
 # x86: the generic Limine UKI path, with boot-package entrypoints on disk that
@@ -192,9 +192,9 @@ run owner x86 && [[ $(cat "$tmp/out") == "generic" ]] || fail "x86: the reset bo
 run reset x86 || fail "x86: an encrypted reset stages" "$(cat "$tmp/out" "$tmp/reset.log")"
 activated || fail "x86: the factory root is activated"
 grep -qx 'chroot /usr/bin/limine-update' "$tmp/calls" || fail "x86: limine-update rebuilds the factory root's UKI" "$(cat "$tmp/calls")"
-[[ -f $tmp/top/@/etc/omarchy/provisioning.key && -f $tmp/top/@/etc/limine-entry-tool.d/99-omarchy-provisioning-unlock.conf &&
-  -f $tmp/top/@/etc/mkinitcpio.conf.d/99-omarchy-provisioning-key.conf ]] || fail "x86: the UKI carries the reset's auto-unlock"
-[[ $(awk 'NR == 2 { print $2 }' "$tmp/slots") == "$(cat "$tmp/top/@/var/lib/omarchy/provisioning/luks-key")" ]] ||
+[[ -f $tmp/top/@/etc/nomarchy/provisioning.key && -f $tmp/top/@/etc/limine-entry-tool.d/99-nomarchy-provisioning-unlock.conf &&
+  -f $tmp/top/@/etc/mkinitcpio.conf.d/99-nomarchy-provisioning-key.conf ]] || fail "x86: the UKI carries the reset's auto-unlock"
+[[ $(awk 'NR == 2 { print $2 }' "$tmp/slots") == "$(cat "$tmp/top/@/var/lib/nomarchy/provisioning/luks-key")" ]] ||
   fail "x86: the throwaway slot opens with the staged key" "$(cat "$tmp/slots")"
 ! grep -q '^reset-' "$tmp/calls" || fail "x86: no boot-package entrypoint runs" "$(cat "$tmp/calls")"
 pass "x86: dispatch is a no-op and the generic Limine UKI path resets the machine"
@@ -213,12 +213,12 @@ pass "x86: a failed activation puts the previous root back, restores its boot fi
 # A registration that left the reset operations optional and got only some of
 # them would mix two boot paths: the reset refuses that too.
 mkdir -p "$tmp/half"
-cat >"$tmp/half/omarchy-lifecycle-dispatch" <<SH
+cat >"$tmp/half/nomarchy-lifecycle-dispatch" <<SH
 #!/bin/bash
-[[ \$* != "--resolve reset-prepare" ]] || echo /usr/lib/omarchy/mac-boot/reset-prepare
+[[ \$* != "--resolve reset-prepare" ]] || echo /usr/lib/nomarchy/mac-boot/reset-prepare
 SH
-chmod +x "$tmp/half/omarchy-lifecycle-dispatch"
+chmod +x "$tmp/half/nomarchy-lifecycle-dispatch"
 fixture
-if TEST_DISPATCH=$tmp/half/omarchy-lifecycle-dispatch run owner x86; then fail "a partial set of reset operations is refused"; fi
+if TEST_DISPATCH=$tmp/half/nomarchy-lifecycle-dispatch run owner x86; then fail "a partial set of reset operations is refused"; fi
 grep -q 'implements only some of the factory reset operations' "$tmp/out" || fail "a partial set of reset operations is explained" "$(cat "$tmp/out")"
 pass "a boot package implementing only some of the reset operations is refused"

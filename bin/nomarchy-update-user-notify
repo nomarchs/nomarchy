@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# nomarchy:summary=Compatibility wrapper for nomarchy-migrate-notify.
+# nomarchy:hidden=true
+
+exec nomarchy-migrate-notify "$@"

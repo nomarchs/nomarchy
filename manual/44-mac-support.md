@@ -1,14 +1,14 @@
 # Mac support
 
-Omarchy has built-in support for **Intel Macs without a T2 chip**. There are a couple of known limitations at the moment, but as long as you're aware and OK with those; you can breathe some new life into your old Macs by loading Omarchy. Macs with a T2 chip (2018 to 2020) are not supported, see below.
+Nomarchy has built-in support for **Intel Macs without a T2 chip**. There are a couple of known limitations at the moment, but as long as you're aware and OK with those; you can breathe some new life into your old Macs by loading Nomarchy. Macs with a T2 chip (2018 to 2020) are not supported, see below.
 
 Please note that installing on an M-series Mac is not directly supported at this time. You can find out more about the state of this in our [GitHub Discussions](https://github.com/nomarchs/nomarchy/discussions).
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-nomarchy](images/macbook-nomarchy.webp)
 
-### Installing Omarchy on Mac
+### Installing Nomarchy on Mac
 
-Omarchy only supports being the **only** OS installed at the moment. During the installation, the drive will be wiped and MacOS will no longer be bootable.
+Nomarchy only supports being the **only** OS installed at the moment. During the installation, the drive will be wiped and MacOS will no longer be bootable.
 
 You can still restore it later via Internet Recovery if you'd like.
 
@@ -82,4 +82,4 @@ The 2017 27-inch iMac has no T2 chip, so the installer sets it up like the other
 - The brightness control has no effect
 - Sleep hangs the machine; only a power cycle recovers it
 
-A community patcher for this model fixes the display, sound and brightness: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+A community patcher for this model fixes the display, sound and brightness: [nomarchy-imac18-3](https://github.com/ahmadtv/nomarchy-imac18-3).

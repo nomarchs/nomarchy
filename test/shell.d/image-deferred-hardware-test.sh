@@ -15,21 +15,21 @@ umask 022
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
-unit_name=omarchy-provision-hardware.service
+unit_name=nomarchy-provision-hardware.service
 unit_source="$ROOT/install/provisioning/$unit_name"
 
-# omarchy-apply-hardware refuses anyone but root, and root never reads the
+# nomarchy-apply-hardware refuses anyone but root, and root never reads the
 # fixture root. Run a copy whose only change is that check, so a normal user
 # can build an image into a fixture root.
-apply_hardware="$test_tmp/omarchy-apply-hardware"
-sed 's/^if (( EUID != 0 )); then$/if false; then/' "$ROOT/bin/omarchy-apply-hardware" >"$apply_hardware"
+apply_hardware="$test_tmp/nomarchy-apply-hardware"
+sed 's/^if (( EUID != 0 )); then$/if false; then/' "$ROOT/bin/nomarchy-apply-hardware" >"$apply_hardware"
 chmod +x "$apply_hardware"
-grep -q '^if false; then$' "$apply_hardware" || fail "the test copy of omarchy-apply-hardware drops only its root check"
+grep -q '^if false; then$' "$apply_hardware" || fail "the test copy of nomarchy-apply-hardware drops only its root check"
 
 # Commands a hardware leaf would reach for. Any call means a leaf ran.
 stub_bin="$test_tmp/stub-bin"
 mkdir -p "$stub_bin"
-for command in sudo pacman pacman-key systemctl lspci omarchy-pkg-add modinfo; do
+for command in sudo pacman pacman-key systemctl lspci nomarchy-pkg-add modinfo; do
   cat >"$stub_bin/$command" <<'SH'
 #!/bin/bash
 printf '%s %s\n' "${0##*/}" "$*" >>"$LEAF_CALLS"
@@ -46,7 +46,7 @@ SH
 stub_rebuild mkinitcpio
 # Only the stubs count as present, so a machine with Limine never runs its own
 # limine-mkinitcpio here.
-cat >"$stub_bin/omarchy-cmd-present" <<SH
+cat >"$stub_bin/nomarchy-cmd-present" <<SH
 #!/bin/bash
 [[ -x $stub_bin/\$1 ]]
 SH
@@ -56,31 +56,31 @@ export LEAF_CALLS="$test_tmp/leaf-calls" REBUILDS="$test_tmp/rebuilds"
 fake_platform "$test_tmp/hw" x86
 base_path="$test_tmp/hw/bin:$stub_bin:$ROOT/bin:/usr/local/bin:/usr/bin:/bin"
 
-# An Omarchy tree whose hardware setup is three leaves that log their runs.
+# An Nomarchy tree whose hardware setup is three leaves that log their runs.
 # Leaves a and b write initramfs drop-ins; b then fails while $FAIL_B exists.
-fixture="$test_tmp/omarchy"
+fixture="$test_tmp/nomarchy"
 mkdir -p "$fixture/install/helpers" "$fixture/install/provisioning" "$fixture/install/hardware/apple" "$fixture/bin"
 cp "$ROOT/install/helpers/logging.sh" "$ROOT/install/helpers/image-target.sh" "$fixture/install/helpers/"
 cp "$unit_source" "$fixture/install/provisioning/"
 cat >"$fixture/install/hardware/all.sh" <<'SH'
-run_logged "$OMARCHY_INSTALL/hardware/a.sh"
-run_logged "$OMARCHY_INSTALL/hardware/apple/b.sh"
-run_logged "$OMARCHY_INSTALL/hardware/c.sh"
+run_logged "$NOMARCHY_INSTALL/hardware/a.sh"
+run_logged "$NOMARCHY_INSTALL/hardware/apple/b.sh"
+run_logged "$NOMARCHY_INSTALL/hardware/c.sh"
 SH
 cat >"$fixture/install/hardware/a.sh" <<'SH'
-printf 'a user=%s path=%s\n' "${OMARCHY_INSTALL_USER-unset}" "$OMARCHY_PATH" >>"$RUNS"
-mkdir -p "$OMARCHY_IMAGE_ROOT/etc/mkinitcpio.conf.d"
-echo 'MODULES+=(a)' >"$OMARCHY_IMAGE_ROOT/etc/mkinitcpio.conf.d/a.conf"
+printf 'a user=%s path=%s\n' "${NOMARCHY_INSTALL_USER-unset}" "$NOMARCHY_PATH" >>"$RUNS"
+mkdir -p "$NOMARCHY_IMAGE_ROOT/etc/mkinitcpio.conf.d"
+echo 'MODULES+=(a)' >"$NOMARCHY_IMAGE_ROOT/etc/mkinitcpio.conf.d/a.conf"
 SH
 cat >"$fixture/install/hardware/apple/b.sh" <<'SH'
-mkdir -p "$OMARCHY_IMAGE_ROOT/etc/mkinitcpio.conf.d"
-echo 'MODULES+=(b)' >"$OMARCHY_IMAGE_ROOT/etc/mkinitcpio.conf.d/b.conf"
+mkdir -p "$NOMARCHY_IMAGE_ROOT/etc/mkinitcpio.conf.d"
+echo 'MODULES+=(b)' >"$NOMARCHY_IMAGE_ROOT/etc/mkinitcpio.conf.d/b.conf"
 [[ ! -e $FAIL_B ]] || return 1
 echo b >>"$RUNS"
 SH
 cat >"$fixture/install/hardware/c.sh" <<'SH'
 echo c >>"$RUNS"
-[[ ! -e $REQUEST_REBUILD ]] || touch "$OMARCHY_IMAGE_BOOT_REBUILD"
+[[ ! -e $REQUEST_REBUILD ]] || touch "$NOMARCHY_IMAGE_BOOT_REBUILD"
 SH
 export RUNS="$test_tmp/runs" FAIL_B="$test_tmp/fail-b" REQUEST_REBUILD="$test_tmp/request-rebuild"
 
@@ -93,22 +93,22 @@ new_root() {
 
 write_manifest() {
   local root=$1 body=${2:-$'format=1\nplatform=x86\n'}
-  mkdir -p "$root/var/lib/omarchy/image"
-  chmod 0755 "$root/var/lib/omarchy/image"
-  printf '%s' "$body" >"$root/var/lib/omarchy/image/target"
-  chmod 0644 "$root/var/lib/omarchy/image/target"
+  mkdir -p "$root/var/lib/nomarchy/image"
+  chmod 0755 "$root/var/lib/nomarchy/image"
+  printf '%s' "$body" >"$root/var/lib/nomarchy/image/target"
+  chmod 0644 "$root/var/lib/nomarchy/image/target"
 }
 
 build() {
-  local root=$1 omarchy=${2:-$fixture}
-  OMARCHY_IMAGE_ROOT="$root" OMARCHY_PATH="$omarchy" OMARCHY_INSTALL_LOG_FILE="$root/var/log/omarchy-install.log" \
+  local root=$1 nomarchy=${2:-$fixture}
+  NOMARCHY_IMAGE_ROOT="$root" NOMARCHY_PATH="$nomarchy" NOMARCHY_INSTALL_LOG_FILE="$root/var/log/nomarchy-install.log" \
     PATH="$base_path" "$apply_hardware" --defer-provisioning
 }
 
 first_boot() {
   local root=$1
-  OMARCHY_IMAGE_ROOT="$root" OMARCHY_PATH="$fixture" \
-    PATH="$base_path" "$ROOT/bin/omarchy-provision-hardware"
+  NOMARCHY_IMAGE_ROOT="$root" NOMARCHY_PATH="$fixture" \
+    PATH="$base_path" "$ROOT/bin/nomarchy-provision-hardware"
 }
 
 reset_logs() {
@@ -116,7 +116,7 @@ reset_logs() {
 }
 
 queue_of() {
-  cat "$1/var/lib/omarchy/image/deferred-steps"
+  cat "$1/var/lib/nomarchy/image/deferred-steps"
 }
 
 # --- The build ---------------------------------------------------------------
@@ -126,7 +126,7 @@ reset_logs
 root=$(new_root real)
 write_manifest "$root"
 output=$(build "$root" "$ROOT") || fail "an image build defers the real hardware setup" "$output"
-expected=$(sed -n 's|^run_logged "\$OMARCHY_INSTALL/\(hardware/[^"]*\)"$|install/\1|p' "$ROOT/install/hardware/all.sh")
+expected=$(sed -n 's|^run_logged "\$NOMARCHY_INSTALL/\(hardware/[^"]*\)"$|install/\1|p' "$ROOT/install/hardware/all.sh")
 [[ -n $expected && $(queue_of "$root") == "$expected" ]] ||
   fail "an image build queues every hardware leaf in order" "expected:
 $expected
@@ -141,9 +141,9 @@ pass "an image build queues every hardware leaf in order and runs none of them"
   fail "an image build installs the first-boot hardware service"
 [[ $(readlink "$root/etc/systemd/system/multi-user.target.wants/$unit_name") == "/etc/systemd/system/$unit_name" ]] ||
   fail "an image build enables the first-boot hardware service"
-[[ -f $root/var/lib/omarchy/image/target && ! -e $root/var/lib/omarchy/image/target.booted ]] ||
+[[ -f $root/var/lib/nomarchy/image/target && ! -e $root/var/lib/nomarchy/image/target.booted ]] ||
   fail "an image build leaves its manifest for the first boot"
-[[ $(stat -c '%a' "$root/var/lib/omarchy/image/deferred-steps") == "644" ]] ||
+[[ $(stat -c '%a' "$root/var/lib/nomarchy/image/deferred-steps") == "644" ]] ||
   fail "the queue is readable and only its owner writes it"
 pass "an image build arms the first-boot hardware service"
 
@@ -157,7 +157,7 @@ reset_logs
 root=$(new_root live)
 build "$root" >/dev/null || fail "hardware setup without a manifest runs"
 [[ $(cat "$RUNS") == $'a user= path='"$fixture"$'\nb\nc' ]] || fail "hardware setup without a manifest runs every leaf" "$(cat "$RUNS")"
-[[ ! -e $root/var/lib/omarchy/image && ! -e $root/etc/systemd/system/$unit_name ]] ||
+[[ ! -e $root/var/lib/nomarchy/image && ! -e $root/etc/systemd/system/$unit_name ]] ||
   fail "hardware setup without a manifest queues and arms nothing"
 pass "hardware setup without a manifest runs every leaf and defers nothing"
 
@@ -167,11 +167,11 @@ reset_logs
 root=$(new_root race)
 write_manifest "$root"
 (
-  exec {lock}>>"$root/var/lib/omarchy/image/lock"
+  exec {lock}>>"$root/var/lib/nomarchy/image/lock"
   flock "$lock"
   touch "$test_tmp/locked"
   until [[ -e $test_tmp/release || ! -d $test_tmp ]]; do sleep 0.1; done
-  mv "$root/var/lib/omarchy/image/target" "$root/var/lib/omarchy/image/target.booted"
+  mv "$root/var/lib/nomarchy/image/target" "$root/var/lib/nomarchy/image/target.booted"
 ) &
 first_boot_pid=$!
 until [[ -e $test_tmp/locked ]]; do sleep 0.1; done
@@ -182,7 +182,7 @@ kill -0 "$setup_pid" 2>/dev/null || fail "hardware setup waits while a first boo
 touch "$test_tmp/release"
 wait "$first_boot_pid"
 wait "$setup_pid" || fail "hardware setup runs after waiting for a first boot"
-[[ $(cat "$RUNS") == $'a user= path='"$fixture"$'\nb\nc' && ! -e $root/var/lib/omarchy/image/deferred-steps ]] ||
+[[ $(cat "$RUNS") == $'a user= path='"$fixture"$'\nb\nc' && ! -e $root/var/lib/nomarchy/image/deferred-steps ]] ||
   fail "hardware setup that waited for a first boot runs its leaves instead of queueing them"
 pass "hardware setup waits for a first boot in progress and then runs on the machine"
 
@@ -193,7 +193,7 @@ check_refused() {
   if build "$root" >/dev/null 2>&1; then
     fail "hardware setup refuses $description"
   fi
-  [[ ! -e $RUNS && ! -e $root/var/lib/omarchy/image/deferred-steps && ! -e $root/etc/systemd/system/$unit_name ]] ||
+  [[ ! -e $RUNS && ! -e $root/var/lib/nomarchy/image/deferred-steps && ! -e $root/etc/systemd/system/$unit_name ]] ||
     fail "hardware setup refuses $description without running, queueing or arming anything"
   pass "hardware setup refuses $description"
 }
@@ -212,18 +212,18 @@ check_refused "a malformed manifest" "$root"
 
 root=$(new_root writable)
 write_manifest "$root"
-chmod 0666 "$root/var/lib/omarchy/image/target"
+chmod 0666 "$root/var/lib/nomarchy/image/target"
 check_refused "a manifest others can write" "$root"
 
 root=$(new_root writable-dir)
 write_manifest "$root"
-chmod 0777 "$root/var/lib/omarchy/image"
+chmod 0777 "$root/var/lib/nomarchy/image"
 check_refused "a manifest in a directory others can write" "$root"
 
 root=$(new_root symlink)
 write_manifest "$root"
-mv "$root/var/lib/omarchy/image/target" "$root/var/lib/omarchy/image/real-target"
-ln -s real-target "$root/var/lib/omarchy/image/target"
+mv "$root/var/lib/nomarchy/image/target" "$root/var/lib/nomarchy/image/real-target"
+ln -s real-target "$root/var/lib/nomarchy/image/target"
 check_refused "a symlinked manifest" "$root"
 
 # --- The first boot ----------------------------------------------------------
@@ -240,15 +240,15 @@ output=$(first_boot "$root") || fail "the first boot finishes the deferred hardw
   fail "the first boot runs each deferred leaf once, in order, with no install user" "$(cat "$RUNS")"
 [[ $output == *"First boot of an image built for x86, on x86 hardware"* ]] ||
   fail "the first boot reports the image target and the live platform" "$output"
-[[ ! -e $root/var/lib/omarchy/image/target && -f $root/var/lib/omarchy/image/target.booted ]] ||
+[[ ! -e $root/var/lib/nomarchy/image/target && -f $root/var/lib/nomarchy/image/target.booted ]] ||
   fail "the first boot retires the build manifest"
-[[ ! -e $root/var/lib/omarchy/image/deferred-steps ]] || fail "the first boot empties the queue"
+[[ ! -e $root/var/lib/nomarchy/image/deferred-steps ]] || fail "the first boot empties the queue"
 [[ ! -L $root/etc/systemd/system/multi-user.target.wants/$unit_name && -f $root/etc/systemd/system/$unit_name ]] ||
   fail "the first boot disables its service and keeps the unit, so a start job already queued is skipped rather than failed"
 [[ $(cat "$REBUILDS") == "mkinitcpio -P" ]] ||
   fail "the first boot rebuilds the initramfs once after a leaf changed it" "$(cat "$REBUILDS" 2>/dev/null)"
-[[ ! -e $root/var/lib/omarchy/image/initramfs-inputs ]] || fail "the first boot clears the rebuild it owed"
-grep -q 'Completed: .*/install/hardware/c.sh' "$root/var/log/omarchy-install.log" ||
+[[ ! -e $root/var/lib/nomarchy/image/initramfs-inputs ]] || fail "the first boot clears the rebuild it owed"
+grep -q 'Completed: .*/install/hardware/c.sh' "$root/var/log/nomarchy-install.log" ||
   fail "the first boot logs each step to the install log"
 pass "the first boot runs the deferred hardware setup with no command from the owner"
 
@@ -276,9 +276,9 @@ output=$(first_boot "$root" 2>&1) || status=$?
 [[ $(cat "$RUNS") == "a user= path=$fixture" ]] || fail "the first boot stops at the failed step" "$(cat "$RUNS")"
 [[ $(queue_of "$root") == $'install/hardware/apple/b.sh\ninstall/hardware/c.sh' ]] ||
   fail "the failed step and those after it stay queued" "$(queue_of "$root")"
-[[ -f $root/var/lib/omarchy/image/target.booted && ! -e $root/var/lib/omarchy/image/target ]] ||
+[[ -f $root/var/lib/nomarchy/image/target.booted && ! -e $root/var/lib/nomarchy/image/target ]] ||
   fail "the machine stops being an image build once its first boot starts"
-[[ -L $root/etc/systemd/system/multi-user.target.wants/$unit_name && -e $root/var/lib/omarchy/image/initramfs-inputs && ! -e $REBUILDS ]] ||
+[[ -L $root/etc/systemd/system/multi-user.target.wants/$unit_name && -e $root/var/lib/nomarchy/image/initramfs-inputs && ! -e $REBUILDS ]] ||
   fail "the service stays armed and the initramfs rebuild stays owed until the queue is empty"
 [[ ! -e $LEAF_CALLS ]] || fail "a failed step fetches no package databases" "$(cat "$LEAF_CALLS")"
 pass "a failed step stays queued with the steps after it"
@@ -289,7 +289,7 @@ output=$(first_boot "$root") || fail "the next boot finishes the deferred hardwa
 [[ $(cat "$RUNS") == $'b\nc' ]] || fail "the next boot resumes at the failed step" "$(cat "$RUNS")"
 [[ $(cat "$REBUILDS") == "limine-mkinitcpio " ]] ||
   fail "the next boot rebuilds the initramfs the earlier boot owed, through Limine when present" "$(cat "$REBUILDS" 2>/dev/null)"
-[[ ! -e $root/var/lib/omarchy/image/deferred-steps && ! -L $root/etc/systemd/system/multi-user.target.wants/$unit_name ]] ||
+[[ ! -e $root/var/lib/nomarchy/image/deferred-steps && ! -L $root/etc/systemd/system/multi-user.target.wants/$unit_name ]] ||
   fail "the next boot disarms the service"
 pass "the next boot resumes at the failed step and finishes"
 
@@ -300,7 +300,7 @@ rm -f "$stub_bin/limine-mkinitcpio"
 root=$(new_root rebuild)
 write_manifest "$root"
 build "$root" >/dev/null || fail "the fixture image builds"
-printf '%s\n' install/hardware/apple/b.sh install/hardware/c.sh >"$root/var/lib/omarchy/image/deferred-steps"
+printf '%s\n' install/hardware/apple/b.sh install/hardware/c.sh >"$root/var/lib/nomarchy/image/deferred-steps"
 touch "$FAIL_B"
 first_boot "$root" >/dev/null 2>&1 && fail "the first boot reports the failed step"
 rm -f "$FAIL_B"
@@ -316,10 +316,10 @@ root=$(new_root cmdline)
 write_manifest "$root"
 build "$root" >/dev/null || fail "the fixture image builds"
 cat >"$fixture/install/hardware/cmdline.sh" <<'SH'
-mkdir -p "$OMARCHY_IMAGE_ROOT/etc/limine-entry-tool.d"
-echo 'KERNEL_CMDLINE[default]+=" example=on"' >"$OMARCHY_IMAGE_ROOT/etc/limine-entry-tool.d/example.conf"
+mkdir -p "$NOMARCHY_IMAGE_ROOT/etc/limine-entry-tool.d"
+echo 'KERNEL_CMDLINE[default]+=" example=on"' >"$NOMARCHY_IMAGE_ROOT/etc/limine-entry-tool.d/example.conf"
 SH
-printf '%s\n' install/hardware/cmdline.sh >"$root/var/lib/omarchy/image/deferred-steps"
+printf '%s\n' install/hardware/cmdline.sh >"$root/var/lib/nomarchy/image/deferred-steps"
 first_boot "$root" >/dev/null || fail "a step that changes the kernel command line finishes"
 [[ $(cat "$REBUILDS" 2>/dev/null) == "mkinitcpio -P" ]] ||
   fail "a step that only changed Limine's kernel command line gets the rebuild" "$(cat "$REBUILDS" 2>/dev/null)"
@@ -333,27 +333,27 @@ root=$(new_root modprobe)
 write_manifest "$root"
 build "$root" >/dev/null || fail "the fixture image builds"
 cat >"$fixture/install/hardware/modprobe.sh" <<'SH'
-mkdir -p "$OMARCHY_IMAGE_ROOT/etc/modprobe.d"
-echo 'options example flag=1' >"$OMARCHY_IMAGE_ROOT/etc/modprobe.d/example.conf"
+mkdir -p "$NOMARCHY_IMAGE_ROOT/etc/modprobe.d"
+echo 'options example flag=1' >"$NOMARCHY_IMAGE_ROOT/etc/modprobe.d/example.conf"
 SH
-printf '%s\n' install/hardware/modprobe.sh >"$root/var/lib/omarchy/image/deferred-steps"
+printf '%s\n' install/hardware/modprobe.sh >"$root/var/lib/nomarchy/image/deferred-steps"
 first_boot "$root" >/dev/null || fail "a step that changes module options finishes"
 [[ $(cat "$REBUILDS" 2>/dev/null) == "mkinitcpio -P" ]] ||
   fail "a step that only changed module options gets the rebuild" "$(cat "$REBUILDS" 2>/dev/null)"
 rm -f "$fixture/install/hardware/modprobe.sh"
 pass "a step that only changed module options gets the rebuild"
 
-# A leaf a later Omarchy no longer ships is dropped; a queue entry outside the
+# A leaf a later Nomarchy no longer ships is dropped; a queue entry outside the
 # hardware setup stops the run before anything runs.
 reset_logs
 root=$(new_root gone)
 write_manifest "$root"
 build "$root" >/dev/null || fail "the fixture image builds"
-printf '%s\n' install/hardware/removed.sh install/hardware/c.sh >"$root/var/lib/omarchy/image/deferred-steps"
+printf '%s\n' install/hardware/removed.sh install/hardware/c.sh >"$root/var/lib/nomarchy/image/deferred-steps"
 output=$(first_boot "$root") || fail "a step no longer shipped does not block the rest" "$output"
 [[ $output == *"Skipping deferred hardware step install/hardware/removed.sh"* && $(cat "$RUNS") == "c" ]] ||
   fail "a step no longer shipped is skipped and the rest run" "$output"
-pass "a deferred step Omarchy no longer ships is skipped"
+pass "a deferred step Nomarchy no longer ships is skipped"
 
 # A step that would build the boot image itself asks for the rebuild after the
 # last step instead: one rebuild, even when no
@@ -362,32 +362,32 @@ reset_logs
 root=$(new_root request)
 write_manifest "$root"
 build "$root" >/dev/null || fail "the fixture image builds"
-printf '%s\n' install/hardware/c.sh >"$root/var/lib/omarchy/image/deferred-steps"
+printf '%s\n' install/hardware/c.sh >"$root/var/lib/nomarchy/image/deferred-steps"
 first_boot "$root" >/dev/null || fail "a step that asks for nothing finishes"
 [[ ! -e $REBUILDS ]] || fail "no rebuild without a changed input or a request" "$(cat "$REBUILDS")"
 reset_logs
 root=$(new_root request)
 write_manifest "$root"
 build "$root" >/dev/null || fail "the fixture image builds"
-printf '%s\n' install/hardware/c.sh >"$root/var/lib/omarchy/image/deferred-steps"
+printf '%s\n' install/hardware/c.sh >"$root/var/lib/nomarchy/image/deferred-steps"
 touch "$REQUEST_REBUILD"
 first_boot "$root" >/dev/null || fail "a step that asks for the rebuild finishes"
 rm -f "$REQUEST_REBUILD"
-[[ $(cat "$REBUILDS" 2>/dev/null) == "mkinitcpio -P" && ! -e $root/var/lib/omarchy/image/boot-rebuild ]] ||
+[[ $(cat "$REBUILDS" 2>/dev/null) == "mkinitcpio -P" && ! -e $root/var/lib/nomarchy/image/boot-rebuild ]] ||
   fail "the request alone, with no changed input, gets one rebuild and is then cleared" "$(cat "$REBUILDS" 2>/dev/null)"
 reset_logs
 root=$(new_root request)
 write_manifest "$root"
 build "$root" >/dev/null || fail "the fixture image builds"
-printf '%s\n' install/hardware/c.sh install/hardware/apple/b.sh >"$root/var/lib/omarchy/image/deferred-steps"
+printf '%s\n' install/hardware/c.sh install/hardware/apple/b.sh >"$root/var/lib/nomarchy/image/deferred-steps"
 rm -f "$root/etc/mkinitcpio.conf.d/b.conf"
 touch "$REQUEST_REBUILD" "$FAIL_B"
 first_boot "$root" >/dev/null 2>&1 && fail "the first boot reports the failed step"
-[[ -f $root/var/lib/omarchy/image/boot-rebuild && ! -e $REBUILDS ]] ||
+[[ -f $root/var/lib/nomarchy/image/boot-rebuild && ! -e $REBUILDS ]] ||
   fail "a requested rebuild waits for the queue to empty, and stays requested"
 rm -f "$FAIL_B" "$REQUEST_REBUILD"
 first_boot "$root" >/dev/null || fail "the next boot finishes the deferred hardware setup"
-[[ $(cat "$REBUILDS" 2>/dev/null) == "mkinitcpio -P" && ! -e $root/var/lib/omarchy/image/boot-rebuild ]] ||
+[[ $(cat "$REBUILDS" 2>/dev/null) == "mkinitcpio -P" && ! -e $root/var/lib/nomarchy/image/boot-rebuild ]] ||
   fail "the requested rebuild runs once after the last step and is then cleared" "$(cat "$REBUILDS" 2>/dev/null)"
 pass "a step can ask for the one rebuild after the last step"
 
@@ -396,11 +396,11 @@ for entry in /etc/passwd install/hardware/../../bin/x.sh install/login/sddm.sh; 
   root=$(new_root unsafe)
   write_manifest "$root"
   build "$root" >/dev/null || fail "the fixture image builds"
-  printf '%s\n' "$entry" install/hardware/c.sh >"$root/var/lib/omarchy/image/deferred-steps"
+  printf '%s\n' "$entry" install/hardware/c.sh >"$root/var/lib/nomarchy/image/deferred-steps"
   status=0
   first_boot "$root" >/dev/null 2>&1 || status=$?
   (( status == 1 )) || fail "the first boot refuses the queue entry $entry with status 1, not a step failure's 75" "status $status"
-  [[ ! -e $RUNS && $(head -n 1 "$root/var/lib/omarchy/image/deferred-steps") == "$entry" ]] ||
+  [[ ! -e $RUNS && $(head -n 1 "$root/var/lib/nomarchy/image/deferred-steps") == "$entry" ]] ||
     fail "the first boot refuses the queue entry $entry before running anything"
 done
 pass "the first boot runs only hardware setup leaves from its queue"
@@ -408,19 +408,19 @@ pass "the first boot runs only hardware setup leaves from its queue"
 reset_logs
 root=$(new_root nothing)
 output=$(first_boot "$root") || fail "the first-boot hardware setup succeeds with nothing deferred"
-[[ -z $output && ! -e $root/var/lib/omarchy ]] || fail "the first-boot hardware setup does nothing with nothing deferred" "$output"
+[[ -z $output && ! -e $root/var/lib/nomarchy ]] || fail "the first-boot hardware setup does nothing with nothing deferred" "$output"
 pass "with nothing deferred the first-boot hardware setup does nothing"
 
-if env -u OMARCHY_IMAGE_ROOT OMARCHY_PATH="$fixture" PATH="$base_path" "$ROOT/bin/omarchy-provision-hardware" >/dev/null 2>&1; then
+if env -u NOMARCHY_IMAGE_ROOT NOMARCHY_PATH="$fixture" PATH="$base_path" "$ROOT/bin/nomarchy-provision-hardware" >/dev/null 2>&1; then
   fail "the first-boot hardware setup refuses a normal user"
 fi
 pass "the first-boot hardware setup refuses a normal user"
 
 # The service fires on the queue this helper writes and hands the machine to
 # owner setup and the login screen only after it.
-grep -qx 'ConditionPathExists=|/var/lib/omarchy/image/deferred-steps' "$unit_source" &&
-  grep -qx 'ExecStart=/usr/bin/omarchy-provision-hardware' "$unit_source" &&
-  grep -qx 'Before=omarchy-provision-owner.service display-manager.service' "$unit_source" &&
+grep -qx 'ConditionPathExists=|/var/lib/nomarchy/image/deferred-steps' "$unit_source" &&
+  grep -qx 'ExecStart=/usr/bin/nomarchy-provision-hardware' "$unit_source" &&
+  grep -qx 'Before=nomarchy-provision-owner.service display-manager.service' "$unit_source" &&
   grep -qx 'WantedBy=multi-user.target' "$unit_source" ||
   fail "the first-boot hardware service runs on the queue before owner setup and the login screen"
 pass "the first-boot hardware service runs on the queue before owner setup and the login screen"
@@ -431,13 +431,13 @@ pass "the first-boot hardware service runs on the queue before owner setup and t
 # Bluetooth leaf, and a target never starts a unit enabled after its start job
 # was made, so that boot has to start bluetooth.service itself. Nothing else
 # does: an install or a rerun of hardware setup leaves the service as it finds it.
-bt_fixture="$test_tmp/omarchy-bluetooth"
+bt_fixture="$test_tmp/nomarchy-bluetooth"
 mkdir -p "$bt_fixture/install/helpers" "$bt_fixture/install/provisioning" "$bt_fixture/install/hardware"
 cp "$ROOT/install/helpers/logging.sh" "$ROOT/install/helpers/image-target.sh" "$bt_fixture/install/helpers/"
 cp "$unit_source" "$bt_fixture/install/provisioning/"
 cp "$ROOT/install/hardware/bluetooth.sh" "$bt_fixture/install/hardware/"
 cp "$fixture/install/hardware/c.sh" "$bt_fixture/install/hardware/"
-printf 'run_logged "$OMARCHY_INSTALL/hardware/%s"\n' bluetooth.sh c.sh >"$bt_fixture/install/hardware/all.sh"
+printf 'run_logged "$NOMARCHY_INSTALL/hardware/%s"\n' bluetooth.sh c.sh >"$bt_fixture/install/hardware/all.sh"
 
 bt_bin="$test_tmp/bt-bin"
 mkdir -p "$bt_bin"
@@ -457,15 +457,15 @@ bt_image() {
   local root
   root=$(new_root "bt-$1")
   write_manifest "$root"
-  OMARCHY_IMAGE_ROOT="$root" OMARCHY_PATH="$bt_fixture" OMARCHY_INSTALL_LOG_FILE="$root/var/log/omarchy-install.log" \
+  NOMARCHY_IMAGE_ROOT="$root" NOMARCHY_PATH="$bt_fixture" NOMARCHY_INSTALL_LOG_FILE="$root/var/log/nomarchy-install.log" \
     PATH="$bt_path" "$apply_hardware" --defer-provisioning >/dev/null || fail "the Bluetooth fixture image builds"
   printf '%s\n' "$root"
 }
 
 bt_first_boot() {
   rm -f "$SYSTEMCTL_CALLS" "$RUNS"
-  OMARCHY_IMAGE_ROOT="$1" OMARCHY_PATH="$bt_fixture" \
-    PATH="$bt_path" "$ROOT/bin/omarchy-provision-hardware" >/dev/null 2>&1
+  NOMARCHY_IMAGE_ROOT="$1" NOMARCHY_PATH="$bt_fixture" \
+    PATH="$bt_path" "$ROOT/bin/nomarchy-provision-hardware" >/dev/null 2>&1
 }
 
 started=$'enable bluetooth.service\nstart --no-block bluetooth.service'
@@ -477,21 +477,21 @@ root=$(bt_image started)
 bt_first_boot "$root" || fail "the first boot finishes the Bluetooth leaf"
 [[ $(<"$SYSTEMCTL_CALLS") == "$started" ]] ||
   fail "the first boot enables Bluetooth and starts it without waiting for the job" "$(<"$SYSTEMCTL_CALLS")"
-[[ $(cat "$RUNS") == c && ! -e $root/var/lib/omarchy/image/deferred-steps ]] ||
+[[ $(cat "$RUNS") == c && ! -e $root/var/lib/nomarchy/image/deferred-steps ]] ||
   fail "the first boot goes on past the Bluetooth leaf"
 pass "the first boot enables Bluetooth and starts it in the same session"
 
 touch "$BT_START_REFUSED"
 root=$(bt_image refused)
 bt_first_boot "$root" || fail "a refused Bluetooth start does not fail the first boot"
-[[ $(<"$SYSTEMCTL_CALLS") == "$started" && $(cat "$RUNS") == c && ! -e $root/var/lib/omarchy/image/deferred-steps ]] ||
+[[ $(<"$SYSTEMCTL_CALLS") == "$started" && $(cat "$RUNS") == c && ! -e $root/var/lib/nomarchy/image/deferred-steps ]] ||
   fail "a refused Bluetooth start leaves the step done and the queue going" "$(<"$SYSTEMCTL_CALLS")"
 pass "a refused Bluetooth start does not fail the first boot"
 rm -f "$BT_START_REFUSED"
 
 # A later boot that retries the queue is still the machine's own first setup.
 root=$(bt_image retry)
-mv "$root/var/lib/omarchy/image/target" "$root/var/lib/omarchy/image/target.booted"
+mv "$root/var/lib/nomarchy/image/target" "$root/var/lib/nomarchy/image/target.booted"
 bt_first_boot "$root" || fail "a retried queue finishes"
 [[ $(<"$SYSTEMCTL_CALLS") == "$started" ]] ||
   fail "a retried queue starts Bluetooth like the first run" "$(<"$SYSTEMCTL_CALLS")"
@@ -500,8 +500,8 @@ pass "a retried queue starts Bluetooth like the first run"
 # Hardware setup outside the first boot, even with the marker inherited.
 rm -f "$SYSTEMCTL_CALLS" "$RUNS"
 root=$(new_root bt-live)
-OMARCHY_IMAGE_DEFERRED_HARDWARE=1 OMARCHY_IMAGE_ROOT="$root" OMARCHY_PATH="$bt_fixture" \
-  OMARCHY_INSTALL_LOG_FILE="$root/var/log/omarchy-install.log" PATH="$bt_path" "$apply_hardware" --defer-provisioning >/dev/null ||
+NOMARCHY_IMAGE_DEFERRED_HARDWARE=1 NOMARCHY_IMAGE_ROOT="$root" NOMARCHY_PATH="$bt_fixture" \
+  NOMARCHY_INSTALL_LOG_FILE="$root/var/log/nomarchy-install.log" PATH="$bt_path" "$apply_hardware" --defer-provisioning >/dev/null ||
   fail "hardware setup without a manifest runs the Bluetooth leaf"
 [[ $(<"$SYSTEMCTL_CALLS") == "enable bluetooth.service" && $(cat "$RUNS") == c ]] ||
   fail "hardware setup outside the first boot only enables Bluetooth" "$(<"$SYSTEMCTL_CALLS")"
@@ -511,7 +511,7 @@ pass "hardware setup outside the first boot only enables Bluetooth, as an instal
 
 # As namespaced root the fixture root in the environment is ignored: the
 # fixture image is not built into, and hardware setup runs as on any live system.
-if [[ -e /var/lib/omarchy/image ]]; then
+if [[ -e /var/lib/nomarchy/image ]]; then
   pass "this machine keeps image state of its own; skipping the root override probe"
 elif unshare --user --map-root-user true 2>/dev/null; then
   root_runner=(unshare --user --map-root-user)
@@ -519,18 +519,18 @@ elif unshare --user --map-root-user true 2>/dev/null; then
   reset_logs
   root=$(new_root root-build)
   write_manifest "$root"
-  OMARCHY_IMAGE_ROOT="$root" OMARCHY_PATH="$fixture" OMARCHY_INSTALL_LOG_FILE="$root/var/log/omarchy-install.log" \
-    PATH="$base_path" "${root_runner[@]}" "$ROOT/bin/omarchy-apply-hardware" --defer-provisioning >/dev/null ||
+  NOMARCHY_IMAGE_ROOT="$root" NOMARCHY_PATH="$fixture" NOMARCHY_INSTALL_LOG_FILE="$root/var/log/nomarchy-install.log" \
+    PATH="$base_path" "${root_runner[@]}" "$ROOT/bin/nomarchy-apply-hardware" --defer-provisioning >/dev/null ||
     fail "root runs hardware setup with a fixture root in its environment"
-  [[ $(cat "$RUNS") == $'a user= path='"$fixture"$'\nb\nc' && ! -e $root/var/lib/omarchy/image/deferred-steps ]] ||
+  [[ $(cat "$RUNS") == $'a user= path='"$fixture"$'\nb\nc' && ! -e $root/var/lib/nomarchy/image/deferred-steps ]] ||
     fail "root ignores a fixture manifest named by its environment"
 
   # Both commands take every path from the helper, which as root answers with
   # the live ones whatever the environment says.
-  resolved=$(OMARCHY_IMAGE_ROOT="$root" "${root_runner[@]}" bash -c \
-    'source "$1"; omarchy_image_init && printf "%s\n" "$omarchy_image_manifest" "$omarchy_image_queue" "$omarchy_image_systemd_dir"' \
+  resolved=$(NOMARCHY_IMAGE_ROOT="$root" "${root_runner[@]}" bash -c \
+    'source "$1"; nomarchy_image_init && printf "%s\n" "$nomarchy_image_manifest" "$nomarchy_image_queue" "$nomarchy_image_systemd_dir"' \
     bash "$ROOT/install/helpers/image-target.sh") || fail "root resolves the image paths"
-  [[ $resolved == $'/var/lib/omarchy/image/target\n/var/lib/omarchy/image/deferred-steps\n/etc/systemd/system' ]] ||
+  [[ $resolved == $'/var/lib/nomarchy/image/target\n/var/lib/nomarchy/image/deferred-steps\n/etc/systemd/system' ]] ||
     fail "root resolves the live image paths whatever its environment names" "$resolved"
   pass "root ignores fixture roots in its environment"
 else

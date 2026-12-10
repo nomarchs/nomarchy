@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# nomarchy:summary=Send the low battery warning notification and run battery-low hooks.
+# nomarchy:args=<percentage>
+# nomarchy:hidden=true
+
+set -euo pipefail
+
+if (($# != 1)); then
+  echo "Usage: nomarchy-battery-low <percentage>" >&2
+  exit 1
+fi
+
+level=$1
+
+nomarchy-notification-send -g 󱐋 -u normal "$(nomarchy-i18n battery.lowTitle)" "$(nomarchy-i18n battery.lowBody "$level")" -i battery-caution -t 30000
+nomarchy-hook battery-low "$level"

@@ -12,7 +12,7 @@ export TEST_LOG="$tmp_dir/log"
 export PATH="$tmp_dir/bin:$PATH"
 export HOME="$tmp_dir/home"
 
-for stub in omarchy-launch-webapp omarchy-launch-floating-terminal-with-presentation omarchy-openclaw-onboard; do
+for stub in nomarchy-launch-webapp nomarchy-launch-floating-terminal-with-presentation nomarchy-openclaw-onboard; do
   cat >"$tmp_dir/bin/$stub" <<SCRIPT
 #!/bin/bash
 printf '$stub:%s\n' "\$*" >>"\$TEST_LOG"
@@ -34,13 +34,13 @@ SCRIPT
 chmod +x "$tmp_dir/bin/systemctl"
 
 # A machine that never onboarded gets the wizard, not a dashboard probe.
-"$ROOT/bin/omarchy-launch-openclaw"
+"$ROOT/bin/nomarchy-launch-openclaw"
 
-# Through omarchy-openclaw-onboard, never bare `openclaw onboard`, which as of
+# Through nomarchy-openclaw-onboard, never bare `openclaw onboard`, which as of
 # 2026.9.1 ends in a browser tab with a foreground gateway and never returns.
-grep -q '^omarchy-launch-floating-terminal-with-presentation:omarchy-openclaw-onboard && \[\[ -f \$HOME/.openclaw/openclaw.json \]\] && omarchy-launch-openclaw$' "$TEST_LOG" ||
+grep -q '^nomarchy-launch-floating-terminal-with-presentation:nomarchy-openclaw-onboard && \[\[ -f \$HOME/.openclaw/openclaw.json \]\] && nomarchy-launch-openclaw$' "$TEST_LOG" ||
   fail "OpenClaw launch hands a never-onboarded machine to the wizard" "$(grep floating "$TEST_LOG")"
-! grep -q '^omarchy-launch-webapp:' "$TEST_LOG" ||
+! grep -q '^nomarchy-launch-webapp:' "$TEST_LOG" ||
   fail "OpenClaw launch hands a never-onboarded machine to the wizard" "webapp opened anyway"
 pass "OpenClaw launch hands a never-onboarded machine to the wizard"
 
@@ -55,9 +55,9 @@ printf 'openclaw:%s\n' "$*" >>"$TEST_LOG"
   echo '{"ok":true,"url":"http://127.0.0.1:18789/?token=shared","browserUrl":"http://127.0.0.1:18789/#handoff"}'
 SCRIPT
 chmod +x "$tmp_dir/bin/openclaw"
-"$ROOT/bin/omarchy-launch-openclaw"
+"$ROOT/bin/nomarchy-launch-openclaw"
 
-grep -q '^omarchy-launch-webapp:http://127.0.0.1:18789/#handoff$' "$TEST_LOG" ||
+grep -q '^nomarchy-launch-webapp:http://127.0.0.1:18789/#handoff$' "$TEST_LOG" ||
   fail "OpenClaw launch opens the running gateway's handoff URL"
 pass "OpenClaw launch opens the running gateway's handoff URL"
 
@@ -81,13 +81,13 @@ rm -f "$tmp_dir/gateway-up" "$tmp_dir/gateway-enabled"
 mkdir -p "$HOME/.config/systemd/user"
 touch "$HOME/.config/systemd/user/openclaw-gateway.service"
 : >"$TEST_LOG"
-"$ROOT/bin/omarchy-launch-openclaw"
+"$ROOT/bin/nomarchy-launch-openclaw"
 
 grep -q '^openclaw:gateway install --force$' "$TEST_LOG" ||
   fail "OpenClaw launch installs a never-enabled gateway before opening the app"
 ! grep -q '^openclaw:gateway start$' "$TEST_LOG" ||
   fail "OpenClaw launch installs a never-enabled gateway before opening the app" "started the half-installed unit instead"
-grep -q '^omarchy-launch-webapp:http://127.0.0.1:18789/#cold-start$' "$TEST_LOG" ||
+grep -q '^nomarchy-launch-webapp:http://127.0.0.1:18789/#cold-start$' "$TEST_LOG" ||
   fail "OpenClaw launch installs a never-enabled gateway before opening the app" "webapp never opened"
 pass "OpenClaw launch installs a never-enabled gateway before opening the app"
 
@@ -95,7 +95,7 @@ pass "OpenClaw launch installs a never-enabled gateway before opening the app"
 touch "$tmp_dir/gateway-enabled"
 rm -f "$tmp_dir/gateway-up"
 : >"$TEST_LOG"
-"$ROOT/bin/omarchy-launch-openclaw"
+"$ROOT/bin/nomarchy-launch-openclaw"
 
 grep -q '^openclaw:gateway start$' "$TEST_LOG" ||
   fail "OpenClaw launch starts a stopped gateway before opening the app"
@@ -103,7 +103,7 @@ grep -q '^openclaw:gateway start$' "$TEST_LOG" ||
   fail "OpenClaw launch starts a stopped gateway before opening the app" "reinstalled the unit"
 ! grep -q -- '--yes' "$TEST_LOG" ||
   fail "OpenClaw launch starts a stopped gateway before opening the app" "fell back to dashboard --yes"
-grep -q '^omarchy-launch-webapp:http://127.0.0.1:18789/#cold-start$' "$TEST_LOG" ||
+grep -q '^nomarchy-launch-webapp:http://127.0.0.1:18789/#cold-start$' "$TEST_LOG" ||
   fail "OpenClaw launch starts a stopped gateway before opening the app" "webapp never opened"
 pass "OpenClaw launch starts a stopped gateway before opening the app"
 rm -f "$tmp_dir/gateway-enabled"
@@ -118,7 +118,7 @@ SCRIPT
 chmod +x "$tmp_dir/bin/timeout"
 : >"$TEST_LOG"
 rc=0
-"$ROOT/bin/omarchy-launch-openclaw" >/dev/null 2>&1 || rc=$?
+"$ROOT/bin/nomarchy-launch-openclaw" >/dev/null 2>&1 || rc=$?
 [[ $rc != 0 ]] || fail "OpenClaw launch bounds a hanging dashboard probe"
 grep -q '^timeout:10$' "$TEST_LOG" || fail "OpenClaw launch bounds a hanging dashboard probe" "probe ran without a timeout"
 pass "OpenClaw launch bounds a hanging dashboard probe"
@@ -132,10 +132,10 @@ printf 'openclaw:%s\n' "$*" >>"$TEST_LOG"
 exit 0
 SCRIPT
 chmod +x "$tmp_dir/bin/openclaw"
-webapp_calls_before=$(grep -c '^omarchy-launch-webapp:' "$TEST_LOG" || true)
+webapp_calls_before=$(grep -c '^nomarchy-launch-webapp:' "$TEST_LOG" || true)
 rc=0
-"$ROOT/bin/omarchy-launch-openclaw" >/dev/null 2>&1 || rc=$?
-webapp_calls_after=$(grep -c '^omarchy-launch-webapp:' "$TEST_LOG" || true)
+"$ROOT/bin/nomarchy-launch-openclaw" >/dev/null 2>&1 || rc=$?
+webapp_calls_after=$(grep -c '^nomarchy-launch-webapp:' "$TEST_LOG" || true)
 
 [[ $rc != 0 ]] || fail "OpenClaw launch fails cleanly when the gateway never comes up"
 [[ $webapp_calls_before == "$webapp_calls_after" ]] ||
@@ -146,12 +146,12 @@ pass "OpenClaw launch fails cleanly when the gateway never comes up"
 # gateway with `openclaw tui` -- never the embedded chat, which the running
 # gateway's state-directory lock would refuse.
 rm -f "$HOME/.openclaw/openclaw.json"
-cat >"$tmp_dir/bin/omarchy-openclaw-onboard" <<SCRIPT
+cat >"$tmp_dir/bin/nomarchy-openclaw-onboard" <<SCRIPT
 #!/bin/bash
-printf 'omarchy-openclaw-onboard:%s\n' "\$*" >>"\$TEST_LOG"
+printf 'nomarchy-openclaw-onboard:%s\n' "\$*" >>"\$TEST_LOG"
 mkdir -p "\$HOME/.openclaw" && touch "\$HOME/.openclaw/openclaw.json"
 SCRIPT
-chmod +x "$tmp_dir/bin/omarchy-openclaw-onboard"
+chmod +x "$tmp_dir/bin/nomarchy-openclaw-onboard"
 cat >"$tmp_dir/bin/openclaw" <<'SCRIPT'
 #!/bin/bash
 printf 'openclaw:%s\n' "$*" >>"$TEST_LOG"
@@ -159,12 +159,12 @@ printf 'openclaw:%s\n' "$*" >>"$TEST_LOG"
 exit 0
 SCRIPT
 chmod +x "$tmp_dir/bin/openclaw"
-floating_calls_before=$(grep -c '^omarchy-launch-floating-terminal-with-presentation:' "$TEST_LOG" || true)
-"$ROOT/bin/omarchy-launch-openclaw" --tui
+floating_calls_before=$(grep -c '^nomarchy-launch-floating-terminal-with-presentation:' "$TEST_LOG" || true)
+"$ROOT/bin/nomarchy-launch-openclaw" --tui
 
-grep -q '^omarchy-openclaw-onboard:$' "$TEST_LOG" ||
+grep -q '^nomarchy-openclaw-onboard:$' "$TEST_LOG" ||
   fail "--tui onboards in the current terminal" "$(grep 'onboard' "$TEST_LOG")"
-floating_calls_after=$(grep -c '^omarchy-launch-floating-terminal-with-presentation:' "$TEST_LOG" || true)
+floating_calls_after=$(grep -c '^nomarchy-launch-floating-terminal-with-presentation:' "$TEST_LOG" || true)
 [[ $floating_calls_before == "$floating_calls_after" ]] ||
   fail "--tui onboards in the current terminal" "spawned a floating terminal"
 grep -q '^openclaw:tui$' "$TEST_LOG" || fail "--tui attaches to the gateway"
@@ -181,46 +181,46 @@ exit 0
 SCRIPT
 chmod +x "$tmp_dir/bin/openclaw"
 : >"$TEST_LOG"
-"$ROOT/bin/omarchy-launch-openclaw" --tui --message "Review this project"
+"$ROOT/bin/nomarchy-launch-openclaw" --tui --message "Review this project"
 [[ $(grep -c '^argv:' "$TEST_LOG") == 3 ]] && grep -q '^argv:\[Review this project\]$' "$TEST_LOG" ||
   fail "--tui seeds the session through --message" "$(grep '^argv:' "$TEST_LOG" | tr '\n' ' ')"
-! grep -q '^omarchy-launch-webapp:' "$TEST_LOG" ||
+! grep -q '^nomarchy-launch-webapp:' "$TEST_LOG" ||
   fail "--tui seeds the session through --message" "webapp opened instead"
 pass "--tui seeds the session through --message"
 
 # With the package and no openclaw command, the package became the seed before
 # this user's OpenClaw moved; the launcher sets it up first.
-for stub in omarchy-cmd-present omarchy-pkg-present omarchy-install-openclaw-cli; do
+for stub in nomarchy-cmd-present nomarchy-pkg-present nomarchy-install-openclaw-cli; do
   cat >"$tmp_dir/bin/$stub" <<SCRIPT
 #!/bin/bash
 printf '$stub:%s\n' "\$*" >>"\$TEST_LOG"
-[[ $stub != omarchy-cmd-present ]]
+[[ $stub != nomarchy-cmd-present ]]
 SCRIPT
   chmod +x "$tmp_dir/bin/$stub"
 done
 : >"$TEST_LOG"
-"$ROOT/bin/omarchy-launch-openclaw"
-grep -Fxq 'omarchy-launch-floating-terminal-with-presentation:omarchy-install-openclaw-cli --now && omarchy-launch-openclaw' "$TEST_LOG" ||
+"$ROOT/bin/nomarchy-launch-openclaw"
+grep -Fxq 'nomarchy-launch-floating-terminal-with-presentation:nomarchy-install-openclaw-cli --now && nomarchy-launch-openclaw' "$TEST_LOG" ||
   fail "OpenClaw launch sets up OpenClaw where the package has no command yet" "$(cat "$TEST_LOG")"
 pass "OpenClaw launch sets up OpenClaw where the package has no command yet"
 
 # In the agent's terminal a failed setup waits to be read before it closes.
-cat >"$tmp_dir/bin/omarchy-install-openclaw-cli" <<'SCRIPT'
+cat >"$tmp_dir/bin/nomarchy-install-openclaw-cli" <<'SCRIPT'
 #!/bin/bash
-printf 'omarchy-install-openclaw-cli:%s\n' "$*" >>"$TEST_LOG"
+printf 'nomarchy-install-openclaw-cli:%s\n' "$*" >>"$TEST_LOG"
 exit 1
 SCRIPT
-cat >"$tmp_dir/bin/omarchy-show-done" <<'SCRIPT'
+cat >"$tmp_dir/bin/nomarchy-show-done" <<'SCRIPT'
 #!/bin/bash
-printf 'omarchy-show-done:%s\n' "$*" >>"$TEST_LOG"
+printf 'nomarchy-show-done:%s\n' "$*" >>"$TEST_LOG"
 SCRIPT
-chmod +x "$tmp_dir/bin/omarchy-install-openclaw-cli" "$tmp_dir/bin/omarchy-show-done"
+chmod +x "$tmp_dir/bin/nomarchy-install-openclaw-cli" "$tmp_dir/bin/nomarchy-show-done"
 : >"$TEST_LOG"
-if "$ROOT/bin/omarchy-launch-openclaw" --tui >/dev/null 2>&1; then
+if "$ROOT/bin/nomarchy-launch-openclaw" --tui >/dev/null 2>&1; then
   fail "a failed setup in the agent's terminal fails the launch"
 fi
-grep -Fxq 'omarchy-install-openclaw-cli:--now' "$TEST_LOG" && grep -Fxq 'omarchy-show-done:1' "$TEST_LOG" ||
+grep -Fxq 'nomarchy-install-openclaw-cli:--now' "$TEST_LOG" && grep -Fxq 'nomarchy-show-done:1' "$TEST_LOG" ||
   fail "a failed setup in the agent's terminal waits to be read" "$(cat "$TEST_LOG")"
 pass "a failed setup in the agent's terminal waits to be read"
-rm "$tmp_dir/bin/omarchy-show-done"
-rm "$tmp_dir/bin/omarchy-cmd-present" "$tmp_dir/bin/omarchy-pkg-present" "$tmp_dir/bin/omarchy-install-openclaw-cli"
+rm "$tmp_dir/bin/nomarchy-show-done"
+rm "$tmp_dir/bin/nomarchy-cmd-present" "$tmp_dir/bin/nomarchy-pkg-present" "$tmp_dir/bin/nomarchy-install-openclaw-cli"

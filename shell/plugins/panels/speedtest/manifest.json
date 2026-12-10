@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "omarchy.speedtest",
+  "id": "nomarchy.speedtest",
   "name": "Speed Test",
   "version": "1.0.0",
-  "author": "Omarchy",
+  "author": "Nomarchy",
   "description": "Internet speed test with download and upload dials",
   "kinds": [
     "panel"

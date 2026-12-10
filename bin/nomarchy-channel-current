@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# nomarchy:summary=Print the active Nomarchy package channel
+
+set -euo pipefail
+
+# Dev is a linked source checkout: NOMARCHY_PATH points somewhere other than
+# the package-backed install at /usr/share/nomarchy. It takes precedence, since
+# the checkout overrides whatever is installed. A shell without the session
+# environment, like plain SSH, has no NOMARCHY_PATH and is package-backed.
+nomarchy_path=${NOMARCHY_PATH:-/usr/share/nomarchy}
+if [[ ${nomarchy_path%/} != "/usr/share/nomarchy" ]]; then
+  echo dev
+elif pacman -Q nomarchy >/dev/null 2>&1; then
+  echo stable
+else
+  echo unknown
+fi

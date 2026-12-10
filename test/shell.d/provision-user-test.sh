@@ -16,32 +16,32 @@ done
 export TEST_COMMAND_LOG=$test_tmp/commands.log
 chmod +x "$mock_bin"/*
 
-# Provisioning prepends $OMARCHY_PATH/bin, which shadows a mock for anything
-# Omarchy ships, so the install suite is stubbed out at its path instead. The
+# Provisioning prepends $NOMARCHY_PATH/bin, which shadows a mock for anything
+# Nomarchy ships, so the install suite is stubbed out at its path instead. The
 # real one rethemes the session it runs in: hyprctl reload against the live
 # compositor, gsettings against the live desktop, and a global Node install.
 mkdir -p "$test_tmp/install/user"
 : >"$test_tmp/install/user/all.sh"
 
-HOME="$test_tmp/home" PATH="$mock_bin:$ROOT/bin:$PATH" OMARCHY_PATH="$ROOT" \
-  OMARCHY_INSTALL="$test_tmp/install" bash "$ROOT/bin/omarchy-provision-user" >/dev/null ||
-  fail "omarchy-provision-user finishes"
+HOME="$test_tmp/home" PATH="$mock_bin:$ROOT/bin:$PATH" NOMARCHY_PATH="$ROOT" \
+  NOMARCHY_INSTALL="$test_tmp/install" bash "$ROOT/bin/nomarchy-provision-user" >/dev/null ||
+  fail "nomarchy-provision-user finishes"
 
-for skill in omarchy diagnose-crash; do
+for skill in nomarchy diagnose-crash; do
   link="$test_tmp/home/.gemini/config/skills/$skill"
   [[ -L $link && $(readlink "$link") == "$ROOT/default/agents/skills/$skill" ]] ||
-    fail "omarchy-provision-user provisions the $skill skill for Antigravity"
+    fail "nomarchy-provision-user provisions the $skill skill for Antigravity"
 
   link="$test_tmp/home/.hermes/skills/$skill"
   [[ -L $link && $(readlink "$link") == "$ROOT/default/agents/skills/$skill" ]] ||
-    fail "omarchy-provision-user provisions the $skill skill for Hermes"
+    fail "nomarchy-provision-user provisions the $skill skill for Hermes"
 
   link="$test_tmp/home/.hermes/profiles/james/skills/$skill"
   [[ -L $link && $(readlink "$link") == "$ROOT/default/agents/skills/$skill" ]] ||
-    fail "omarchy-provision-user provisions the $skill skill for a Hermes profile"
+    fail "nomarchy-provision-user provisions the $skill skill for a Hermes profile"
 done
 
-pass "omarchy-provision-user provisions Antigravity and Hermes skills"
+pass "nomarchy-provision-user provisions Antigravity and Hermes skills"
 
 for dir in DOWNLOAD:Downloads PICTURES:Pictures VIDEOS:Videos DOCUMENTS:Documents MUSIC:Music; do
   grep -qxF "xdg-user-dirs-update --set ${dir%%:*} $test_tmp/home/${dir#*:}" "$TEST_COMMAND_LOG" ||
@@ -55,9 +55,9 @@ pass "provisioning names the user folders in English before a first login in ano
 : >"$TEST_COMMAND_LOG"
 mkdir -p "$test_tmp/home/.config"
 printf 'XDG_DOWNLOAD_DIR="$HOME/下载"\n' >"$test_tmp/home/.config/user-dirs.dirs"
-HOME="$test_tmp/home" PATH="$mock_bin:$ROOT/bin:$PATH" OMARCHY_PATH="$ROOT" \
-  OMARCHY_INSTALL="$test_tmp/install" bash "$ROOT/bin/omarchy-provision-user" --force >/dev/null ||
-  fail "omarchy-provision-user finishes again"
+HOME="$test_tmp/home" PATH="$mock_bin:$ROOT/bin:$PATH" NOMARCHY_PATH="$ROOT" \
+  NOMARCHY_INSTALL="$test_tmp/install" bash "$ROOT/bin/nomarchy-provision-user" --force >/dev/null ||
+  fail "nomarchy-provision-user finishes again"
 ! grep -q -- '--set DOWNLOAD ' "$TEST_COMMAND_LOG" || fail "provisioning keeps a folder the user already named"
 grep -q -- '--set PICTURES ' "$TEST_COMMAND_LOG" || fail "provisioning still names the folders the user has not"
 pass "provisioning keeps a folder the user already named, in any language"

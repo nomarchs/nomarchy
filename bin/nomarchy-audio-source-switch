@@ -1,0 +1,20 @@
+#!/bin/bash
+
+# nomarchy:summary=Cycle to the next media source and transfer playback when the current source is playing
+# nomarchy:args=[next|previous]
+# nomarchy:examples=nomarchy audio source switch | nomarchy-audio-source-switch previous
+
+direction="${1:-next}"
+
+case "$direction" in
+  next)
+    nomarchy-shell media sourceSwitch
+    ;;
+  previous)
+    nomarchy-shell media sourceSwitchPrevious
+    ;;
+  *)
+    echo "Usage: nomarchy-audio-source-switch [next|previous]" >&2
+    exit 1
+    ;;
+esac

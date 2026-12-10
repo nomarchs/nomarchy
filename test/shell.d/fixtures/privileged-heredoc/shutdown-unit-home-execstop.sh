@@ -59,10 +59,10 @@ else
 fi
 
 # Touch .plymouth-sync-needed to signal rebuild on shutdown / reboot
-touch "$HOME/.config/omarchy/.plymouth-sync-needed"
+touch "$HOME/.config/nomarchy/.plymouth-sync-needed"
 
 # Create the systemd service
-sudo tee /etc/systemd/system/omarchy-plymouth-shutdown.service >/dev/null <<EOF
+sudo tee /etc/systemd/system/nomarchy-plymouth-shutdown.service >/dev/null <<EOF
 [Unit]
 Description=Sync Plymouth Theme on Shutdown
 DefaultDependencies=yes
@@ -72,7 +72,7 @@ After=network-online.target
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=/bin/true
-ExecStop=$HOME/.local/share/omarchy/bin/omarchy-plymouth-shutdown-sync
+ExecStop=$HOME/.local/share/nomarchy/bin/nomarchy-plymouth-shutdown-sync
 
 [Install]
 WantedBy=multi-user.target
@@ -80,5 +80,5 @@ EOF
 
 # Reload systemd and enable the service
 sudo systemctl daemon-reload
-sudo systemctl enable omarchy-plymouth-shutdown.service
-sudo systemctl start omarchy-plymouth-shutdown.service
+sudo systemctl enable nomarchy-plymouth-shutdown.service
+sudo systemctl start nomarchy-plymouth-shutdown.service

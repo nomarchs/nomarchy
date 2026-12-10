@@ -1,48 +1,48 @@
 # Image builds and the hardware setup they defer to the machine's first boot.
-# Sourced by omarchy-apply-hardware and omarchy-provision-hardware; no shebang.
+# Sourced by nomarchy-apply-hardware and nomarchy-provision-hardware; no shebang.
 #
 # An image is built away from the machine it will run on, so hardware setup
 # during the build would describe the builder, not the target. The builder
 # declares the build in a root-owned manifest before it runs
-# omarchy-apply-system in the image root:
+# nomarchy-apply-system in the image root:
 #
-#   /var/lib/omarchy/image/target
+#   /var/lib/nomarchy/image/target
 #     format=1
 #     platform=x86
 #
-# While it exists, omarchy-apply-hardware queues each hardware leaf in
-# /var/lib/omarchy/image/deferred-steps instead of running it, and arms
-# omarchy-provision-hardware.service. On the machine's first boot that service,
+# While it exists, nomarchy-apply-hardware queues each hardware leaf in
+# /var/lib/nomarchy/image/deferred-steps instead of running it, and arms
+# nomarchy-provision-hardware.service. On the machine's first boot that service,
 # or the platform's own first boot, retires the manifest (to target.booted) and
 # runs the queue on the real hardware. Unknown manifest keys are ignored so the
 # format can grow.
 #
 # Root always uses the fixed paths. Only a non-root test may move them under
-# OMARCHY_IMAGE_ROOT, so no environment variable can make a live system defer,
+# NOMARCHY_IMAGE_ROOT, so no environment variable can make a live system defer,
 # skip or replay its hardware setup.
 
-omarchy_image_init() {
+nomarchy_image_init() {
   if (( EUID == 0 )); then
-    omarchy_image_root=""
-  elif [[ -n ${OMARCHY_IMAGE_ROOT:-} ]]; then
-    omarchy_image_root=$OMARCHY_IMAGE_ROOT
+    nomarchy_image_root=""
+  elif [[ -n ${NOMARCHY_IMAGE_ROOT:-} ]]; then
+    nomarchy_image_root=$NOMARCHY_IMAGE_ROOT
   else
     echo "Error: image setup state is root-owned; run as root" >&2
     return 1
   fi
 
-  omarchy_image_dir=$omarchy_image_root/var/lib/omarchy/image
-  omarchy_image_manifest=$omarchy_image_dir/target
-  omarchy_image_queue=$omarchy_image_dir/deferred-steps
-  omarchy_image_initramfs_baseline=$omarchy_image_dir/initramfs-inputs
-  omarchy_image_boot_rebuild=$omarchy_image_dir/boot-rebuild
-  omarchy_image_unit=omarchy-provision-hardware.service
-  omarchy_image_systemd_dir=$omarchy_image_root/etc/systemd/system
+  nomarchy_image_dir=$nomarchy_image_root/var/lib/nomarchy/image
+  nomarchy_image_manifest=$nomarchy_image_dir/target
+  nomarchy_image_queue=$nomarchy_image_dir/deferred-steps
+  nomarchy_image_initramfs_baseline=$nomarchy_image_dir/initramfs-inputs
+  nomarchy_image_boot_rebuild=$nomarchy_image_dir/boot-rebuild
+  nomarchy_image_unit=nomarchy-provision-hardware.service
+  nomarchy_image_systemd_dir=$nomarchy_image_root/etc/systemd/system
 }
 
 # Owned by whoever runs this (root on a live system), not a symlink, and not
 # writable by anyone else.
-omarchy_image_trusted() {
+nomarchy_image_trusted() {
   local path=$1 owner mode
 
   [[ -e $path && ! -L $path ]] || return 1
@@ -50,24 +50,24 @@ omarchy_image_trusted() {
   (( owner == EUID && (8#$mode & 8#022) == 0 ))
 }
 
-omarchy_image_manifest_present() {
-  [[ -e $omarchy_image_manifest || -L $omarchy_image_manifest ]]
+nomarchy_image_manifest_present() {
+  [[ -e $nomarchy_image_manifest || -L $nomarchy_image_manifest ]]
 }
 
-# Sets omarchy_image_platform, or fails without guessing whether this is a build.
-omarchy_image_read_manifest() {
+# Sets nomarchy_image_platform, or fails without guessing whether this is a build.
+nomarchy_image_read_manifest() {
   local line key value format="" platform=""
 
-  if [[ ! -d $omarchy_image_dir || ! -f $omarchy_image_manifest ]] || ! omarchy_image_trusted "$omarchy_image_dir" ||
-    ! omarchy_image_trusted "$omarchy_image_manifest"; then
-    echo "Error: $omarchy_image_manifest is not a root-owned regular file" >&2
+  if [[ ! -d $nomarchy_image_dir || ! -f $nomarchy_image_manifest ]] || ! nomarchy_image_trusted "$nomarchy_image_dir" ||
+    ! nomarchy_image_trusted "$nomarchy_image_manifest"; then
+    echo "Error: $nomarchy_image_manifest is not a root-owned regular file" >&2
     return 1
   fi
 
   while IFS= read -r line || [[ -n $line ]]; do
     [[ -n $line && $line != \#* ]] || continue
     if [[ $line != *=* ]]; then
-      echo "Error: $omarchy_image_manifest is malformed: $line" >&2
+      echo "Error: $nomarchy_image_manifest is malformed: $line" >&2
       return 1
     fi
     key=${line%%=*}
@@ -76,10 +76,10 @@ omarchy_image_read_manifest() {
       format) format=$value ;;
       platform) platform=$value ;;
     esac
-  done <"$omarchy_image_manifest"
+  done <"$nomarchy_image_manifest"
 
   if [[ $format != "1" ]]; then
-    echo "Error: $omarchy_image_manifest is not format=1" >&2
+    echo "Error: $nomarchy_image_manifest is not format=1" >&2
     return 1
   fi
   # Builders written before the platform names settled say generic.
@@ -87,60 +87,60 @@ omarchy_image_read_manifest() {
     platform=x86
   fi
   if [[ $platform != "x86" ]]; then
-    echo "Error: $omarchy_image_manifest names no known platform: ${platform:-none}" >&2
+    echo "Error: $nomarchy_image_manifest names no known platform: ${platform:-none}" >&2
     return 1
   fi
 
-  omarchy_image_platform=$platform
+  nomarchy_image_platform=$platform
 }
 
 # Holds the image state still for the rest of the caller, so hardware setup and
 # a first-boot run never overlap or decide from a manifest the other retires.
 # A machine that was never an image has no state and nothing to lock.
-omarchy_image_lock() {
-  [[ -e $omarchy_image_dir || -L $omarchy_image_dir ]] || return 0
-  if [[ ! -d $omarchy_image_dir ]] || ! omarchy_image_trusted "$omarchy_image_dir"; then
-    echo "Error: $omarchy_image_dir is not a root-owned directory" >&2
+nomarchy_image_lock() {
+  [[ -e $nomarchy_image_dir || -L $nomarchy_image_dir ]] || return 0
+  if [[ ! -d $nomarchy_image_dir ]] || ! nomarchy_image_trusted "$nomarchy_image_dir"; then
+    echo "Error: $nomarchy_image_dir is not a root-owned directory" >&2
     return 1
   fi
-  exec {omarchy_image_lock_fd}>>"$omarchy_image_dir/lock" || return 1
-  flock "$omarchy_image_lock_fd"
+  exec {nomarchy_image_lock_fd}>>"$nomarchy_image_dir/lock" || return 1
+  flock "$nomarchy_image_lock_fd"
 }
 
-omarchy_image_write_queue() {
+nomarchy_image_write_queue() {
   local tmp
 
-  tmp=$(mktemp "$omarchy_image_dir/.deferred-steps.XXXXXX") || return 1
+  tmp=$(mktemp "$nomarchy_image_dir/.deferred-steps.XXXXXX") || return 1
   if (( $# )); then
     printf '%s\n' "$@" >"$tmp" || { rm -f "$tmp"; return 1; }
   fi
-  chmod 0644 "$tmp" && mv -f "$tmp" "$omarchy_image_queue"
+  chmod 0644 "$tmp" && mv -f "$tmp" "$nomarchy_image_queue"
 }
 
 # Queue every leaf install/hardware/all.sh would run, in its order, running
 # none of them, then arm the first-boot service. Rerunning rewrites the same queue.
-omarchy_image_defer_hardware() {
+nomarchy_image_defer_hardware() {
   local listing
   local -a steps=()
 
   listing=$(
     run_logged() {
-      [[ $1 == "$OMARCHY_INSTALL"/hardware/*.sh && $1 != *..* ]] || {
+      [[ $1 == "$NOMARCHY_INSTALL"/hardware/*.sh && $1 != *..* ]] || {
         echo "Error: cannot defer a step outside the hardware setup: $1" >&2
         exit 1
       }
-      printf 'install/%s\n' "${1#"$OMARCHY_INSTALL"/}"
+      printf 'install/%s\n' "${1#"$NOMARCHY_INSTALL"/}"
     }
-    source "$OMARCHY_INSTALL/hardware/all.sh"
+    source "$NOMARCHY_INSTALL/hardware/all.sh"
   ) || return 1
 
   [[ -z $listing ]] || mapfile -t steps <<<"$listing"
-  omarchy_image_write_queue "${steps[@]}" || return 1
+  nomarchy_image_write_queue "${steps[@]}" || return 1
 
-  install -d -m 0755 "$omarchy_image_systemd_dir/multi-user.target.wants" &&
-    install -m 0644 "$OMARCHY_INSTALL/provisioning/$omarchy_image_unit" "$omarchy_image_systemd_dir/$omarchy_image_unit" &&
-    ln -sfn "/etc/systemd/system/$omarchy_image_unit" "$omarchy_image_systemd_dir/multi-user.target.wants/$omarchy_image_unit" ||
+  install -d -m 0755 "$nomarchy_image_systemd_dir/multi-user.target.wants" &&
+    install -m 0644 "$NOMARCHY_INSTALL/provisioning/$nomarchy_image_unit" "$nomarchy_image_systemd_dir/$nomarchy_image_unit" &&
+    ln -sfn "/etc/systemd/system/$nomarchy_image_unit" "$nomarchy_image_systemd_dir/multi-user.target.wants/$nomarchy_image_unit" ||
     return 1
 
-  echo "Image build for $omarchy_image_platform: deferred ${#steps[@]} hardware steps to first boot"
+  echo "Image build for $nomarchy_image_platform: deferred ${#steps[@]} hardware steps to first boot"
 }

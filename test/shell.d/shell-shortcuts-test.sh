@@ -6,14 +6,14 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
 require_command lua
 
-shortcuts="$ROOT/default/omarchy/shortcuts"
+shortcuts="$ROOT/default/nomarchy/shortcuts"
 
 # Load the helpers and every default binding against a stub hl, and print one
 # line per binding: "global <name>" for a global shortcut, "exec <command>" for
 # a command, then its description.
 list_bindings() {
-  HOME="$(mktemp -d)" OMARCHY_PATH="$ROOT" lua - <<'LUA'
-package.path = os.getenv("OMARCHY_PATH") .. "/?.lua;" .. package.path
+  HOME="$(mktemp -d)" NOMARCHY_PATH="$ROOT" lua - <<'LUA'
+package.path = os.getenv("NOMARCHY_PATH") .. "/?.lua;" .. package.path
 
 local function proxy()
   return setmetatable({}, {
@@ -53,8 +53,8 @@ require("default.hypr.helpers")
 
 o.bind("A", "listed menu", { menu = "theme" })
 o.bind("B", "unlisted menu", { menu = "setup.power" })
-o.bind("C", "listed panel", { panel = "omarchy.emojis" })
-o.bind("D", "unlisted panel", { panel = "omarchy.wifiqr" })
+o.bind("C", "listed panel", { panel = "nomarchy.emojis" })
+o.bind("D", "unlisted panel", { panel = "nomarchy.wifiqr" })
 o.bind("E", "listed audio", { audio = "raise" })
 o.bind("F", "unlisted audio", { audio = "+1" })
 o.bind("I", "listed brightness", { brightness = "raise" })
@@ -62,7 +62,7 @@ o.bind("G", "listed ipc", { ipc = "media.next" })
 o.bind("H", "unlisted ipc", { ipc = "media.sourceNext" })
 
 for _, file in ipairs({ "utilities", "clipboard", "media" }) do
-  dofile(os.getenv("OMARCHY_PATH") .. "/default/hypr/bindings/" .. file .. ".lua")
+  dofile(os.getenv("NOMARCHY_PATH") .. "/default/hypr/bindings/" .. file .. ".lua")
 end
 LUA
 }
@@ -75,23 +75,23 @@ expect_binding() {
   grep -Fxq "$expected" <<<"$bindings" || fail "$message: $(grep -F "$(cut -f3 <<<"$expected")" <<<"$bindings")"
 }
 
-expect_binding $'global\tomarchy:menu.theme\tlisted menu' "a listed menu route binds its global shortcut"
-expect_binding $'exec\tomarchy-menu toggle \'setup.power\'\tunlisted menu' "an unlisted menu route falls back to the command"
-expect_binding $'global\tomarchy:panel.omarchy.emojis\tlisted panel' "a listed panel binds its global shortcut"
-expect_binding $'exec\tomarchy-shell shell toggle \'omarchy.wifiqr\'\tunlisted panel' "an unlisted panel falls back to the command"
-expect_binding $'global\tomarchy:audio.raise\tlisted audio' "a listed volume key binds its global shortcut"
-expect_binding $'exec\tomarchy-audio-output-volume \'+1\'\tunlisted audio' "an unlisted volume step falls back to the script"
-expect_binding $'global\tomarchy:brightness.raise\tlisted brightness' "a listed brightness key binds its global shortcut"
-expect_binding $'global\tomarchy:ipc.media.next\tlisted ipc' "a listed IPC call binds its global shortcut"
-expect_binding $'exec\tomarchy-shell \'media\' \'sourceNext\'\tunlisted ipc' "an unlisted IPC call falls back to omarchy-shell"
+expect_binding $'global\tnomarchy:menu.theme\tlisted menu' "a listed menu route binds its global shortcut"
+expect_binding $'exec\tnomarchy-menu toggle \'setup.power\'\tunlisted menu' "an unlisted menu route falls back to the command"
+expect_binding $'global\tnomarchy:panel.nomarchy.emojis\tlisted panel' "a listed panel binds its global shortcut"
+expect_binding $'exec\tnomarchy-shell shell toggle \'nomarchy.wifiqr\'\tunlisted panel' "an unlisted panel falls back to the command"
+expect_binding $'global\tnomarchy:audio.raise\tlisted audio' "a listed volume key binds its global shortcut"
+expect_binding $'exec\tnomarchy-audio-output-volume \'+1\'\tunlisted audio' "an unlisted volume step falls back to the script"
+expect_binding $'global\tnomarchy:brightness.raise\tlisted brightness' "a listed brightness key binds its global shortcut"
+expect_binding $'global\tnomarchy:ipc.media.next\tlisted ipc' "a listed IPC call binds its global shortcut"
+expect_binding $'exec\tnomarchy-shell \'media\' \'sourceNext\'\tunlisted ipc' "an unlisted IPC call falls back to nomarchy-shell"
 pass "shell bindings use global shortcuts only for what the shell registers"
 
 # Every default binding that toggles a listed route or panel goes through its
 # shortcut, and none toggles one through a command any more.
-! grep -E $'^exec\t(omarchy-menu toggle|omarchy-shell shell toggle) ' <<<"$bindings" | grep -v $'\tunlisted ' ||
+! grep -E $'^exec\t(nomarchy-menu toggle|nomarchy-shell shell toggle) ' <<<"$bindings" | grep -v $'\tunlisted ' ||
   fail "default bindings toggle menus and panels through global shortcuts"
 # The helper quotes the fallback's arguments, so this matches the form it writes.
-! grep -E $'^exec\tomarchy-shell \'media\' ' <<<"$bindings" | grep -v $'\tunlisted ' ||
+! grep -E $'^exec\tnomarchy-shell \'media\' ' <<<"$bindings" | grep -v $'\tunlisted ' ||
   fail "default media keys reach the media service through global shortcuts"
 pass "default bindings reach menus, panels and the media service through global shortcuts"
 
@@ -109,13 +109,13 @@ pass "shortcuts lines name a kind and a target"
 run_node_test <<'JS'
 const fs = require('fs')
 const menu = requireFromRoot('shell/plugins/menu/MenuModel.js')
-const entries = menu.parseMenuJsonc(fs.readFileSync(path.join(root, 'default/omarchy/omarchy-menu.jsonc'), 'utf8'))
+const entries = menu.parseMenuJsonc(fs.readFileSync(path.join(root, 'default/nomarchy/nomarchy-menu.jsonc'), 'utf8'))
 const items = {}
 const order = []
 for (const entry of entries) { items[entry.id] = entry; order.push(entry.id) }
 items.root = items.root || { id: 'root' }
 
-const lines = fs.readFileSync(path.join(root, 'default/omarchy/shortcuts'), 'utf8').split('\n')
+const lines = fs.readFileSync(path.join(root, 'default/nomarchy/shortcuts'), 'utf8').split('\n')
 for (const line of lines) {
   const match = /^menu (\S+)$/.exec(line)
   if (!match) continue

@@ -3,7 +3,7 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "omarchy.menu"
+  moduleName: "nomarchy.menu"
 
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
@@ -13,11 +13,11 @@ BarWidget {
     anchors.fill: parent
     bar: root.bar
     text: "\ue900"
-    fontFamily: "omarchy"
+    fontFamily: "nomarchy"
     onPressed: function(button) {
       if (!root.bar) return
       if (button === Qt.RightButton) root.bar.run("xdg-terminal-exec")
-      else root.bar.run("omarchy-shell shell toggle omarchy.menu '{\"menu\":\"root\"}'")
+      else root.bar.run("nomarchy-shell shell toggle nomarchy.menu '{\"menu\":\"root\"}'")
     }
   }
 }
