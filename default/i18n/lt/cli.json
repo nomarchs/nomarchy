@@ -202,7 +202,6 @@
   "monitor.unsafeName": "Atmetamas nesaugus monitoriaus pavadinimas",
   "nordvpn.rebootNow": "Paleisti iš naujo dabar, kad būtų galima naudoti NordVPN?",
   "openclaw.deleteData": "Taip pat ištrinti ~/.openclaw (%1: pokalbiai, prisiminimai, prisijungimo duomenys, atsisiųsti įskiepiai ir pats OpenClaw)?",
-  "perplexity.deleteData": "Taip pat ištrinti jūsų Perplexity duomenis (%1: prisijungimai, nustatymai, slapta saugykla ir įrenginio tapatybė)?",
   "plugin.barSection": "Į kurią juostos sekciją įdėti %1?",
   "plugin.cloneTitle": "Klonuoti įskiepį",
   "plugin.confirmAdd": "Klonuoti ir pridėti šį įskiepį?",

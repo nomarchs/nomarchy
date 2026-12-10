@@ -200,7 +200,6 @@
   "monitor.unsafeName": "نام مانیتور نامطمئن رد شد",
   "nordvpn.rebootNow": "برای قابل‌استفاده‌شدن NordVPN هم‌اکنون راه‌اندازی مجدد شود؟",
   "openclaw.deleteData": "~/.openclaw هم حذف شود (%1: گفت‌وگوها، حافظه‌ها، اعتبارنامه‌ها، افزونه‌های بارگیری‌شده و خود OpenClaw)؟",
-  "perplexity.deleteData": "داده‌های Perplexity شما هم حذف شود (%1: اطلاعات ورود، تنظیمات، صندوق محرمانه و هویت دستگاه)؟",
   "plugin.barSection": "%1 در کدام بخش نوار قرار گیرد؟",
   "plugin.cloneTitle": "کپی‌کردن افزونه",
   "plugin.confirmAdd": "این افزونه کپی و افزوده شود؟",

@@ -5,7 +5,7 @@
 set -e
 
 echo "Installing RetroArch..."
-omarchy-pkg-add \
+omarchy-pkg-aur-add \
   retroarch \
   retroarch-assets-glui retroarch-assets-ozone retroarch-assets-xmb \
   libretro-beetle-pce libretro-beetle-pce-fast libretro-beetle-psx libretro-beetle-psx-hw libretro-beetle-supergrafx \

@@ -202,7 +202,6 @@
   "monitor.unsafeName": "Odmietnutie nebezpečného názvu monitora",
   "nordvpn.rebootNow": "Reštartovať teraz, aby sa dal NordVPN používať?",
   "openclaw.deleteData": "Odstrániť aj ~/.openclaw (%1: chaty, pamäte, prihlasovacie údaje, stiahnuté pluginy a samotný OpenClaw)?",
-  "perplexity.deleteData": "Odstrániť aj vaše údaje Perplexity (%1: prihlásenia, nastavenia, tajný trezor a identita zariadenia)?",
   "plugin.barSection": "Do ktorej sekcie panela umiestniť %1?",
   "plugin.cloneTitle": "Klonovať plugin",
   "plugin.confirmAdd": "Klonovať a pridať tento plugin?",

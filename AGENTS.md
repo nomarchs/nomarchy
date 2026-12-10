@@ -99,7 +99,8 @@ Use these instead of raw shell commands:
 
 - `omarchy-cmd-missing` / `omarchy-cmd-present` - check for commands
 - `omarchy-pkg-missing` / `omarchy-pkg-present` - check for packages (don't use these if you can just use `omarchy-pkg-add`/`omarchy-pkg-drop`)
-- `omarchy-pkg-add` - install packages from the configured pacman repos, Omarchy's included; use `omarchy-pkg-aur-add` for AUR packages
+- `omarchy-pkg-add` - install packages from the configured pacman repos, Omarchy's included
+- `omarchy-pkg-aur-add` - install packages through yay, which takes them from the configured repos first and builds from the AUR otherwise; use it when an on-demand installer (an Install menu entry, an `omarchy-install-*` command) adds a package that is not in Arch's official repos, so the package can move between `[nomarchy]` and the AUR without code changes
 - `omarchy-pkg-drop` - remove packages; use this instead of raw `pacman -R*`
 - `omarchy-notification-send` - send desktop notifications; do not call `notify-send` directly
 - `omarchy-hw-asus-rog` - detect ASUS ROG hardware (and similar `hw-*` commands)

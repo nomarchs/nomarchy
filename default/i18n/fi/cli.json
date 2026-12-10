@@ -200,7 +200,6 @@
   "monitor.unsafeName": "Turvaton näytön nimi hylätään",
   "nordvpn.rebootNow": "Käynnistetäänkö nyt uudelleen, jotta NordVPN toimii?",
   "openclaw.deleteData": "Poistetaanko myös ~/.openclaw (%1: keskustelut, muistit, tunnistetiedot, ladatut lisäosat ja itse OpenClaw)?",
-  "perplexity.deleteData": "Poistetaanko myös Perplexity-tietosi (%1: kirjautumiset, asetukset, salainen holvi ja laitteen identiteetti)?",
   "plugin.barSection": "Mihin palkin osioon %1 sijoitetaan?",
   "plugin.cloneTitle": "Kloonaa lisäosa",
   "plugin.confirmAdd": "Kloonataanko ja lisätäänkö tämä lisäosa?",

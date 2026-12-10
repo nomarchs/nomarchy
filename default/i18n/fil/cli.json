@@ -200,7 +200,6 @@
   "monitor.unsafeName": "Tinatanggihan ang hindi ligtas na pangalan ng monitor",
   "nordvpn.rebootNow": "I-reboot ngayon upang magamit ang NordVPN?",
   "openclaw.deleteData": "Burahin din ang ~/.openclaw (%1: mga chat, memorya, kredensyal, na-download na plugin, at ang OpenClaw mismo)?",
-  "perplexity.deleteData": "Burahin din ang iyong data ng Perplexity (%1: mga login, setting, secret vault, at pagkakakilanlan ng device)?",
   "plugin.barSection": "Saang seksyon ng bar ilagay ang %1?",
   "plugin.cloneTitle": "I-clone ang plugin",
   "plugin.confirmAdd": "I-clone at idagdag ang plugin na ito?",

@@ -206,7 +206,6 @@
   "monitor.unsafeName": "Ainm monatóra neamhshlán á dhiúltú",
   "nordvpn.rebootNow": "Atosaigh anois chun go mbeidh NordVPN inúsáidte?",
   "openclaw.deleteData": "Scrios ~/.openclaw freisin (%1: comhráite, cuimhní, dintiúir, forlíontáin íoslódáilte, agus OpenClaw féin)?",
-  "perplexity.deleteData": "Scrios do chuid sonraí Perplexity freisin (%1: logálacha isteach, socruithe, taisce rúin agus aitheantas gléis)?",
   "plugin.barSection": "I gcén chuid den bharra a chuirfear %1?",
   "plugin.cloneTitle": "Clónáil forlíontán",
   "plugin.confirmAdd": "Clónáil agus cuir leis an forlíontán seo?",

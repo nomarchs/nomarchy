@@ -198,7 +198,6 @@
   "monitor.unsafeName": "安全でないディスプレイ名を拒否しました",
   "nordvpn.rebootNow": "NordVPNを使用可能にするために今すぐ再起動しますか？",
   "openclaw.deleteData": "~/.openclaw（%1：チャット、メモリ、認証情報、ダウンロードしたプラグイン、OpenClaw自体）も削除しますか？",
-  "perplexity.deleteData": "Perplexityデータ（%1：ログイン情報、設定、秘密保管庫、デバイス識別情報）も削除しますか？",
   "plugin.barSection": "%1をどのバーセクションに配置しますか？",
   "plugin.cloneTitle": "プラグインを複製",
   "plugin.confirmAdd": "このプラグインを複製して追加しますか？",

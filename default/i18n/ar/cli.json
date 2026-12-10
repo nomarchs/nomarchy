@@ -208,7 +208,6 @@
   "monitor.unsafeName": "رفض اسم شاشة غير آمن",
   "nordvpn.rebootNow": "إعادة التشغيل الآن ليصبح NordVPN قابلًا للاستخدام؟",
   "openclaw.deleteData": "حذف ~/.openclaw أيضًا (%1: المحادثات، الذكريات، بيانات الاعتماد، الإضافات المنزّلة، وOpenClaw نفسه)؟",
-  "perplexity.deleteData": "حذف بيانات Perplexity أيضًا (%1: تسجيلات الدخول، الإعدادات، الخزينة السرية وهوية الجهاز)؟",
   "plugin.barSection": "في أي قسم من الشريط توضع %1؟",
   "plugin.cloneTitle": "استنساخ الإضافة",
   "plugin.confirmAdd": "استنساخ هذه الإضافة وإضافتها؟",

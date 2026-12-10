@@ -70,7 +70,7 @@ enable_hyprland_autostart() {
 }
 
 echo "Installing Sunshine..."
-omarchy-pkg-add sunshine
+omarchy-pkg-aur-add sunshine
 systemctl --user enable --now sunshine
 
 echo "Opening Sunshine firewall ports..."

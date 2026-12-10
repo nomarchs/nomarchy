@@ -200,7 +200,6 @@
   "monitor.unsafeName": "Xavfli monitor nomi rad etilmoqda",
   "nordvpn.rebootNow": "NordVPN ishlashi uchun hozir qayta yuklansinmi?",
   "openclaw.deleteData": "~/.openclaw ham o‘chirilsinmi (%1: chatlar, xotiralar, hisob ma’lumotlari, yuklab olingan plaginlar va OpenClaw ning o‘zi)?",
-  "perplexity.deleteData": "Perplexity ma’lumotlaringiz ham o‘chirilsinmi (%1: kirishlar, sozlamalar, maxfiy ombor va qurilma identifikatori)?",
   "plugin.barSection": "%1 qaysi panel bo‘limiga joylashtirilsin?",
   "plugin.cloneTitle": "Plaginni klonlash",
   "plugin.confirmAdd": "Ushbu plagin klonlanib, qo‘shilsinmi?",

@@ -198,7 +198,6 @@
   "monitor.unsafeName": "拒絕不安全的顯示器名稱",
   "nordvpn.rebootNow": "立即重新啟動以使用 NordVPN？",
   "openclaw.deleteData": "也要刪除 ~/.openclaw（%1：聊天、記憶、憑證、已下載的外掛，以及 OpenClaw 本身）？",
-  "perplexity.deleteData": "也要刪除你的 Perplexity 資料（%1：登入資訊、設定、機密保管庫和裝置身分）？",
   "plugin.barSection": "要將 %1 放在狀態列的哪個區段？",
   "plugin.cloneTitle": "複製外掛",
   "plugin.confirmAdd": "複製並新增此外掛？",

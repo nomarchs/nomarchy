@@ -746,9 +746,6 @@
   "install.ai.claude": {
     "label": "Claude Desktop"
   },
-  "install.ai.grok-bot": {
-    "label": "Grok Bot"
-  },
   "install.ai.hermes": {
     "label": "Hermes Desktop"
   },
@@ -760,9 +757,6 @@
   },
   "install.ai.openclaw": {
     "label": "OpenClaw"
-  },
-  "install.ai.perplexity": {
-    "label": "Perplexity"
   },
   "install.ai.t3-code": {
     "label": "T3 Code"
@@ -965,9 +959,6 @@
   "remove.dictation.voxtype": {
     "label": "Voxtype"
   },
-  "remove.ai.grok-bot": {
-    "label": "Grok Bot"
-  },
   "remove.ai.lm-studio": {
     "label": "LM Studio"
   },
@@ -976,9 +967,6 @@
   },
   "remove.ai.openclaw": {
     "label": "OpenClaw"
-  },
-  "remove.ai.perplexity": {
-    "label": "Perplexity"
   },
   "remove.ai.t3-code": {
     "label": "T3 Code"
@@ -1279,14 +1267,5 @@
   },
   "update.kernel": {
     "label": "النواة"
-  },
-  "install.ai.amp": {
-    "label": "Amp Desktop"
-  },
-  "remove.ai.amp": {
-    "label": "Amp Desktop"
-  },
-  "install.service.notion": {
-    "label": "Notion"
   }
 }

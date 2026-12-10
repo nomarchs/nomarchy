@@ -198,7 +198,6 @@
   "monitor.unsafeName": "Từ chối tên màn hình không an toàn",
   "nordvpn.rebootNow": "Khởi động lại ngay để dùng được NordVPN?",
   "openclaw.deleteData": "Xóa luôn ~/.openclaw (%1: cuộc trò chuyện, ký ức, thông tin đăng nhập, plugin đã tải và chính OpenClaw)?",
-  "perplexity.deleteData": "Xóa luôn dữ liệu Perplexity của bạn (%1: đăng nhập, cài đặt, kho bí mật và danh tính thiết bị)?",
   "plugin.barSection": "Đặt %1 ở phần nào trên thanh?",
   "plugin.cloneTitle": "Nhân bản plugin",
   "plugin.confirmAdd": "Nhân bản và thêm plugin này?",

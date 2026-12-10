@@ -202,7 +202,6 @@
   "monitor.unsafeName": "Atteikums nedrošam monitora nosaukumam",
   "nordvpn.rebootNow": "Pārstartēt tagad, lai varētu lietot NordVPN?",
   "openclaw.deleteData": "Dzēst arī ~/.openclaw (%1: sarakstes, atmiņas, akreditācijas dati, lejupielādētie spraudņi un pats OpenClaw)?",
-  "perplexity.deleteData": "Dzēst arī Perplexity datus (%1: pieteikšanās dati, iestatījumi, slepeno datu glabātuve un ierīces identitāte)?",
   "plugin.barSection": "Kurā joslas sadaļā ievietot %1?",
   "plugin.cloneTitle": "Klonēt spraudni",
   "plugin.confirmAdd": "Klonēt un pievienot šo spraudni?",

@@ -200,7 +200,6 @@
   "monitor.unsafeName": "Ohtlik kuvarinimi lükati tagasi",
   "nordvpn.rebootNow": "Taaskäivita kohe, et NordVPN oleks kasutatav?",
   "openclaw.deleteData": "Kustutada ka ~/.openclaw (%1: vestlused, mälud, sisselogimisandmed, allalaaditud pluginad ja OpenClaw ise)?",
-  "perplexity.deleteData": "Kustutada ka sinu Perplexity andmed (%1: sisselogimised, seaded, saladuste hoidla ja seadme identiteet)?",
   "plugin.barSection": "Millisesse riba jaotisse paigutada %1?",
   "plugin.cloneTitle": "Plugini kloonimine",
   "plugin.confirmAdd": "Kloonida ja lisada see plugin?",

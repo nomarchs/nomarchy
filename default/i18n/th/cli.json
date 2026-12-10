@@ -198,7 +198,6 @@
   "monitor.unsafeName": "ปฏิเสธชื่อจอที่ไม่ปลอดภัย",
   "nordvpn.rebootNow": "รีบูตตอนนี้เพื่อให้ใช้ NordVPN ได้หรือไม่?",
   "openclaw.deleteData": "ลบ ~/.openclaw ด้วยหรือไม่ (%1: แชท ความจำ ข้อมูลประจำตัว ปลั๊กอินที่ดาวน์โหลด และ OpenClaw เอง)?",
-  "perplexity.deleteData": "ลบข้อมูล Perplexity ของคุณด้วยหรือไม่ (%1: การเข้าสู่ระบบ การตั้งค่า คลังความลับ และตัวตนอุปกรณ์)?",
   "plugin.barSection": "วาง %1 ในส่วนไหนของแถบ?",
   "plugin.cloneTitle": "โคลนปลั๊กอิน",
   "plugin.confirmAdd": "โคลนและเพิ่มปลั๊กอินนี้หรือไม่?",

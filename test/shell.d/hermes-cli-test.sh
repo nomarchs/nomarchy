@@ -24,7 +24,7 @@ SH
 # Installing the package is the first thing the runtime setup does, so a mock
 # that fails there proves the installer would have installed without running
 # the rest of the setup, which hermes-desktop-install-test.sh covers.
-cat >"$mock_bin/omarchy-pkg-add" <<'SH'
+cat >"$mock_bin/omarchy-pkg-aur-add" <<'SH'
 #!/bin/bash
 printf '%s\n' "$*" >>"$OMARCHY_TEST_PKG_LOG"
 exit 1

@@ -18,9 +18,9 @@ cat >"$mock_bin/omarchy-pkg-present" <<'SH'
 SH
 # OMARCHY_TEST_PACKAGE_COMMAND makes the package bring an openclaw of its own,
 # the way the package before the seed did.
-cat >"$mock_bin/omarchy-pkg-add" <<'SH'
+cat >"$mock_bin/omarchy-pkg-aur-add" <<'SH'
 #!/bin/bash
-printf 'pkg-add %s\n' "$*" >>"$OMARCHY_TEST_ROOT/events"
+printf 'pkg-aur-add %s\n' "$*" >>"$OMARCHY_TEST_ROOT/events"
 touch "$OMARCHY_TEST_ROOT/package-installed"
 if [[ -n ${OMARCHY_TEST_PACKAGE_COMMAND:-} ]]; then
   printf '#!/bin/bash\n' >"$OMARCHY_TEST_ROOT/usr-bin/openclaw"
@@ -217,7 +217,7 @@ pass "every mode is named outright"
 new_home fresh
 run omarchy-install-openclaw-cli --check && fail "--check calls a machine without OpenClaw installed"
 run omarchy-install-openclaw-cli --now || fail "--now sets OpenClaw up" "$(cat "$test_tmp/output")"
-grep -Fxq "pkg-add openclaw" "$events" || fail "--now installs the package" "$(cat "$events")"
+grep -Fxq "pkg-aur-add openclaw" "$events" || fail "--now installs the package" "$(cat "$events")"
 grep -Fxq "install-cli --install-method npm --prefix $test_home/.openclaw --version $seed/openclaw.tgz --no-onboard" "$events" ||
   fail "--now seeds the runtime from the packaged release" "$(cat "$events")"
 [[ -L $command && $(readlink -- "$command") == "$runtime" ]] || fail "--now points the command on PATH at the runtime"
@@ -226,7 +226,7 @@ pass "--now seeds a self-updating OpenClaw from the packaged release"
 
 : >"$events"
 run omarchy-install-openclaw-cli --now || fail "--now accepts a finished install" "$(cat "$test_tmp/output")"
-! grep -q '^install-cli\|^pkg-add' "$events" || fail "a runtime that answers is never reseeded" "$(cat "$events")"
+! grep -q '^install-cli\|^pkg-aur-add' "$events" || fail "a runtime that answers is never reseeded" "$(cat "$events")"
 pass "a runtime that answers is never reseeded, whatever version its updates reached"
 
 rm -f "$command"
@@ -243,7 +243,7 @@ new_home old-package
 mv "$seed" "$seed.old"
 run omarchy-install-openclaw-cli --check && fail "--check calls OpenClaw missing before its package is installed"
 OMARCHY_TEST_PACKAGE_COMMAND=1 run omarchy-install-openclaw-cli --now || fail "--now installs a package that is still OpenClaw itself" "$(cat "$test_tmp/output")"
-grep -Fxq "pkg-add openclaw" "$events" || fail "--now installs the package that is still OpenClaw" "$(cat "$events")"
+grep -Fxq "pkg-aur-add openclaw" "$events" || fail "--now installs the package that is still OpenClaw" "$(cat "$events")"
 grep -q "runs from its package" "$test_tmp/output" || fail "--now says OpenClaw runs from its package for now" "$(cat "$test_tmp/output")"
 run omarchy-install-openclaw-cli --check || fail "--check takes a package that is still OpenClaw itself as installed"
 : >"$events"
