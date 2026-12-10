@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import "services"
+import qs.Commons
 
 ShellRoot {
   id: root
@@ -120,6 +121,7 @@ ShellRoot {
     scan += block("thirdparty", "/third/spoofed-auth", spoofedAuth)
     scan += block("thirdparty", "/third/shadow", manifest("nomarchy.first-widget", ["panel"], { panel: "Panel.qml" }))
     scan += block("thirdparty", "/third/reserved", manifest("nomarchy.reserved", ["panel"], { panel: "Panel.qml" }))
+    scan += block("thirdparty", "/third/omarchy-reserved", manifest("omarchy.reserved", ["panel"], { panel: "Panel.qml" }))
     scan += block("thirdparty", "/third/unsafe", manifest("third.unsafe", ["panel"], { panel: "../Panel.qml" }))
     scan += block("thirdparty", "/third/missing", { schemaVersion: 1, id: "third.missing", name: "missing", version: "1.0.0", kinds: ["panel"] })
     scan += block("thirdparty", "/third/bad-section", manifest("third.bad-section", ["bar-widget"], { barWidget: "Widget.qml" }, { defaultSection: "bottom" }))
@@ -162,6 +164,7 @@ ShellRoot {
     root.assertEqual(registry.entryPointUrl(registry.installedPlugins["third.widget"], "barWidget"), "file:///third/widget/Widget.qml", "entryPointUrl resolves bar widget paths")
 
     root.assertTrue(!has("nomarchy.reserved"), "third-party nomarchy namespace ids are rejected")
+    root.assertTrue(!has("omarchy.reserved"), "third-party omarchy namespace ids are rejected as reserved")
     root.assertTrue(!has("third.unsafe"), "unsafe entry points are rejected")
     root.assertTrue(!has("third.missing"), "incomplete manifests are rejected")
     root.assertTrue(!has("third.bad-section"), "invalid default bar widget sections are rejected")
@@ -588,8 +591,37 @@ ShellRoot {
     registry.setEnabled("third.widget", true)
     root.assertDeepEqual(root.config.bar.layout.left, [{ id: "third.widget" }], "a widget named as bar.id and already on the bar is not placed twice")
 
+    // Plugin ids written for Omarchy keep resolving to their Nomarchy plugin.
+    root.assertEqual(Util.canonicalPluginId("omarchy.bar"), "nomarchy.bar", "omarchy.* ids map to nomarchy.*")
+    root.assertEqual(Util.canonicalPluginId("nomarchy.bar"), "nomarchy.bar", "nomarchy.* ids are unchanged")
+    root.assertEqual(Util.canonicalPluginId("third.bar"), "third.bar", "other ids are unchanged")
+    root.assertEqual(Util.canonicalPluginId("omarchy"), "omarchy", "a bare omarchy word is unchanged")
+    root.assertEqual(Util.canonicalPluginId(undefined), "", "a missing id canonicalizes to the empty string")
+    root.config = { version: 1, bar: { id: "omarchy.bar", layout: { left: [], center: [], right: [] } }, plugins: [] }
+    root.assertTrue(registry.isEnabled("nomarchy.bar"), "shell.json naming omarchy.bar selects nomarchy.bar")
+    root.assertTrue(!registry.isEnabled("third.bar"), "an omarchy.bar selection does not enable other bars")
+    root.config = { version: 1, bar: { layout: { left: [], center: [], right: [] } }, plugins: [], disabledPlugins: ["omarchy.first-widget"] }
+    root.assertTrue(!registry.isEnabled("nomarchy.first-widget"), "disabledPlugins naming omarchy.first-widget disables nomarchy.first-widget")
+
+    var played = []
+    var mediaService = serviceApiComponent.createObject(null, {
+      ownerPluginId: "third.widget",
+      serviceId: "omarchy.media",
+      _runAction: function(action) { played.push(action) },
+      _playerKey: function() { return "key" }
+    })
+    mediaService.runAction("play-pause", false, "")
+    root.assertDeepEqual(played, ["play-pause"], "a service requested as omarchy.media reaches the media plugin")
+    root.assertEqual(mediaService.playerKey(null), "key", "omarchy.media services answer player lookups")
+    mediaService.destroy()
+
     root.assertTrue(changeCount > 0, "registry emits change notifications")
     writeResult()
+  }
+
+  Component {
+    id: serviceApiComponent
+    PluginFirstPartyServiceApi { }
   }
 
   PluginRegistry {

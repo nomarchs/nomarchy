@@ -477,7 +477,7 @@ ShellRoot {
   }
 
   function pluginFirstPartyServiceFor(cacheKey, pluginId, requestedId) {
-    var id = String(requestedId || "")
+    var id = Util.canonicalPluginId(String(requestedId || ""))
     var allowed = ["nomarchy.idle", "nomarchy.media", "nomarchy.nightlight", "nomarchy.notifications", "nomarchy.remote-session"]
     if (allowed.indexOf(id) === -1) return null
     var proxyKey = cacheKey + "::" + id
@@ -642,7 +642,7 @@ ShellRoot {
       _firstPartyServiceLookup: function(requestedId) {
         if (allowOwnService && shell.pluginOwnsTarget(key, requestedId))
           return shell.pluginServiceFor(key, requestedId)
-        return hasCurrentBarCapabilities() ? (firstPartyServices[requestedId] || null) : null
+        return hasCurrentBarCapabilities() ? (firstPartyServices[Util.canonicalPluginId(requestedId)] || null) : null
       },
       _barEntryShellLookup: function(ownerId, moduleName) {
         return hasCurrentBarCapabilities()

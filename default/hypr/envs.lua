@@ -26,6 +26,8 @@ hl.env("XCOMPOSEFILE", paths.home .. "/.XCompose")
 
 -- hyprctl setenv doesn't reach keybind dispatcher env; use hl.env.
 hl.env("NOMARCHY_PATH", paths.nomarchy_path)
+-- Needed by programs written for Omarchy (owe, omazed, ...) that read OMARCHY_PATH.
+hl.env("OMARCHY_PATH", paths.nomarchy_path)
 
 local bin_dir = paths.nomarchy_path .. "/bin"
 local kept = {}

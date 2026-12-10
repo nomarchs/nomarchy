@@ -190,6 +190,16 @@ grep -Fxq "cool" "$theme_calls" || fail "nomarchy-theme-install applies the them
 
 pass "an ordinary theme URL still clones and applies"
 
+# Community themes made for Omarchy are named omarchy-<name>-theme; they install
+# under the same name as a nomarchy-<name>-theme repo would.
+for url in "https://github.com/example/omarchy-foo-theme.git" "https://github.com/example/nomarchy-foo-theme.git" "git@example.com:omarchy-foo-theme.git"; do
+  install_theme "$url" || fail "nomarchy-theme-install clones '$url'"
+  grep -Fq "/themes/foo" "$git_calls" || fail "nomarchy-theme-install names '$url' theme foo" "$(cat "$git_calls")"
+  grep -Fxq "foo" "$theme_calls" || fail "nomarchy-theme-install applies foo for '$url'" "$(cat "$theme_calls")"
+done
+
+pass "omarchy-<name>-theme and nomarchy-<name>-theme repos both install as <name>"
+
 # nomarchy-theme-remove joins its argument into the path it deletes.
 remove_theme() {
   : >"$theme_calls"

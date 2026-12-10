@@ -1,0 +1,3 @@
+#!/bin/bash
+# Bridge for programs written for Omarchy: needed by omazed and owe, which run and install theme hooks through it.
+exec nomarchy-hook "$@"

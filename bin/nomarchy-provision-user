@@ -61,6 +61,16 @@ if nomarchy-done check finalize-user && (( force == 0 )); then
   exit 0
 fi
 
+# Needed by omazed, omasnap, monologue, hype, owe, aether, voxtype-bin and
+# omarchy-emacs, which read ~/.local/state/omarchy/current/... and
+# ~/.config/omarchy/.... The links are relative so they survive a moved home,
+# and are only made when nothing sits at the Omarchy path yet.
+mkdir -p "$HOME/.config/nomarchy"
+for omarchy_link in "$HOME/.config/omarchy" "$HOME/.local/state/omarchy"; do
+  [[ -e $omarchy_link || -L $omarchy_link ]] || ln -s nomarchy "$omarchy_link"
+done
+unset omarchy_link
+
 export NOMARCHY_PATH="${NOMARCHY_PATH:-/usr/share/nomarchy}"
 export NOMARCHY_INSTALL="${NOMARCHY_INSTALL:-$NOMARCHY_PATH/install}"
 export NOMARCHY_SETUP_CONTEXT="${NOMARCHY_SETUP_CONTEXT:-runtime}"

@@ -146,7 +146,7 @@ QtObject {
   //     silently make `nomarchy launch bar-settings` a no-op. Turning one off
   //     is therefore recorded the other way round, in `disabledPlugins[]`.
   function isEnabled(id) {
-    var key = String(id)
+    var key = Util.canonicalPluginId(String(id))
     var manifest = installedPlugins[key]
     var config = shellConfigProvider ? shellConfigProvider() : null
     if (manifest) {
@@ -165,7 +165,9 @@ QtObject {
 
   function isDisabled(config, id) {
     return Util.isPlainObject(config) && Array.isArray(config.disabledPlugins)
-      && config.disabledPlugins.indexOf(Util.canonicalWidgetId(String(id))) !== -1
+      && config.disabledPlugins.some(function(entry) {
+        return Util.canonicalPluginId(String(entry)) === Util.canonicalPluginId(String(id))
+      })
   }
 
   function resolveEnabledId(id) {
@@ -657,9 +659,11 @@ QtObject {
     for (var fk in firstParty) merged[fk] = firstParty[fk]
     // Third-party plugins never shadow first-party ids. The whole
     // `nomarchy.*` namespace is reserved for built-ins, including bar widgets
-    // registered outside the manifest-based plugin registry.
+    // registered outside the manifest-based plugin registry. The Omarchy
+    // spelling `omarchy.*` is an alias of it and reserved the same way.
     for (var tk in thirdParty) {
-      if (firstParty[tk] || String(tk).indexOf("nomarchy.") === 0) {
+      if (firstParty[tk] || String(tk).indexOf("nomarchy.") === 0
+          || String(tk).indexOf("omarchy.") === 0) {
         console.warn("PluginRegistry: plugin " + tk
           + " rejected: id is reserved for first-party Nomarchy plugins")
         continue

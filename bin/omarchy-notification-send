@@ -1,0 +1,3 @@
+#!/bin/bash
+# Bridge for programs written for Omarchy: needed by omasnap, which posts its notifications through it.
+exec nomarchy-notification-send "$@"

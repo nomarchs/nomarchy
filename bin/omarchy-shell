@@ -1,0 +1,3 @@
+#!/bin/bash
+# Bridge for programs written for Omarchy: needed by owe and superwhisper-bin, which call it to enable plugins.
+exec nomarchy-shell "$@"

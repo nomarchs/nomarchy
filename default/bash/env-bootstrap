@@ -14,6 +14,10 @@ else
   NOMARCHY_PATH=/usr/share/nomarchy
 fi
 export NOMARCHY_PATH
+# Needed by owe (owed.service starts $OMARCHY_PATH/bin/...) and the other
+# programs written for Omarchy (omazed, omasnap, monologue, hype, aether,
+# voxtype-bin, omarchy-emacs), which still read OMARCHY_PATH.
+export OMARCHY_PATH="$NOMARCHY_PATH"
 
 # Only prepend in dev-link mode. On a production install, the binaries are
 # already on PATH as /usr/bin/nomarchy-* via the nomarchy package — prepending

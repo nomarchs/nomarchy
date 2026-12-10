@@ -1,0 +1,3 @@
+#!/bin/bash
+# Bridge for programs written for Omarchy: needed by omazed and aether, which detect Omarchy through it.
+exec nomarchy-version "$@"

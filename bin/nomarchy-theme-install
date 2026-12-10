@@ -29,7 +29,9 @@ THEMES_DIR="$HOME/.config/nomarchy/themes"
 # user's home, and leaving its prefix on names the theme after the whole URL.
 REPO_PATH="$REPO_URL"
 [[ $REPO_PATH != *"://"* && $REPO_PATH == *:* && ${REPO_PATH%%:*} != */* ]] && REPO_PATH="${REPO_PATH#*:}"
-THEME_NAME=$(basename -- "$REPO_PATH" .git | sed -E 's/^nomarchy-//; s/-theme$//' | tr '[:upper:]' '[:lower:]')
+# Community themes made for Omarchy are named omarchy-<name>-theme (needed by
+# those repos); they install under the same name as nomarchy-<name>-theme.
+THEME_NAME=$(basename -- "$REPO_PATH" .git | sed -E 's/^n?omarchy-//; s/-theme$//' | tr '[:upper:]' '[:lower:]')
 THEME_PATH="$THEMES_DIR/$THEME_NAME"
 
 # The name comes from the URL, is joined into a path that is about to be

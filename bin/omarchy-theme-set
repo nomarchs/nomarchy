@@ -1,0 +1,3 @@
+#!/bin/bash
+# Bridge for programs written for Omarchy: needed by omarchy-emacs, which applies themes through it.
+exec nomarchy-theme-set "$@"

@@ -82,8 +82,16 @@ QtObject {
     return value !== null && typeof value === "object" && !Array.isArray(value)
   }
 
+  // Plugin ids written for Omarchy ("omarchy.bar" in a shell.json or in a
+  // third-party plugin) name the Nomarchy plugin of the same suffix. Anything
+  // else, including a bare "omarchy", is left alone.
+  function canonicalPluginId(id) {
+    var value = String(id || "")
+    return value.indexOf("omarchy.") === 0 ? "n" + value : value
+  }
+
   function canonicalWidgetId(id) {
-    return String(id || "")
+    return canonicalPluginId(id)
   }
 
   // Best-effort base64 decode. Returns "" on parse failure rather than

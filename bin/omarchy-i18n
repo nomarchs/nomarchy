@@ -1,0 +1,3 @@
+#!/bin/bash
+# Bridge for programs written for Omarchy: needed by omasnap, which looks up its strings through it.
+exec nomarchy-i18n "$@"

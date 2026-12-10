@@ -1,0 +1,3 @@
+#!/bin/bash
+# Bridge for programs written for Omarchy: needed by owe, whose `owe set` calls it.
+exec nomarchy-theme-bg-next "$@"
