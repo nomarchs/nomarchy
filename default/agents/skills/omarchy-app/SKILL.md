@@ -173,7 +173,7 @@ files committed.
   current theme, and with made-up content: never the user's name, signature,
   files, or other personal data.
 - To ship: tag `v<version>` and make a GitHub release, then add the package to
-  `omacom/omarchy-pkgs` under `pkgbuilds/<name>/` building from the release
+  `nomarchs/nomarchy-pkgs` under `pkgbuilds/<name>/` building from the release
   tarball, with `.omarchy/package.json` set to `"source": "local"`,
   `"auto_merge": true`, and an `upstream.watch` on the GitHub repo so later
   releases sync on their own. Only once that package is published can
