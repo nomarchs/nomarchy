@@ -64,7 +64,7 @@ default_kernel() {
 }
 
 # The kernel goes first and the rest of the effective order follows, so
-# preferences like linux-t2 still rank what is left. Earlier assignments in the
+# the default order still ranks what is left. Earlier assignments in the
 # central config go, since the last one read would win. Chained, so a failure
 # reaches apply_kernel's rollback.
 write_boot_order() {
