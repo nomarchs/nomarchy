@@ -3,7 +3,6 @@ Operation = Install
 Operation = Upgrade
 Type = Package
 Target = omarchy-settings
-Target = omarchy-settings-dev
 
 [Action]
 Description = Reloading Hyprland after Omarchy settings update...

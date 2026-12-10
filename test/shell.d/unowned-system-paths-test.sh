@@ -47,10 +47,6 @@ allowed = {
   "/usr/lib/chromium/initial_preferences",
 }
 
-# One-time 3.x upgrade. It runs before this rule existed and cannot be made to
-# retroactively matter for machines that already ran it.
-skip_scripts = {"bin/omarchy-upgrade-to-quattro"}
-
 pkgs_root = Path(sys.argv[2])
 packaged = "\n".join(p.read_text() for p in pkgs_root.glob("*/PKGBUILD"))
 
@@ -77,8 +73,6 @@ for base in ("bin", "install", "migrations"):
     if not path.is_file():
       continue
     rel = str(path.relative_to(root))
-    if rel in skip_scripts:
-      continue
     # Join continuations first, so a command split across lines is judged whole
     # rather than as a source path on one line and a destination on the next.
     joined, buf, start = [], "", 1

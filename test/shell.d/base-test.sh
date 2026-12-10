@@ -424,7 +424,7 @@ scratch_shell_cleanup() {
   return 0
 }
 
-# Finds the pkgbuilds/ directory of the omarchy-pkgs checkout, which some tests
+# Finds the pkgbuilds/ directory of the nomarchy-pkgs checkout, which some tests
 # hold Omarchy's scripts against, and sets OMARCHY_PKGS_ROOT to it. The checkout
 # lives in its own repository, wherever this machine keeps it.
 #
@@ -441,6 +441,7 @@ find_omarchy_pkgs() {
     candidates=("$OMARCHY_PKGS_PATH/pkgbuilds" "$OMARCHY_PKGS_PATH")
   else
     candidates=(
+      "$ROOT/../nomarchy-pkgs/pkgbuilds"
       "$ROOT/../omarchy-pkgs/pkgbuilds"
       "$ROOT/../omarchy/omarchy-pkgs/pkgbuilds"
       "$ROOT/../../omarchy-pkgs/pkgbuilds"
