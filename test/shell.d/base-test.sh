@@ -50,7 +50,7 @@ fail() {
   exit 1
 }
 
-# The IPC socket a shell running an NOMARCHY_PATH's config on this display
+# The IPC socket a shell running a NOMARCHY_PATH's config on this display
 # serves, derived as nomarchy-shell derives it. A test that starts the real
 # shell removes it afterwards: killing the shell leaves the file behind.
 shell_ipc_socket() {
@@ -442,12 +442,8 @@ find_nomarchy_pkgs() {
   else
     candidates=(
       "$ROOT/../nomarchy-pkgs/pkgbuilds"
-      "$ROOT/../nomarchy-pkgs/pkgbuilds"
       "$ROOT/../nomarchy/nomarchy-pkgs/pkgbuilds"
       "$ROOT/../../nomarchy-pkgs/pkgbuilds"
-      "$ROOT/../omacom/omarchy-pkgs/pkgbuilds"
-      "$ROOT/../../omacom/omarchy-pkgs/pkgbuilds"
-      "$HOME/Work/omacom/omarchy-pkgs/pkgbuilds"
     )
   fi
 
