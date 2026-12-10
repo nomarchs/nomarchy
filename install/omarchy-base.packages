@@ -27,6 +27,7 @@ docker-compose
 dosfstools
 dotnet-runtime
 evince
+ex-vi-compat
 exfatprogs
 expac
 eza
@@ -149,7 +150,6 @@ ufw-docker
 unzip
 usage
 uwsm
-vi
 whois
 wireless-regdb
 wireplumber
