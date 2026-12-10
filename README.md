@@ -1,8 +1,45 @@
 # Nomarchy
 
-Nomarchy is a beautiful, fun & agentic Linux distribution by DHH.
+Nomarchy is a Linux desktop built on [Arch Linux](https://archlinux.org/), the
+tiling window manager [Hyprland](https://hypr.land/) and the desktop
+construction kit [Quickshell](https://quickshell.org/).
 
-Read more at [omarchy.org](https://omarchy.org).
+Nomarchy is a fork of [Omarchy](https://omarchy.org), the project by DHH
+(David Heinemeier Hansson), developed at
+[omacom/omarchy](https://github.com/omacom/omarchy). It started from a snapshot
+of Omarchy; [UPSTREAM.md](UPSTREAM.md) names the exact release and commit, and
+[CREDITS.md](CREDITS.md) lists the third-party works included here. Nomarchy is
+maintained separately at [nomarchs/nomarchy](https://github.com/nomarchs/nomarchy)
+and is not affiliated with the Omarchy project.
+
+## How Nomarchy differs from Omarchy
+
+- **Own package repository.** Nomarchy's packages come from the signed
+  `[nomarchy]` repository on `pkgs1.nomarchy.dev` and `pkgs2.nomarchy.dev`,
+  built from [nomarchs/nomarchy-pkgs](https://github.com/nomarchs/nomarchy-pkgs).
+  Everything else comes straight from Arch Linux's mirrors.
+- **Own ISO.** Install images are published on
+  [iso.nomarchy.dev](https://iso.nomarchy.dev/) and
+  [iso2.nomarchy.dev](https://iso2.nomarchy.dev/), built from
+  [nomarchs/nomarchy-iso](https://github.com/nomarchs/nomarchy-iso).
+- **One release channel.** There is a single stable release line. The dev
+  channel only points an install at a git checkout of this repository.
+- **x86_64 only.**
+- **Arch's stock kernel.** Nomarchy boots Arch's `linux` package, not a custom
+  kernel.
+- **No log upload.** Diagnostics stay on your machine.
+- **Support on GitHub.** Report bugs in
+  [Issues](https://github.com/nomarchs/nomarchy/issues) and ask questions in
+  [Discussions](https://github.com/nomarchs/nomarchy/discussions). Please don't
+  take Nomarchy problems to the Omarchy project.
+- **English-only manual.** The desktop itself is translated into 50
+  languages; the manual is in English.
+
+## Installing
+
+Download the ISO from [iso.nomarchy.dev](https://iso.nomarchy.dev/), put it on
+a USB stick and boot from it. [Getting Started](manual/02-getting-started.md)
+walks through the install.
 
 ## The Nomarchy Manual
 
@@ -72,6 +109,9 @@ The manual lives in [`manual/`](manual/), which is its authoritative source.
 - [Dual Boot Install](manual/50-dual-boot-install.md)
 - [Unattended Installs](manual/51-unattended-installs.md)
 
+The manual is based on the Omarchy manual by DHH.
+
 ## License
 
-Nomarchy is released under the [MIT License](https://opensource.org/licenses/MIT).
+Nomarchy is released under the [MIT License](LICENSE). The Omarchy copyright
+notice is kept there alongside Nomarchy's.
