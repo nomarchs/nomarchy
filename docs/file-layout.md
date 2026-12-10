@@ -18,9 +18,8 @@ separate `omarchy-pkgs` repository, under `pkgbuilds/`):
   plymouth theme, sddm theme, branding, plus the limine/snapper configs
   (mkinitcpio hooks, limine-entry-tool drop-ins, snapper template, the
   `default/limine/` and `default/snapper/` trees, and the boot/snapshot
-  story end-to-end). Also ships the three debug binaries
-  (`omarchy-debug`, `omarchy-debug-idle`, `omarchy-upload-log`) needed by
-  the live ISO env.
+  story end-to-end). Also ships the two debug binaries
+  (`omarchy-debug`, `omarchy-debug-idle`) needed by the live ISO env.
 
 Two other packages live in `nomarchy-pkgs` but stand alone:
 `nomarchy-keyring` (GPG keys for pacman) and `omarchy-nvim` (the Neovim
@@ -74,8 +73,7 @@ omarchy/                            built into          installed at
 bin/omarchy-*                  ──►  omarchy             /usr/bin/omarchy-*
                                                         (and symlinks in /usr/share/omarchy/bin/)
 bin/omarchy-debug,
-bin/omarchy-debug-idle,
-bin/omarchy-upload-log         ──►  omarchy-settings    /usr/bin/  (needed before omarchy is installed)
+bin/omarchy-debug-idle         ──►  omarchy-settings    /usr/bin/  (needed before omarchy is installed)
 
 default/libalpm/hooks/*.hook
                                 ──►  omarchy             /usr/share/libalpm/hooks/*.hook
