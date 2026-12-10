@@ -92,7 +92,9 @@ fi
 
 # A workspace starting to float sets up its titlebars as the mode applies. The
 # titlebar plugin itself is only loaded while the config loads, so the first
-# floating workspace of a session still needs a reload to bring it in.
-if (( APPLIED )) && [[ $NEW_MODE == "floating" ]] && ! hyprctl plugin list -j 2>/dev/null | jq -e 'any(.[]?; .name == "hyprbars")' >/dev/null 2>&1; then
+# floating workspace of a session still needs a reload to bring it in. The
+# plugin is optional: without it there is nothing to load, so no reload.
+if (( APPLIED )) && [[ $NEW_MODE == "floating" ]] && [[ -f /usr/lib/omarchy-hyprland-titlebars/titlebars.so ]] &&
+  ! hyprctl plugin list -j 2>/dev/null | jq -e 'any(.[]?; .name == "hyprbars")' >/dev/null 2>&1; then
   omarchy-restart-hyprctl
 fi

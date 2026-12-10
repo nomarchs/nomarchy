@@ -443,7 +443,8 @@ local function theme_colors()
   }
 end
 
--- Titlebars come from omarchy-hyprland-titlebars, loaded once something floats.
+-- Titlebars come from the optional omarchy-hyprland-titlebars, loaded once
+-- something floats. Without it, floating workspaces work without titlebars.
 -- The plugin reloads the config once it is in, which is the pass that finds its
 -- options here. Its options reset on every load, so it draws nothing until enabled.
 local function titlebars_installed()
