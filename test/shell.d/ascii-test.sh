@@ -11,7 +11,8 @@ columns() {
 }
 
 # The wordmark FIGlet itself draws for this font, so a change to the embedded
-# font or to the kerning shows up here rather than in someone's terminal.
+# font or to the kerning shows up here rather than in someone's terminal. The
+# reference is FIGlet's rendering of "Omarchy", so the input stays that word.
 expected=$(
   cat <<'WORDMARK'
  ▄██████▄    ▄▄▄▄███▄▄▄▄      ▄████████    ▄████████  ▄████████    ▄█    █▄    ▄██   ▄
@@ -26,7 +27,7 @@ expected=$(
 WORDMARK
 )
 
-output=$(nomarchy-ascii Nomarchy)
+output=$(nomarchy-ascii Omarchy)
 [[ $output == "$expected" ]] || fail "the wordmark matches the reference rendering" "expected:
 $expected
 actual:
@@ -58,25 +59,25 @@ actual:
 $output"
 pass "a leading M keeps the blanks figlet.js gives it"
 
-output=$(printf 'Nomarchy' | nomarchy-ascii)
+output=$(printf 'Omarchy' | nomarchy-ascii)
 [[ $output == "$expected" ]] || fail "text can arrive on stdin"
 pass "text can arrive on stdin"
 
 # The route is the way a user reaches this, and it dispatches on whether the
 # metadata says an argument is required -- so a piped run has to be exercised
 # through `nomarchy` itself, not just through the binary.
-output=$(printf 'Nomarchy' | nomarchy ascii)
+output=$(printf 'Omarchy' | nomarchy ascii)
 [[ $output == "$expected" ]] || fail "piped text renders through the nomarchy route" "got:
 $output"
 pass "piped text renders through the nomarchy route"
 
 # The block characters are three bytes each, so the column arithmetic has to
 # count columns rather than bytes wherever the locale lands.
-output=$(LC_ALL=C nomarchy-ascii Nomarchy)
+output=$(LC_ALL=C nomarchy-ascii Omarchy)
 [[ $output == "$expected" ]] || fail "a byte-only locale draws the same wordmark"
 pass "a byte-only locale draws the same wordmark"
 
-blanks=$(nomarchy-ascii Nomarchy | grep -c ' $' || true)
+blanks=$(nomarchy-ascii Omarchy | grep -c ' $' || true)
 [[ $blanks == "0" ]] || fail "no line is padded with trailing blanks" "$blanks lines end in a blank"
 pass "no line is padded with trailing blanks"
 
@@ -108,13 +109,13 @@ pass "a backslash in the text is not an escape"
 # Delta Corps Priest 1 carries letters and spaces only. Dropping the rest in
 # silence would leave a version number looking like a bug in the renderer.
 status=0
-warning=$(nomarchy-ascii "Nomarchy 4.0" 2>&1 >/dev/null) || status=$?
+warning=$(nomarchy-ascii "Omarchy 4.0" 2>&1 >/dev/null) || status=$?
 (( status == 0 )) || fail "text with unusable characters still draws" "exited $status"
 [[ $warning == *"Skipped"* && $warning == *"4"* && $warning == *"."* && $warning == *"0"* ]] ||
   fail "skipped characters are named on stderr" "got: $warning"
 pass "skipped characters are named on stderr"
 
-output=$(nomarchy-ascii "Nomarchy 4.0" 2>/dev/null)
+output=$(nomarchy-ascii "Omarchy 4.0" 2>/dev/null)
 [[ $output == "$expected" ]] || fail "the drawable characters still render"
 pass "the drawable characters still render"
 
