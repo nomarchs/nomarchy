@@ -53,7 +53,7 @@ SH
 chmod +x "$stub_bin"/*
 export LEAF_CALLS="$test_tmp/leaf-calls" REBUILDS="$test_tmp/rebuilds"
 
-fake_platform "$test_tmp/hw" aarch64-apple
+fake_platform "$test_tmp/hw" x86
 base_path="$test_tmp/hw/bin:$stub_bin:$ROOT/bin:/usr/local/bin:/usr/bin:/bin"
 
 # An Omarchy tree whose hardware setup is three leaves that log their runs.
@@ -92,7 +92,7 @@ new_root() {
 }
 
 write_manifest() {
-  local root=$1 body=${2:-$'format=1\nplatform=aarch64-apple\n'}
+  local root=$1 body=${2:-$'format=1\nplatform=x86\n'}
   mkdir -p "$root/var/lib/omarchy/image"
   chmod 0755 "$root/var/lib/omarchy/image"
   printf '%s' "$body" >"$root/var/lib/omarchy/image/target"
@@ -107,7 +107,7 @@ build() {
 
 first_boot() {
   local root=$1
-  OMARCHY_IMAGE_ROOT="$root" OMARCHY_PATH="$fixture" OMARCHY_PROC_ROOT="$test_tmp/hw/proc" \
+  OMARCHY_IMAGE_ROOT="$root" OMARCHY_PATH="$fixture" \
     PATH="$base_path" "$ROOT/bin/omarchy-provision-hardware"
 }
 
@@ -133,7 +133,7 @@ $expected
 queued:
 $(queue_of "$root")"
 [[ ! -e $LEAF_CALLS ]] || fail "an image build runs no hardware leaf" "$(cat "$LEAF_CALLS")"
-[[ $output == *"Image build for aarch64-apple: deferred $(wc -l <<<"$expected") hardware steps to first boot"* ]] ||
+[[ $output == *"Image build for x86: deferred $(wc -l <<<"$expected") hardware steps to first boot"* ]] ||
   fail "an image build reports what it deferred" "$output"
 pass "an image build queues every hardware leaf in order and runs none of them"
 
@@ -199,15 +199,15 @@ check_refused() {
 }
 
 root=$(new_root format)
-write_manifest "$root" $'format=2\nplatform=aarch64-apple\n'
+write_manifest "$root" $'format=2\nplatform=x86\n'
 check_refused "a manifest of an unknown format" "$root"
 
 root=$(new_root platform)
-write_manifest "$root" $'format=1\nplatform=apple\n'
+write_manifest "$root" $'format=1\nplatform=aarch64\n'
 check_refused "a manifest naming an unknown platform" "$root"
 
 root=$(new_root malformed)
-write_manifest "$root" $'format=1\napple-silicon\n'
+write_manifest "$root" $'format=1\nx86\n'
 check_refused "a malformed manifest" "$root"
 
 root=$(new_root writable)
@@ -238,7 +238,7 @@ build "$root" >/dev/null || fail "the fixture image builds"
 output=$(first_boot "$root") || fail "the first boot finishes the deferred hardware setup" "$output"
 [[ $(cat "$RUNS") == $'a user= path='"$fixture"$'\nb\nc' ]] ||
   fail "the first boot runs each deferred leaf once, in order, with no install user" "$(cat "$RUNS")"
-[[ $output == *"First boot of an image built for aarch64-apple, on aarch64-apple hardware"* ]] ||
+[[ $output == *"First boot of an image built for x86, on x86 hardware"* ]] ||
   fail "the first boot reports the image target and the live platform" "$output"
 [[ ! -e $root/var/lib/omarchy/image/target && -f $root/var/lib/omarchy/image/target.booted ]] ||
   fail "the first boot retires the build manifest"
@@ -257,21 +257,6 @@ output=$(first_boot "$root") || fail "running the first-boot hardware setup agai
 [[ -z $output && ! -e $RUNS && ! -e $REBUILDS ]] ||
   fail "running the first-boot hardware setup again does nothing" "$output"
 pass "running the first-boot hardware setup again does nothing"
-
-# The live platform is asked once the manifest is retired, so it is the
-# hardware's even where the detector cannot tell a booted root (this fixture
-# runs no systemd): an Apple Silicon image booted in a VM reports plain aarch64.
-fake_platform "$test_tmp/vm" aarch64
-reset_logs
-root=$(new_root vm)
-write_manifest "$root"
-build "$root" >/dev/null || fail "the fixture image builds for a VM boot"
-output=$(OMARCHY_IMAGE_ROOT="$root" OMARCHY_PATH="$fixture" OMARCHY_PROC_ROOT="$test_tmp/vm/proc" \
-  PATH="$test_tmp/vm/bin:$stub_bin:$ROOT/bin:/usr/local/bin:/usr/bin:/bin" "$ROOT/bin/omarchy-provision-hardware") ||
-  fail "the first boot on other hardware finishes" "$output"
-[[ $output == *"First boot of an image built for aarch64-apple, on aarch64 hardware"* ]] ||
-  fail "the first boot reports the hardware it runs on, not the image target" "$output"
-pass "the first boot reports the hardware it runs on, not the image target"
 
 # A failed step stays queued with everything after it; the next boot resumes there.
 reset_logs
@@ -357,122 +342,6 @@ first_boot "$root" >/dev/null || fail "a step that changes module options finish
   fail "a step that only changed module options gets the rebuild" "$(cat "$REBUILDS" 2>/dev/null)"
 rm -f "$fixture/install/hardware/modprobe.sh"
 pass "a step that only changed module options gets the rebuild"
-
-# --- The pacman keyring -------------------------------------------------------
-
-# Install finalization makes the pacman keyring on plain aarch64.
-# An image build asks for it instead, so every machine flashed from the image
-# makes its own master key on its first boot, before any step installs a package.
-keyring_bin="$test_tmp/keyring-bin"
-mkdir -p "$keyring_bin" "$fixture/install/post-install"
-# Finalization's repositories are pacman-templates-test.sh's; here they land in
-# the root under test, never the host's /etc.
-cp "$ROOT/install/post-install/pacman.sh" "$fixture/install/post-install/pacman.sh"
-cp "$ROOT/install/helpers/pacman.sh" "$fixture/install/helpers/pacman.sh"
-target_etc='etc="${2:-/}/etc"'
-grep -Fqx "  $target_etc" "$ROOT/bin/omarchy-apply-pacman" || fail "omarchy-apply-pacman still names its target etc"
-sed "s|^  $target_etc\$|  etc=\"\${2:-\$OMARCHY_IMAGE_ROOT}/etc\"|" "$ROOT/bin/omarchy-apply-pacman" >"$fixture/bin/omarchy-apply-pacman"
-chmod +x "$fixture/bin/omarchy-apply-pacman"
-mkdir -p "$fixture/default"
-cp -r "$ROOT/default/pacman" "$ROOT/default/regions" "$fixture/default/"
-: >"$fixture/install/hardware/pacman.sh"
-for command in pacman-key omarchy-pkg-add; do
-  cat >"$keyring_bin/$command" <<'SH'
-#!/bin/bash
-printf '%s %s\n' "${0##*/}" "$*" >>"$KEYRING"
-[[ ${0##*/} != "pacman-key" || ! -e $KEYRING_FAIL ]]
-SH
-done
-printf '#!/bin/bash\necho "$PLATFORM"\n' >"$keyring_bin/omarchy-hw-platform"
-chmod +x "$keyring_bin"/*
-export KEYRING="$test_tmp/keyring" KEYRING_FAIL="$test_tmp/keyring-fail"
-request=var/lib/omarchy/image/pacman-keyring
-
-finalize() {
-  mkdir -p "$1/etc/pacman.d"
-  OMARCHY_IMAGE_ROOT="$1" OMARCHY_PATH="$fixture" OMARCHY_INSTALL="$fixture/install" PLATFORM=$2 \
-    PATH="$keyring_bin:$base_path" bash -e -c 'source "$1"' bash "$fixture/install/post-install/pacman.sh"
-}
-
-keyring_boot() {
-  OMARCHY_IMAGE_ROOT="$1" OMARCHY_PATH="$fixture" OMARCHY_PROC_ROOT="$test_tmp/hw/proc" \
-    PATH="$keyring_bin:$base_path" "$ROOT/bin/omarchy-provision-hardware"
-}
-
-for platform in aarch64; do
-  rm -f "$KEYRING"
-  root=$(new_root "install-$platform")
-  finalize "$root" "$platform" || fail "$platform: install finalization succeeds"
-  [[ $(cat "$KEYRING") == $'omarchy-pkg-add archlinuxarm-keyring\npacman-key --init\npacman-key --populate' ]] ||
-    fail "$platform: an install makes its pacman keyring in finalization, as before" "$(cat "$KEYRING")"
-  [[ ! -e $root/$request ]] || fail "$platform: an install requests no first-boot keyring"
-
-  rm -f "$KEYRING"
-  root=$(new_root "image-$platform")
-  write_manifest "$root" $'format=1\nplatform='"$platform"$'\n'
-  build "$root" >/dev/null || fail "$platform: the fixture image builds"
-  finalize "$root" "$platform" || fail "$platform: image finalization succeeds"
-  [[ $(cat "$KEYRING") == "omarchy-pkg-add archlinuxarm-keyring" ]] ||
-    fail "$platform: an image build makes no pacman keyring" "$(cat "$KEYRING")"
-  [[ -f $root/$request ]] || fail "$platform: an image build asks its first boot for the keyring"
-done
-for platform in aarch64-apple x86; do
-  rm -f "$KEYRING"
-  root=$(new_root "image-$platform")
-  write_manifest "$root" $'format=1\nplatform='"$platform"$'\n'
-  build "$root" >/dev/null || fail "$platform: the fixture image builds"
-  finalize "$root" "$platform" || fail "$platform: image finalization succeeds"
-  finalize "$(new_root "install-$platform")" "$platform" || fail "$platform: install finalization succeeds"
-  [[ ! -e $KEYRING && ! -e $root/$request ]] || fail "$platform: finalization leaves the keyring alone" "$(cat "$KEYRING" 2>/dev/null)"
-done
-pass "an image build on plain aarch64 leaves the pacman keyring to the first boot"
-
-reset_logs
-rm -f "$KEYRING"
-root=$(new_root image-aarch64-apple)
-write_manifest "$root"
-build "$root" >/dev/null || fail "the Mac fixture image builds"
-keyring_boot "$root" >/dev/null || fail "a Mac image's first boot finishes"
-[[ ! -e $KEYRING ]] || fail "a first boot nobody asked for a keyring leaves the keyring alone" "$(cat "$KEYRING")"
-pass "a first boot nobody asked for a keyring leaves the keyring alone"
-
-reset_logs
-root=$test_tmp/root-image-aarch64
-mkdir -p "$root/etc/pacman.d/gnupg"
-touch "$root/etc/pacman.d/gnupg/build-master-key" "$KEYRING_FAIL"
-status=0
-output=$(KEYRING=$RUNS keyring_boot "$root" 2>&1) || status=$?
-(( status == 75 )) || fail "a keyring that can't be made exits 75" "status $status: $output"
-[[ $output == *"could not create the pacman keyring"* ]] || fail "the first boot says the keyring failed" "$output"
-[[ $(cat "$RUNS") == "pacman-key --gpgdir $root/etc/pacman.d/gnupg --init" ]] ||
-  fail "no step runs before the keyring exists" "$(cat "$RUNS")"
-[[ -f $root/$request && $(queue_of "$root") == $'install/hardware/a.sh\ninstall/hardware/apple/b.sh\ninstall/hardware/c.sh' ]] ||
-  fail "the keyring request and the whole queue stay for the next boot"
-pass "a keyring that can't be made stays requested and holds back every step"
-
-rm -f "$KEYRING_FAIL" "$RUNS"
-mkdir -p "$root/etc/pacman.d/gnupg"
-touch "$root/etc/pacman.d/gnupg/build-master-key"
-output=$(KEYRING=$RUNS keyring_boot "$root") || fail "the next boot makes the keyring and finishes" "$output"
-[[ $(cat "$RUNS") == "pacman-key --gpgdir $root/etc/pacman.d/gnupg --init"$'\n'"pacman-key --gpgdir $root/etc/pacman.d/gnupg --populate"$'\na user= path='"$fixture"$'\nb\nc' ]] ||
-  fail "the first boot makes the keyring, then runs the steps" "$(cat "$RUNS")"
-[[ ! -e $root/etc/pacman.d/gnupg/build-master-key ]] || fail "the first boot replaces a keyring the build left"
-[[ ! -e $root/$request && ! -e $root/var/lib/omarchy/image/deferred-steps ]] || fail "the first boot clears the keyring request"
-pass "the first boot replaces any build keyring with the machine's own before the steps run"
-
-# A keyring request with nothing queued (a build whose hardware setup queued no
-# step) still gets its keyring.
-reset_logs
-rm -f "$RUNS"
-root=$test_tmp/root-keyring-only
-mkdir -p "$root/var/lib/omarchy/image"
-install -m 0644 /dev/null "$root/$request"
-output=$(KEYRING=$RUNS keyring_boot "$root") || fail "a first boot with only a keyring request finishes" "$output"
-[[ $(cat "$RUNS") == "pacman-key --gpgdir $root/etc/pacman.d/gnupg --init"$'\n'"pacman-key --gpgdir $root/etc/pacman.d/gnupg --populate" && ! -e $root/$request ]] ||
-  fail "a keyring request is honoured with no queued step" "$(cat "$RUNS" 2>/dev/null)"
-grep -qx 'ConditionPathExists=|/var/lib/omarchy/image/pacman-keyring' "$ROOT/install/provisioning/omarchy-provision-hardware.service" ||
-  fail "the first-boot unit also starts for a keyring request alone"
-pass "a keyring request with no queued step still gets the machine's own keyring"
 
 # A leaf a later Omarchy no longer ships is dropped; a queue entry outside the
 # hardware setup stops the run before anything runs.
@@ -595,7 +464,7 @@ bt_image() {
 
 bt_first_boot() {
   rm -f "$SYSTEMCTL_CALLS" "$RUNS"
-  OMARCHY_IMAGE_ROOT="$1" OMARCHY_PATH="$bt_fixture" OMARCHY_PROC_ROOT="$test_tmp/hw/proc" \
+  OMARCHY_IMAGE_ROOT="$1" OMARCHY_PATH="$bt_fixture" \
     PATH="$bt_path" "$ROOT/bin/omarchy-provision-hardware" >/dev/null 2>&1
 }
 

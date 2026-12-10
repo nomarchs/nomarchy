@@ -35,19 +35,13 @@ for _ in {1..4096}; do
 done
 SH
 
-cat >"$stub_bin/omarchy-hw-aarch64-apple" <<'SH'
-#!/bin/bash
-
-(( ${APPLE_SILICON:-0} == 1 ))
-SH
-
 chmod +x "$stub_bin"/*
 
 # The leaf reads the vendor from an absolute path, so point it at a fixture by
 # running with a fake root on PATH-independent state. pipefail is on, so a
 # grep -q gate would go silent here the way #6608 did.
 run_leaf() {
-  local vendor="$1" wifi_id="${2:-}" t2="${3:-0}" apple_silicon="${4:-0}"
+  local vendor="$1" wifi_id="${2:-}" t2="${3:-0}"
   rm -rf "$test_tmp/etc"
   mkdir -p "$test_tmp/etc"
   printf '%s' "$vendor" >"$test_tmp/dmi/sys_vendor"
@@ -58,7 +52,7 @@ run_leaf() {
       -e "s|/etc/modprobe.d|$test_tmp/etc/modprobe.d|g" \
       "$leaf" >"$script"
 
-  WIFI_ID="$wifi_id" T2_HARDWARE="$t2" APPLE_SILICON="$apple_silicon" PATH="$stub_bin:$PATH" \
+  WIFI_ID="$wifi_id" T2_HARDWARE="$t2" PATH="$stub_bin:$PATH" \
     bash -eE -o pipefail -c 'source "$1"' bash "$script" </dev/null
 }
 
@@ -76,10 +70,6 @@ for wifi_id in 43ba 43bb 43bc 43a3 43dc 4464 4425 4433; do
   [[ -f $conf ]] || fail "a Mac without a T2 gets the quirk" "14e4:$wifi_id"
 done
 pass "every brcmfmac part on a Mac without a T2 gets the quirk"
-
-run_leaf "Apple Inc." 4433 0 1 >/dev/null
-[[ ! -f $conf ]] || fail "Apple Silicon is excluded from the Intel Mac quirk"
-pass "Apple Silicon is excluded from the Intel Mac quirk"
 
 # Older Macs report the vendor differently.
 run_leaf "Apple Computer, Inc." 43ba 0 >/dev/null

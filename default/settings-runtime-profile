@@ -1,11 +1,11 @@
-# omarchy-settings ships the same files on every architecture when its source
-# has this file: the recipe stops leaving drop-ins out of the aarch64 package.
-# Each platform-specific file below, by its path in this source, takes its
-# decision at runtime instead.
+# The omarchy-settings recipe reads this file's presence as the mark of a source
+# whose drop-ins decide at runtime whether they apply, so it never has to leave
+# files out of the package. Nomarchy builds omarchy-settings for x86_64 alone;
+# the mark stays so the recipe keeps treating this source as it does today.
+# Each file below, by its path in this source, takes its decision at runtime.
 #
 # etc/mkinitcpio.conf.d/00-omarchy-hooks.conf
-#   Sets each platform's HOOKS baseline (omarchy-hw-platform), and leaves alone
-#   a Mac whose own mkinitcpio.conf carries asahi or busybox encrypt.
+#   Sets the HOOKS baseline that the drop-ins sorting after it add to.
 # etc/mkinitcpio.conf.d/omarchy_hooks.conf
 #   Only filters kms for NVIDIA and handles the vconsole hooks, from the
 #   machine's own devices and configuration.
@@ -18,7 +18,6 @@
 #   migration 1785424256).
 # default/systemd/zram-generator.conf.d/90-omarchy.conf,
 # etc/sysctl.d/99-omarchy-sysctl.conf, etc/tmpfiles.d/omarchy-zswap.conf
-#   Swap on zram everywhere: the installer provides zram-generator on x86_64,
-#   install/omarchy-aarch64.packages on aarch64.
+#   Swap on zram, with zram-generator from the installer.
 # etc/modprobe.d/omarchy-usb-autosuspend.conf
 #   Applies where usbcore is a module; a kernel that builds it in ignores it.

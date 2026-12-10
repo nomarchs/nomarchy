@@ -4,20 +4,14 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# Factory reset's boot step through the real omarchy-lifecycle-dispatch. On an
-# x86 fixture the generic Limine UKI path runs and the boot-package entrypoints
-# on disk never do. On an Apple fixture a fake boot package owns the factory
-# root's boot chain: it prepares and verifies it before the throwaway slot is
-# added, gets the key on standard input after the switch, and rolls back when
-# the reset fails before the switch. Subvolumes are directories, and
-# cryptsetup is a slot-table fake.
-require_platform_fixtures "factory reset through lifecycle dispatch"
+# Factory reset's boot step through the real omarchy-lifecycle-dispatch. On
+# x86 the generic Limine UKI path runs and the boot-package entrypoints on disk
+# never do. Subvolumes are directories, and cryptsetup is a slot-table fake.
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 fake_platform "$tmp/x86" x86
-fake_platform "$tmp/apple" aarch64-apple
 
 # Load the production functions without self-elevation or the reset entrypoint.
 awk '
@@ -178,7 +172,7 @@ fixture() {
 run() {
   local mode=$1 platform=$2
   TMP=$tmp ROOT=$ROOT MODE=$mode CURRENT=$current_password DEVICE=${DEVICE-$device} TEST_DISPATCH=${TEST_DISPATCH:-} \
-    OMARCHY_PROC_ROOT="$tmp/$platform/proc" OMARCHY_LIFECYCLE_ROOT=$lifecycle PATH="$tmp/$platform/bin:$PATH" \
+    OMARCHY_LIFECYCLE_ROOT=$lifecycle PATH="$tmp/$platform/bin:$PATH" \
     bash "$tmp/reset" >"$tmp/out" 2>&1
 }
 
@@ -216,115 +210,6 @@ grep -q 'the current root is back at @' "$tmp/screen" && grep -q "Restored this 
   fail "x86: a failed activation says the current root is back and its boot files restored" "$(cat "$tmp/screen")"
 pass "x86: a failed activation puts the previous root back, restores its boot files and revokes the throwaway slot"
 
-# Apple: the boot package prepares and verifies the factory root before the
-# throwaway slot exists, and gets the key only once the factory root is active.
-fixture
-run owner apple && [[ $(cat "$tmp/out") == "platform" ]] || fail "apple: the boot package owns the reset boot step" "$(cat "$tmp/out")"
-run reset apple || fail "apple: an encrypted reset stages" "$(cat "$tmp/out" "$tmp/reset.log")"
-activated || fail "apple: the factory root is activated"
-expected="reset-prepare $tmp/top/@omarchy-reset-next $device
-reset-verify $tmp/top/@omarchy-reset-next
-cryptsetup luksAddKey
-reset-commit"
-[[ $(grep -v '^cryptsetup \(open\|luksDump\)' "$tmp/calls") == "$expected" ]] ||
-  fail "apple: prepare, verify, the throwaway slot, then commit" "$(cat "$tmp/calls")"
-staged=$(cat "$tmp/top/@/var/lib/omarchy/provisioning/luks-key")
-[[ -n $staged && $(cat "$tmp/committed-key") == "$staged" ]] || fail "apple: reset-commit gets the staged key on standard input"
-[[ $(awk 'NR == 2 { print $2 }' "$tmp/slots") == "$staged" ]] || fail "apple: the throwaway slot opens with the staged key" "$(cat "$tmp/slots")"
-[[ ! -e $tmp/top/@/etc/omarchy/provisioning.key && ! -e $tmp/top/@/etc/limine-entry-tool.d/99-omarchy-provisioning-unlock.conf ]] ||
-  fail "apple: no Limine UKI unlock is written"
-! grep -q 'limine' "$tmp/calls" || fail "apple: the Limine UKI path never runs" "$(cat "$tmp/calls")"
-! grep -Fq "$staged" "$tmp/reset.log" "$tmp/calls" "$tmp/out" || fail "apple: the throwaway key is never logged"
-pass "apple: the boot package prepares and verifies the factory root before the throwaway slot, and gets the key after the switch"
-
-# A failed verification adds no credential and rolls the boot state back; the
-# previous root keeps booting.
-fixture
-touch "$tmp/reset-verify-fail"
-if run reset apple; then fail "apple: a failed verification fails the reset"; fi
-[[ $(grep '^reset-' "$tmp/calls" | cut -d' ' -f1) == $'reset-prepare\nreset-verify\nreset-rollback' ]] ||
-  fail "apple: a failed verification rolls back" "$(cat "$tmp/calls")"
-! grep -q 'luksAddKey' "$tmp/calls" || fail "apple: a failed verification adds no slot"
-untouched || fail "apple: a failed verification leaves the previous root and its slots" "$(cat "$tmp/slots")"
-grep -q 'reset-verify: the fixture refuses' "$tmp/screen" || fail "apple: the verification's reason is shown" "$(cat "$tmp/screen")"
-pass "apple: a failed verification rolls back, adds no slot and keeps the previous root"
-
-# A failure after the slot was added and before the switch revokes it too.
-fixture
-touch "$tmp/switch-fail"
-if run reset apple; then fail "apple: a failed switch fails the reset"; fi
-grep -q 'luksAddKey' "$tmp/calls" && grep -qx 'reset-rollback' "$tmp/calls" && ! grep -q '^reset-commit' "$tmp/calls" ||
-  fail "apple: a failed switch rolls back without committing" "$(cat "$tmp/calls")"
-untouched || fail "apple: a failed switch revokes the throwaway slot and keeps the previous root" "$(cat "$tmp/slots")"
-pass "apple: a failure before the switch revokes the slot it added and rolls the boot state back"
-
-# The old root already moved aside when the factory root cannot take @: the old
-# root goes back, and the reset is undone as if it failed before the switch.
-fixture
-touch "$tmp/activate-fail"
-if run reset apple; then fail "apple: a failed activation fails the reset"; fi
-grep -qx 'reset-rollback' "$tmp/calls" && ! grep -q '^reset-commit' "$tmp/calls" ||
-  fail "apple: a failed activation rolls back without committing" "$(cat "$tmp/calls")"
-untouched || fail "apple: a failed activation puts the previous root back at @ and revokes the throwaway slot" "$(ls "$tmp/top"; cat "$tmp/slots")"
-! compgen -G "$tmp/top/@omarchy-old-*" >/dev/null || fail "apple: a failed activation leaves no renamed root behind" "$(ls "$tmp/top")"
-grep -q 'the current root is back at @' "$tmp/screen" || fail "apple: a failed activation says the current root is back" "$(cat "$tmp/screen")"
-pass "apple: a failed activation puts the previous root back, rolls back and revokes the slot"
-
-# When the old root cannot go back either, neither root is at @: both survive
-# for recovery, and the screen names the rename that restores the machine.
-fixture
-touch "$tmp/activate-fail" "$tmp/restore-fail"
-if run reset apple; then fail "apple: a failed activation and restore fails the reset"; fi
-old=$(compgen -G "$tmp/top/@omarchy-old-*") || fail "apple: the previous root survives under its moved-aside name" "$(ls "$tmp/top")"
-[[ -e $old/old-system && -e $tmp/top/@omarchy-reset-next/factory-system && ! -e $tmp/top/@ ]] ||
-  fail "apple: a failed restore keeps both roots" "$(ls "$tmp/top")"
-grep -qx 'reset-rollback' "$tmp/calls" && [[ $(cat "$tmp/slots") == "0 $current_password" ]] ||
-  fail "apple: a failed restore still rolls the boot state back and revokes the slot" "$(cat "$tmp/calls" "$tmp/slots")"
-grep -q "rename ${old##*/} to @" "$tmp/screen" || fail "apple: a failed restore names the recovery rename" "$(cat "$tmp/screen")"
-pass "apple: a failed activation and restore keeps both roots and names the recovery rename"
-
-# A slot added but not confirmed is found by its key and revoked all the same.
-fixture
-touch "$tmp/lookup-fail-once"
-if run reset apple; then fail "apple: an unconfirmed throwaway slot fails the reset"; fi
-grep -qx 'reset-rollback' "$tmp/calls" && grep -q 'luksKillSlot' "$tmp/calls" || fail "apple: an unconfirmed slot is rolled back and killed" "$(cat "$tmp/calls")"
-untouched || fail "apple: an unconfirmed throwaway slot is revoked" "$(cat "$tmp/slots")"
-pass "apple: a throwaway slot the reset could not confirm is found by its key and revoked"
-
-# Once the factory root is active nothing rolls back: a failed commit is logged
-# and costs the first boot one password prompt.
-fixture
-touch "$tmp/reset-commit-fail"
-run reset apple || fail "apple: a failed commit still completes the reset" "$(cat "$tmp/out")"
-activated && ! grep -qx 'reset-rollback' "$tmp/calls" || fail "apple: a failed commit keeps the factory root active" "$(cat "$tmp/calls")"
-grep -q 'reset-commit: the fixture refuses' "$tmp/reset.log" || fail "apple: a failed commit is logged" "$(cat "$tmp/reset.log")"
-[[ $(wc -l <"$tmp/slots") == 2 ]] || fail "apple: a failed commit keeps the throwaway slot"
-pass "apple: a failed commit after the switch is logged and the reset stands"
-
-# An unencrypted Mac still has its boot files rebuilt and verified.
-fixture
-DEVICE="" run reset apple || fail "apple: an unencrypted reset stages" "$(cat "$tmp/out")"
-[[ $(grep '^reset-' "$tmp/calls") == "reset-prepare $tmp/top/@omarchy-reset-next"$'\n'"reset-verify $tmp/top/@omarchy-reset-next"$'\n'"reset-commit" ]] ||
-  fail "apple: an unencrypted reset names no LUKS device" "$(cat "$tmp/calls")"
-! grep -q '^cryptsetup' "$tmp/calls" || fail "apple: an unencrypted reset touches no key slot"
-pass "apple: an unencrypted reset rebuilds and verifies the boot files without a key"
-
-# Without the boot package, or with one that lacks a reset operation, the
-# reset stops before anything is asked or changed, naming the package.
-fixture
-mv "$mac_boot" "$tmp/mac-boot.off"
-if run owner apple; then fail "apple without the boot package: the reset refuses"; fi
-grep -q 'reset-prepare on aarch64-apple needs omarchy-mac-boot' "$tmp/out" || fail "apple without the boot package: the package is named" "$(cat "$tmp/out")"
-mkdir -p "$mac_boot"
-cp -p "$tmp/mac-boot.off/reset-prepare" "$tmp/mac-boot.off/reset-verify" "$mac_boot/"
-chmod -R go-w "$lifecycle"
-run owner x86 && [[ $(cat "$tmp/out") == "generic" ]] || fail "x86: a partial boot package on disk is ignored" "$(cat "$tmp/out")"
-if run owner apple; then fail "apple with part of the boot package: the reset refuses"; fi
-grep -q 'reset-commit on aarch64-apple needs omarchy-mac-boot' "$tmp/out" || fail "apple with part of the boot package: the missing operation is named" "$(cat "$tmp/out")"
-rm -rf "$mac_boot"
-mv "$tmp/mac-boot.off" "$mac_boot"
-pass "apple: without the boot package's reset operations, or with only some of them, the reset refuses naming the package"
-
 # A registration that left the reset operations optional and got only some of
 # them would mix two boot paths: the reset refuses that too.
 mkdir -p "$tmp/half"
@@ -334,6 +219,6 @@ cat >"$tmp/half/omarchy-lifecycle-dispatch" <<SH
 SH
 chmod +x "$tmp/half/omarchy-lifecycle-dispatch"
 fixture
-if TEST_DISPATCH=$tmp/half/omarchy-lifecycle-dispatch run owner apple; then fail "a partial set of reset operations is refused"; fi
+if TEST_DISPATCH=$tmp/half/omarchy-lifecycle-dispatch run owner x86; then fail "a partial set of reset operations is refused"; fi
 grep -q 'implements only some of the factory reset operations' "$tmp/out" || fail "a partial set of reset operations is explained" "$(cat "$tmp/out")"
 pass "a boot package implementing only some of the reset operations is refused"

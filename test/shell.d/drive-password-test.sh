@@ -9,15 +9,9 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 # sees until root runs blkid in that boot; cryptsetup is either a slot-table fake
 # or the real binary on file-backed volumes; a chpasswd fake shows the login and
 # root passwords never change. Each cryptsetup call is a crash point, so a run
-# can be killed after every step and rerun, like a power loss. The runs repeat on an Apple fixture,
-# where a fake boot package records the owner's slot through the real
-# omarchy-lifecycle-dispatch; on the x86 fixture that is a no-op.
-
-# Root's dispatcher ignores the fixtures and sees this machine.
-if (( EUID == 0 )) && [[ $("$ROOT/bin/omarchy-hw-platform") == "aarch64-apple" ]]; then
-  skip "running as root on Apple Silicon, where dispatch ignores fixtures; skipping"
-  exit 0
-fi
+# can be killed after every step and rerun, like a power loss. A boot package's
+# luks-slots entrypoint sits on disk, and the real omarchy-lifecycle-dispatch, a
+# no-op on x86, never runs it.
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -227,34 +221,13 @@ SH
 
 chmod +x "$tmp"/bin/* "$tmp/real/cryptsetup"
 
-# The boot package's luks-slots, run by dispatch with an empty environment: it
-# records its arguments and is a crash point like the rest.
+# A boot package's luks-slots, which would record its arguments if dispatch
+# ever ran it.
 fake_platform "$tmp/x86" x86
-fake_platform "$tmp/apple" aarch64-apple
 mkdir -p "$tmp/lifecycle/usr/lib/omarchy/mac-boot"
 cat >"$tmp/lifecycle/usr/lib/omarchy/mac-boot/luks-slots" <<SH
 #!/bin/bash
-# --owner names the recorded owner slot, read-only; setup recorded slot 0. A Mac
-# set up before slots were recorded has none (4); a record the header doesn't
-# hold is a failure (1).
-if [[ \$1 == --owner ]]; then
-  [[ ! -e $tmp/owner-query-fail ]] || { echo "The LUKS header has no key in the recorded owner slot 0." >&2; exit 1; }
-  [[ ! -e $tmp/owner-query-garbage ]] || { echo "slot zero"; exit 0; }
-  [[ ! -e $tmp/owner-slot ]] || { cat "$tmp/owner-slot"; exit 0; }
-  [[ ! -e $tmp/owner-unrecorded ]] || { echo "No owner key slot is recorded." >&2; exit 4; }
-  echo 0
-  exit 0
-fi
-[[ ! -e $tmp/record-fail ]] || exit 1
 printf '%s\n' "\$*" >>"$tmp/slot-record"
-[[ \$1 != owner=* ]] || echo "\${1#owner=}" >"$tmp/owner-slot"
-count=\$(( \$(cat "$tmp/steps") + 1 ))
-echo "\$count" >"$tmp/steps"
-printf '%s slots recorded\n' "\$count" >>"$tmp/trace"
-if (( count == \$(cat "$tmp/crash-at") )); then
-  kill -9 "\$PPID"
-  kill -9 \$\$
-fi
 SH
 chmod 755 "$tmp/lifecycle/usr/lib/omarchy/mac-boot/luks-slots"
 chmod -R go-w "$tmp/lifecycle"
@@ -266,7 +239,6 @@ platform=x86
 # The command's PATH for this backend on this platform fixture.
 use() {
   backend=$1 platform=$2
-  export OMARCHY_PROC_ROOT=$tmp/$platform/proc
   if [[ $backend == "fake" ]]; then
     export PATH="$tmp/$platform/bin:$tmp/bin:$ROOT/bin:$base_path"
   else
@@ -349,22 +321,11 @@ consistent() {
   recorded "$context" "$password"
 }
 
-# On Apple the boot package holds the slot the owner's password opens: recorded
-# whenever the key moved. x86 records nothing and runs no extra sudo.
+# x86 records no slot and runs no extra sudo.
 recorded() {
-  local context=$1 password=$2 slot
-  if [[ $platform == "apple" ]]; then
-    slot=$(opens "$system" "$password")
-    if [[ -s $tmp/slot-record ]]; then
-      [[ $(tail -n 1 "$tmp/slot-record") == "owner=$slot" ]] ||
-        fail "$backend: apple: $context: the owner's slot is recorded" "$(cat "$tmp/slot-record")"
-    else
-      [[ $slot == "0" ]] || fail "$backend: apple: $context: a key that moved is recorded" "$(cat "$tmp/trace")"
-    fi
-  else
-    [[ ! -e $tmp/slot-record ]] && ! grep -q 'lifecycle-dispatch' "$tmp/sudo-calls" ||
-      fail "$backend: x86: $context: no slot is recorded and no dispatch runs under sudo"
-  fi
+  local context=$1
+  [[ ! -e $tmp/slot-record ]] && ! grep -q 'lifecycle-dispatch' "$tmp/sudo-calls" ||
+    fail "$backend: x86: $context: no slot is recorded and no dispatch runs under sudo"
 }
 
 # The disk password never changes the login or root password.
@@ -407,7 +368,7 @@ fi
 
 matrix=()
 for backend in "${backends[@]}"; do
-  matrix+=("$backend x86" "$backend apple")
+  matrix+=("$backend x86")
 done
 
 for run_spec in "${matrix[@]}"; do
@@ -568,55 +529,12 @@ for c in 1 2 3; do
 done
 pass "with both keys on the disk, a rerun removes neither until both passwords confirm the added slot"
 
-# On Apple the slot record follows the confirmed change: a crash there leaves
-# the confirmed phase.
-use fake apple
-fixture
-attempt 0 "$old_password" "$new_password" "$new_password"
-record_step=$(grep -n 'slots recorded' "$tmp/trace" | cut -d: -f1)
-fixture
-attempt "$record_step" "$old_password" "$new_password" "$new_password" || true
-grep -qx 'phase=record' "$journal" || fail "a crash at the slot record leaves the confirmed phase" "$(cat "$journal" "$tmp/trace")"
-if attempt 0 "$recovery_key"; then fail "a confirmed change refuses the recovery key"; fi
-said "That password does not finish the change"
-[[ -e $journal ]] || fail "refusing the recovery key keeps the journal"
-if attempt 0 "not-the-password"; then fail "a rerun refuses a password that opens nothing"; fi
-for suffix in "" .slots .uuid; do
-  mv "$system$suffix" "$tmp/dev/renumbered$suffix"
-done
-system=$tmp/dev/renumbered
-printf '/dev/mapper/root crypt btrfs\n%s part crypto_LUKS\n/dev/fake-disk disk \n' "$system" >"$tmp/root-ancestry"
-attempt 0 "$new_password" || fail "the confirmed change finishes on a renumbered disk" "$(cat "$tmp/output")"
-consistent "rerun after a confirmed change" "$new_password"
-pass "apple: once the new key is confirmed only its slot finishes the change, on the disk found by UUID"
-
 fixture
 export TEST_OPEN_FAIL=1
 if attempt 0 "$old_password" "$new_password" "$new_password"; then fail "a disk that cannot be checked fails the command"; fi
 said "Could not check the password against $system."
 ! grep -q 'luksChangeKey' "$tmp/sudo-calls" && [[ ! -e $journal ]] || fail "a disk that cannot be checked is not changed"
 pass "the current password is checked before anything changes"
-
-fixture
-attempt "$record_step" "$old_password" "$new_password" "$new_password" || true
-export TEST_FINDMNT_FAIL=1
-if attempt 0 "$new_password"; then fail "a run that cannot find / fails"; fi
-said "Could not tell which drive holds the system."
-[[ -e $journal ]] || fail "a run that cannot find / keeps the journal"
-unset TEST_FINDMNT_FAIL
-attempt 0 "$new_password" || fail "the rerun finishes once / is found" "$(cat "$tmp/output")"
-consistent "rerun after a failed root lookup" "$new_password"
-pass "apple: a failed root lookup changes nothing and keeps the journal"
-
-fixture
-attempt "$record_step" "$old_password" "$new_password" "$new_password" || true
-sed -i 's/^phase=record$/phase=accounts/' "$journal"
-grep -qx 'phase=accounts' "$journal" || fail "the journal is rewritten as an earlier version wrote it" "$(cat "$journal")"
-if attempt 0 "$old_password"; then fail "an earlier version's confirmed change refuses the old password"; fi
-attempt 0 "$new_password" || fail "an earlier version's confirmed change finishes" "$(cat "$tmp/output")"
-consistent "journal from an earlier version" "$new_password"
-pass "apple: a confirmed change journaled by an earlier version records its slot and leaves the accounts alone"
-use fake x86
 
 fixture
 attempt 0 "$old_password" "$new_password" "$new_password"
@@ -786,117 +704,3 @@ volume "$data" "$data_password" "$new_password"
 if attempt 0 "$data_password" "$new_password" "$new_password"; then fail "a data drive refuses a new password it already has"; fi
 said "That password already opens a key slot on $data. Choose another."
 pass "a new password that already opens a key slot is refused, on the system disk and data drives"
-
-# Only the owner's slot changes the system disk. A second key an earlier setup
-# added (a recovery key) is refused before anything changes, and so is a change
-# the boot package cannot vouch for.
-use fake apple
-fixture
-if attempt 0 "$recovery_key" "$new_password" "$new_password"; then fail "apple: a key in another slot is refused"; fi
-said "That password opens another key slot on the system disk"
-said "The system disk password did not change."
-! grep -q 'luksChangeKey\|chpasswd' "$tmp/sudo-calls" && [[ ! -e $journal && ! -e $tmp/slot-record ]] || fail "apple: refusing another slot's key changes nothing"
-[[ -n $(opens "$system" "$recovery_key") ]] || fail "apple: the other key still opens the disk"
-consistent "another slot's key refused" "$old_password"
-touch "$tmp/owner-query-fail"
-if attempt 0 "$old_password" "$new_password" "$new_password"; then fail "apple: a boot package that cannot name the owner's slot stops the change"; fi
-said "Could not read which key slot holds the system disk password: The LUKS header has no key in the recorded owner slot 0."
-! grep -q 'luksChangeKey\|chpasswd' "$tmp/sudo-calls" && [[ ! -e $journal ]] || fail "apple: an unanswered owner query changes nothing"
-consistent "owner query failed" "$old_password"
-rm "$tmp/owner-query-fail"
-touch "$tmp/owner-query-garbage"
-if attempt 0 "$old_password" "$new_password" "$new_password"; then fail "apple: an owner slot that is not a number stops the change"; fi
-said "named 'slot zero', which is not a key slot"
-! grep -q 'luksChangeKey\|chpasswd' "$tmp/sudo-calls" && [[ ! -e $journal ]] || fail "apple: a garbled owner slot changes nothing"
-rm "$tmp/owner-query-garbage"
-attempt 0 "$old_password" "$new_password" "$new_password" || fail "apple: the owner's password changes the disk" "$(cat "$tmp/output")"
-consistent "owner's password after refusals" "$new_password"
-pass "apple: only the owner's slot changes the system disk; another slot's key and an unanswered query change nothing"
-
-# A Mac set up before its boot package recorded slots has no owner slot (4).
-# Its disk's only key is the owner's: the change goes through and records the
-# new slot. With another key beside it the owner's can't be told, so the change
-# is refused, saying how to settle it: record both, or remove the extra key.
-use fake apple
-fixture ""
-touch "$tmp/owner-unrecorded"
-attempt 0 "$old_password" "$new_password" "$new_password" || fail "apple: an unrecorded single-key disk changes its password" "$(cat "$tmp/output")"
-[[ $(cat "$tmp/slot-record") == "owner=$(opens "$system" "$new_password")" ]] || fail "apple: the owner's new slot is recorded" "$(cat "$tmp/slot-record")"
-consistent "no owner slot recorded, one key" "$new_password"
-step=$(grep -n 'cryptsetup' "$tmp/trace" | tail -1 | cut -d: -f1)
-fixture ""
-touch "$tmp/owner-unrecorded"
-if attempt "$step" "$old_password" "$new_password" "$new_password"; then fail "apple: the unrecorded change is killed before the slot record"; fi
-[[ -e $journal && ! -e $tmp/slot-record ]] || fail "apple: a change killed before the slot record keeps its journal" "$(cat "$tmp/trace")"
-attempt 0 "$new_password" || fail "apple: the rerun finishes an unrecorded change" "$(cat "$tmp/output")"
-[[ $(cat "$tmp/slot-record") == "owner=$(opens "$system" "$new_password")" ]] || fail "apple: the rerun records the owner's new slot" "$(cat "$tmp/slot-record")"
-consistent "no owner slot recorded, interrupted" "$new_password"
-pass "apple: with no owner slot recorded, the disk's only key changes and its new slot is recorded, after an interruption too"
-
-fixture
-touch "$tmp/owner-unrecorded"
-if attempt 0 "$old_password" "$new_password" "$new_password"; then fail "apple: an unrecorded disk with two keys refuses the change"; fi
-said "has keys in slots 0,1, so which one is yours can't be told"
-said "record both: sudo omarchy-lifecycle-dispatch luks-slots owner=0 recovery=1"
-said "sudo cryptsetup luksKillSlot $system <slot>"
-said "The system disk password did not change."
-! grep -q 'luksChangeKey\|chpasswd' "$tmp/sudo-calls" && [[ ! -e $journal && ! -e $tmp/slot-record ]] || fail "apple: an unrecorded two-key disk changes nothing"
-"$ROOT/bin/omarchy-lifecycle-dispatch" luks-slots owner=0 recovery=1
-: >"$tmp/slot-record"
-attempt 0 "$old_password" "$new_password" "$new_password" || fail "apple: once both slots are recorded the change goes through" "$(cat "$tmp/output")"
-consistent "slots recorded as the refusal said" "$new_password"
-pass "apple: with no owner slot recorded, a disk with another key refuses the change and says how to record or remove it"
-
-fixture ""
-touch "$tmp/owner-unrecorded"
-export TEST_ENROLL_AT_PROMPT="Confirm new encryption password" TEST_ENROLL_DEVICE=$system
-if attempt 0 "$old_password" "$new_password" "$new_password"; then fail "apple: a key enrolled during the prompts stops an unrecorded change"; fi
-said "changed while you entered the new password"
-! grep -q 'luksChangeKey\|chpasswd' "$tmp/sudo-calls" && [[ ! -e $journal && ! -e $tmp/slot-record ]] || fail "apple: a key enrolled during the prompts changes nothing"
-pass "apple: an unrecorded disk that gains a key while the owner types is left alone"
-
-# A slot the boot package could not record keeps the journal: the rerun records it.
-use fake apple
-fixture
-touch "$tmp/record-fail"
-if attempt 0 "$old_password" "$new_password" "$new_password"; then fail "a failed record fails the command"; fi
-said "Could not record the new key slot for the boot checks."
-[[ -e $journal && ! -e $tmp/slot-record ]] || fail "a failed record keeps the journal"
-rm "$tmp/record-fail"
-attempt 0 "$new_password" || fail "the rerun records the slot" "$(cat "$tmp/output")"
-[[ -s $tmp/slot-record ]] || fail "the rerun records the moved key's slot"
-consistent "rerun after a failed record" "$new_password"
-pass "apple: the change finishes only once the boot package recorded the owner's new slot"
-
-# An installed boot package older than luks-slots could not record the slot, so
-# the system disk does not change; a data drive still does.
-fixture
-mv "$tmp/lifecycle/usr/lib/omarchy/mac-boot/luks-slots" "$tmp/luks-slots.off"
-mkdir -p "$tmp/lifecycle/var/lib/pacman/local/omarchy-mac-boot-20260925-2"
-if attempt 0 "$old_password" "$new_password" "$new_password"; then fail "an Apple boot package without luks-slots fails the command"; fi
-said "which omarchy-mac-boot 20260925-2 does not provide; update omarchy-mac-boot"
-said "The system disk password did not change."
-! grep -q 'luksChangeKey\|chpasswd' "$tmp/sudo-calls" && [[ ! -e $journal ]] || fail "a boot package without luks-slots changes nothing"
-consistent "boot package without luks-slots" "$old_password"
-echo "$data" >"$tmp/select"
-attempt 0 "$data_password" "$new_password" "$new_password" || fail "a data drive changes without luks-slots" "$(cat "$tmp/output")"
-pass "apple: a boot package without luks-slots stops a system disk change before it starts, naming the package"
-
-# A Mac without its boot package at all predates it: nothing checks its slots,
-# so the change goes through and records nothing.
-fixture
-rm -r "$tmp/lifecycle/var/lib/pacman"
-attempt 0 "$old_password" "$new_password" "$new_password" || fail "a Mac without the boot package changes its disk password" "$(cat "$tmp/output")"
-# Checked as on x86: no slot recorded and no dispatch under sudo.
-platform=x86
-consistent "no boot package" "$new_password"
-platform=apple
-! grep -q 'Error:' "$tmp/output" || fail "without the boot package nothing is reported" "$(cat "$tmp/output")"
-mv "$tmp/luks-slots.off" "$tmp/lifecycle/usr/lib/omarchy/mac-boot/luks-slots"
-pass "apple: a Mac without its boot package changes its disk password and records no slot"
-
-fixture
-echo "$data" >"$tmp/select"
-attempt 0 "$data_password" "$new_password" "$new_password" || fail "apple: a data drive changes" "$(cat "$tmp/output")"
-[[ ! -e $tmp/slot-record && -n $(opens "$data" "$new_password") ]] || fail "apple: a data drive records no slot"
-pass "apple: only the system disk's slot is recorded"

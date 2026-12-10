@@ -9,30 +9,15 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 # setup attempt from the accepted owner form on, the shared re-key, and a
 # cryptsetup that is either a slot-table fake or the real binary on a
 # file-backed LUKS2 or LUKS1 volume. The callbacks reach the platform through
-# the real omarchy-lifecycle-dispatch: on an x86 fixture it is a no-op and the
-# Limine UKI path runs; on an Apple fixture a fake boot package with
-# provisioning and luks-slots entrypoints owns an unlock kept on a boot
-# partition and the kernel command line and records the kept slot.
+# the real omarchy-lifecycle-dispatch, a no-op on x86, so the Limine UKI path
+# runs even with boot-package entrypoints on disk.
 
 tmp=$(mktemp -d)
 token_key=""
 trap 'rm -rf "$tmp"; [[ -z $token_key ]] || keyctl unlink "$token_key" @s >/dev/null 2>&1 || true' EXIT
 
 fake_platform "$tmp/x86" x86
-fake_platform "$tmp/apple" aarch64-apple
 platform=x86
-
-# Root's dispatcher ignores the fixtures and sees this machine, which stands in
-# for x86 only where no boot package is registered.
-platforms=(x86 apple)
-if (( EUID == 0 )); then
-  if [[ $("$ROOT/bin/omarchy-hw-platform") == "aarch64-apple" ]]; then
-    skip "running as root on Apple Silicon, where dispatch ignores fixtures; skipping"
-    exit 0
-  fi
-  platforms=(x86)
-  skip "running as root, where dispatch ignores fixtures; skipping the Apple runs"
-fi
 runtime=$ROOT
 
 mac_boot=$tmp/lifecycle/usr/lib/omarchy/mac-boot
@@ -305,7 +290,7 @@ run() {
   echo "$crash_at" >"$tmp/crash-at"
   {
     ROOT=$ROOT TMP=$tmp BACKEND=$backend DEVICE=$device MODE=$mode PASSWORD=$password CRASH_AT=$crash_at \
-      OMARCHY_PATH=$runtime OMARCHY_PROC_ROOT=$tmp/$platform/proc OMARCHY_LIFECYCLE_ROOT=$tmp/lifecycle \
+      OMARCHY_PATH=$runtime OMARCHY_LIFECYCLE_ROOT=$tmp/lifecycle \
       PATH="$tmp/$platform/bin:$PATH" bash "$tmp/attempt.sh"
   } >>"$tmp/output" 2>&1
 }
@@ -336,17 +321,11 @@ fixture() {
   chmod 755 "$tmp/provisioning"
   touch "$tmp/provisioning/pending"
   printf '%s' "$staged_key" >"$tmp/provisioning/luks-key"
-  if [[ $platform == "apple" ]]; then
-    mkdir -p "$tmp/boot/omarchy" "$tmp/etc/default"
-    printf '%s' "$staged_key" >"$tmp/boot/omarchy/luks-key"
-    echo 'GRUB_CMDLINE_LINUX="rd.luks.name=root-uuid=root rd.luks.key=root-uuid=/omarchy/luks-key:UUID=boot-uuid"' >"$tmp/etc/default/grub"
-  else
-    mkdir -p "$tmp/etc/omarchy" "$tmp/etc/limine-entry-tool.d" "$tmp/etc/mkinitcpio.conf.d"
-    printf '%s' "$staged_key" >"$tmp/etc/omarchy/provisioning.key"
-    echo 'KERNEL_CMDLINE[default]+=" cryptkey=rootfs:/etc/omarchy/provisioning.key"' \
-      >"$tmp/etc/limine-entry-tool.d/99-omarchy-provisioning-unlock.conf"
-    echo 'FILES+=(/etc/omarchy/provisioning.key)' >"$tmp/etc/mkinitcpio.conf.d/99-omarchy-provisioning-key.conf"
-  fi
+  mkdir -p "$tmp/etc/omarchy" "$tmp/etc/limine-entry-tool.d" "$tmp/etc/mkinitcpio.conf.d"
+  printf '%s' "$staged_key" >"$tmp/etc/omarchy/provisioning.key"
+  echo 'KERNEL_CMDLINE[default]+=" cryptkey=rootfs:/etc/omarchy/provisioning.key"' \
+    >"$tmp/etc/limine-entry-tool.d/99-omarchy-provisioning-unlock.conf"
+  echo 'FILES+=(/etc/omarchy/provisioning.key)' >"$tmp/etc/mkinitcpio.conf.d/99-omarchy-provisioning-key.conf"
   echo 0 >"$tmp/steps"
   : >"$tmp/log"
 
@@ -431,12 +410,7 @@ assert_finished() {
   [[ -f $tmp/adds ]] && adds=$(grep -c '^owner' "$tmp/adds" || true)
   (( adds <= max_adds )) || fail "$backend: $context: the owner's key is added at most $max_adds time(s)"
   ! run remains "$password" || fail "$backend: $context: nothing of the staged unlock remains"
-  if [[ $platform == "apple" ]]; then
-    [[ $(cat "$tmp/slot-record" 2>/dev/null) == "owner=$owner"$'\n'"recovery=" ]] ||
-      fail "$backend: $context: the boot package records the owner's slot and no recovery slot" "$(cat "$tmp/slot-record" 2>/dev/null)"
-  else
-    [[ ! -e $tmp/slot-record ]] || fail "$backend: $context: x86 records no slots"
-  fi
+  [[ ! -e $tmp/slot-record ]] || fail "$backend: $context: x86 records no slots"
   no_secrets_in "$tmp/provisioning/luks-rekey.state" "$tmp/log" "$tmp/output" "$tmp/slot-record"
 }
 
@@ -455,16 +429,8 @@ else
   skip "cryptsetup is not installed; skipping the file-backed volume runs"
 fi
 
-# The crash matrix runs whole setup attempts on every backend, for x86 and for
-# Apple.
-matrix=()
+# The crash matrix runs whole setup attempts on every backend.
 for backend in "${backends[@]}"; do
-  matrix+=("x86 $backend")
-  [[ " ${platforms[*]} " != *" apple "* ]] || matrix+=("apple $backend")
-done
-
-for run_spec in "${matrix[@]}"; do
-  read -r platform backend <<<"$run_spec"
   rm -f "$tmp/mac-boot-ran" "$tmp/limine-ran"
   format=$backend
   [[ $backend == "fake" ]] && format=luks2
@@ -474,11 +440,7 @@ for run_spec in "${matrix[@]}"; do
   assert_provisioned "uninterrupted" "$owner_password"
   total_steps=$(cat "$tmp/steps")
   (( total_steps >= 11 )) || fail "$backend: every durable step is a crash point" "$(cat "$tmp/trace")"
-  if [[ $platform == "apple" ]]; then
-    pass "apple $backend: uninterrupted setup leaves only the owner's slot, records it and destroys the staged key"
-  else
-    pass "x86 $backend: uninterrupted setup leaves only the owner's slot and destroys the staged key"
-  fi
+  pass "x86 $backend: uninterrupted setup leaves only the owner's slot and destroys the staged key"
 
   # After each kill the owner reboots and answers the form again, with the same
   # password or a new one. The account takes whatever the form accepts, so the
@@ -518,21 +480,10 @@ for run_spec in "${matrix[@]}"; do
       fi
     done
   done
-  if [[ $platform == "apple" ]]; then
-    pass "apple $backend: killed after each of $total_steps steps, setup resumes to a disk that opens with the account's password, with its slot recorded"
-  else
-    pass "x86 $backend: killed after each of $total_steps steps, setup resumes to a disk that opens with the account's password"
-  fi
+  pass "x86 $backend: killed after each of $total_steps steps, setup resumes to a disk that opens with the account's password"
 
-  if [[ $platform == "x86" ]]; then
-    [[ ! -e $tmp/mac-boot-ran ]] || fail "x86 $backend: no Mac boot entrypoint runs" "$(cat "$tmp/mac-boot-ran")"
-    pass "x86 $backend: dispatch is a no-op and the Limine UKI path runs unchanged"
-  else
-    [[ ! -e $tmp/limine-ran ]] || fail "apple $backend: the Limine UKI path never runs on Apple"
-    grep -qx provision-commit "$tmp/mac-boot-ran" && grep -qx provision-verify "$tmp/mac-boot-ran" ||
-      fail "apple $backend: the boot package commits and verifies the unlock"
-    pass "apple $backend: the boot package owns the boot-time unlock through dispatch"
-  fi
+  [[ ! -e $tmp/mac-boot-ran ]] || fail "x86 $backend: no boot-package entrypoint runs" "$(cat "$tmp/mac-boot-ran")"
+  pass "x86 $backend: dispatch is a no-op and the Limine UKI path runs unchanged"
 done
 
 platform=x86
@@ -755,117 +706,25 @@ run provision "$owner_password" || fail "unencrypted provisioning finishes" "$(c
   fail "unencrypted provisioning skips the re-key"
 pass "provisioning without a staged key or auto-unlock skips the re-key"
 
-if [[ " ${platforms[*]} " == *" apple "* ]]; then
-  # Apple: a failed boot-package commit keeps the unattended unlock and every slot.
-  platform=apple
-  fixture
-  touch "$tmp/rebuild-fail"
-  if run rekey "$owner_password"; then fail "apple: a failed boot-package commit fails the attempt"; fi
-  unlock_files_present || fail "apple: a failed commit keeps the boot-time unlock"
-  [[ -n $(opens "$staged_key") && -n $(opens "$seller_key") ]] || fail "apple: a failed commit retires no slot"
-  rm "$tmp/rebuild-fail"
-  run rekey "$owner_password" || fail "apple: the retry after a failed commit completes" "$(cat "$tmp/log")"
-  assert_finished "apple: retry after a failed commit" "$owner_password"
-  pass "apple: a failed boot-package commit keeps the unattended unlock and every slot for the retry"
-
-  # Apple: an inherited decision never replaces resolving who owns the unlock.
-  fixture
-  rm -f "$tmp/limine-ran"
-  export UNLOCK_OWNER=limine
-  run provision "$owner_password" || fail "apple: setup completes with UNLOCK_OWNER in its environment" "$(cat "$tmp/log")"
-  unset UNLOCK_OWNER
-  assert_provisioned "apple: UNLOCK_OWNER inherited" "$owner_password"
-  [[ ! -e $tmp/limine-ran ]] || fail "apple: an inherited UNLOCK_OWNER does not select the Limine path"
-  pass "apple: an inherited UNLOCK_OWNER is ignored"
-
-  # Apple: the boot package's commit rebuilds for a changed layout, after done too.
-  boot_layout_runs apple
-  pass "apple: a changed keyboard layout reruns the boot package's commit once, an unchanged one never, and an older journal once"
-fi
-
 # After a factory reset left entries for another machine identity, the menu
-# starts over and limine-update rebuilds, on Apple too, and setup still
-# finishes only once the boot package verifies nothing of the staged unlock
-# remains.
-for platform in "${platforms[@]}"; do
-  fixture
-  rm -rf "$tmp/provisioning/luks-key" "$tmp/etc" "$tmp/boot" "$tmp/limine-ran" "$tmp/mac-boot-ran"
-  touch "$tmp/stale"
-  run provision "$owner_password" || fail "$platform: stale boot entries are refreshed" "$(cat "$tmp/log" "$tmp/output")"
-  [[ ! -e $tmp/provisioning/pending && $(cat "$tmp/limine-ran") == $'reset\nupdate' ]] ||
-    fail "$platform: the Limine menu is reset and limine-update rebuilds" "$(cat "$tmp/limine-ran")"
-  if [[ $platform == "x86" ]]; then
-    [[ ! -e $tmp/mac-boot-ran ]] || fail "x86: no Mac entrypoint runs"
-  else
-    grep -qx provision-verify "$tmp/mac-boot-ran" || fail "apple: the boot package still has the last word"
-  fi
-done
-if [[ " ${platforms[*]} " == *" apple "* ]]; then
-  platform=apple
-  fixture
-  rm -rf "$tmp/provisioning/luks-key" "$tmp/limine-ran"
-  touch "$tmp/stale"
-  if run provision "$owner_password"; then fail "apple: a leftover boot-partition unlock still stops setup after the refresh"; fi
-  [[ -e $tmp/provisioning/pending ]] || fail "apple: setup stays pending"
-fi
-pass "stale boot entries are rebuilt by limine-update, behind the boot package's verify on Apple"
+# starts over and limine-update rebuilds.
+fixture
+rm -rf "$tmp/provisioning/luks-key" "$tmp/etc" "$tmp/boot" "$tmp/limine-ran" "$tmp/mac-boot-ran"
+touch "$tmp/stale"
+run provision "$owner_password" || fail "x86: stale boot entries are refreshed" "$(cat "$tmp/log" "$tmp/output")"
+[[ ! -e $tmp/provisioning/pending && $(cat "$tmp/limine-ran") == $'reset\nupdate' ]] ||
+  fail "x86: the Limine menu is reset and limine-update rebuilds" "$(cat "$tmp/limine-ran")"
+[[ ! -e $tmp/mac-boot-ran ]] || fail "x86: no boot-package entrypoint runs"
+pass "stale boot entries are rebuilt by limine-update"
 
-# Before the owner form: a no-op on x86 even with Mac entrypoints on disk, the
-# boot package's own answer on Apple.
-platform=x86
+# Before the owner form: a no-op on x86 even with boot-package entrypoints on disk.
 fixture
 rm -f "$tmp/mac-boot-ran"
 touch "$tmp/prepare-fail"
 run setup "$owner_password" || fail "x86: setup reaches the owner form without a boot package" "$(cat "$tmp/output")"
 [[ $(cat "$tmp/screen") == "owner form" && ! -e $tmp/mac-boot-ran ]] ||
-  fail "x86: no Mac boot entrypoint runs before the owner form" "$(cat "$tmp/screen")"
+  fail "x86: no boot-package entrypoint runs before the owner form" "$(cat "$tmp/screen")"
 pass "x86: the platform check before the owner form is a no-op"
-
-if [[ " ${platforms[*]} " == *" apple "* ]]; then
-  platform=apple
-  fixture
-  run setup "$owner_password" && grep -qx 'owner form' "$tmp/screen" ||
-    fail "apple: setup reaches the owner form with the boot package ready" "$(cat "$tmp/output")"
-  fixture
-  touch "$tmp/prepare-fail"
-  if run setup "$owner_password"; then fail "apple: setup stops when the boot package is not ready"; fi
-  ! grep -qx 'owner form' "$tmp/screen" || fail "apple: the owner is asked nothing when the boot package is not ready"
-  grep -q 'The boot partition is not mounted.' "$tmp/screen" && grep -q 'The boot partition is not mounted.' "$tmp/log" ||
-    fail "apple: the boot package's reason reaches the screen and the log" "$(cat "$tmp/screen" "$tmp/log" 2>/dev/null)"
-  pass "apple: setup stops before the owner form when the boot package is not ready"
-
-  # Apple without omarchy-mac-boot, or with one older than its provisioning
-  # entrypoints: setup stops before the owner form naming the package, and a
-  # worker that got past it anyway never finishes while any part of the staged
-  # unlock remains.
-  mv "$mac_boot" "$tmp/mac-boot.off"
-  for package in missing old; do
-    # An older package can already ship other files in that directory.
-    if [[ $package == old ]]; then
-      install -d -m 755 "$mac_boot"
-      install -m 755 /dev/null "$mac_boot/boot-hook"
-    fi
-    fixture
-    rm -f "$tmp/limine-ran" "$tmp/mac-boot-ran"
-    if run setup "$owner_password"; then fail "apple ($package package): setup refuses without provisioning entrypoints"; fi
-    ! grep -qx 'owner form' "$tmp/screen" || fail "apple ($package package): the owner is asked nothing"
-    grep -q 'provision-prepare on aarch64-apple needs omarchy-mac-boot' "$tmp/screen" ||
-      fail "apple ($package package): the boot package is named on the screen" "$(cat "$tmp/screen" 2>/dev/null)"
-    grep -q '/usr/lib/omarchy/mac-boot/provision-prepare' "$tmp/log" || fail "apple ($package package): the log names the entrypoint" "$(cat "$tmp/log")"
-    if run provision "$owner_password"; then fail "apple ($package package): provisioning fails"; fi
-    [[ -e $tmp/provisioning/pending && -f $tmp/provisioning/luks-key ]] && unlock_files_present ||
-      fail "apple ($package package): provisioning keeps its state and the staged unlock"
-    [[ -n $(opens "$staged_key") && -n $(opens "$seller_key") ]] || fail "apple ($package package): no slot is retired"
-    fixture
-    rm "$tmp/provisioning/luks-key"
-    if run provision "$owner_password"; then fail "apple ($package package): a leftover boot-partition unlock fails provisioning"; fi
-    [[ -e $tmp/provisioning/pending ]] && unlock_files_present || fail "apple ($package package): a leftover boot-partition unlock keeps provisioning pending"
-    [[ ! -e $tmp/limine-ran && ! -e $tmp/mac-boot-ran ]] || fail "apple ($package package): the Limine UKI path is no fallback"
-    [[ $package == missing ]] || rm -r "$mac_boot"
-  done
-  mv "$tmp/mac-boot.off" "$mac_boot"
-  pass "apple: without omarchy-mac-boot's provisioning entrypoints setup stops naming the package, and the worker fails closed"
-fi
 
 # A boot package that implements only one of the commit/verify pair owns
 # nothing: provisioning fails closed rather than mixing it with the Limine path.
@@ -888,7 +747,6 @@ pass "a boot package implementing only half of the unlock pair fails closed"
 
 # Any slot but the owner's is retired, a recovery key an earlier setup added
 # and recorded in the journal included.
-platform=x86
 backend=fake
 fixture
 printf '2 recovery-key\n' >>"$tmp/slots"

@@ -8,10 +8,9 @@ trap 'rm -rf "$scratch"' EXIT
 export TARGET_ROOT="$scratch/target root"
 mkdir -p "$TARGET_ROOT/etc/omarchy"
 
-# The platform is pinned, so no test reads the host's hardware: x86 unless a
-# test says otherwise.
+# The platform is pinned, so no test reads the host's hardware.
 mkdir -p "$scratch/bin"
-printf '#!/bin/bash\necho "${REGION_TEST_PLATFORM:-x86}"\n' > "$scratch/bin/omarchy-hw-platform"
+printf '#!/bin/bash\necho x86\n' > "$scratch/bin/omarchy-hw-platform"
 chmod +x "$scratch/bin/omarchy-hw-platform"
 export PATH="$scratch/bin:$PATH"
 fixture_root() {
@@ -86,22 +85,6 @@ if "$ROOT/bin/omarchy-apply-pacman" --render dev "$scratch/rendered" "$TARGET_RO
   fail "render accepts a nonexistent dev pacman template"
 fi
 pass "render rejects channels without pacman templates"
-
-# The China profile's mirrors are x86 repositories, so an ARM platform keeps its
-# own channel templates in that region.
-for platform in aarch64 aarch64-apple; do
-  for channel in stable rc edge; do
-    templates="$ROOT/default/pacman/$platform"
-    if [[ -f $templates/pacman-$channel.conf ]]; then
-      REGION_TEST_PLATFORM=$platform apply "$channel"
-      cmp "$templates/pacman-$channel.conf" "$TARGET_ROOT/etc/pacman.conf"
-      cmp "$templates/mirrorlist-$channel" "$TARGET_ROOT/etc/pacman.d/mirrorlist"
-    elif REGION_TEST_PLATFORM=$platform apply "$channel" > "$scratch/error" 2>&1; then
-      fail "$platform accepted the $channel channel it has no templates for"
-    fi
-  done
-done
-pass "ARM platforms apply their own templates and keep regional x86 mirrors out"
 
 printf 'global\n' > "$TARGET_ROOT/etc/omarchy/region"
 apply stable

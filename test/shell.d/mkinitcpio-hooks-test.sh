@@ -4,30 +4,22 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-require_platform_fixtures "the composed mkinitcpio HOOKS"
-
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
-for platform in aarch64-apple aarch64-qualcomm aarch64 x86; do
-  fake_platform "$test_tmp/platforms/$platform" "$platform"
-done
+fake_platform "$test_tmp/platforms/x86" x86
 # omarchy-settings without the runtime package: no detector on PATH.
 mkdir -p "$test_tmp/platforms/no-detector/bin"
-# A device tree naming both Apple and Qualcomm, which the detector refuses.
-fake_platform "$test_tmp/platforms/contradiction" aarch64-apple
-printf '%s\0' apple,j416c qcom,x1e80100 >"$test_tmp/platforms/contradiction/proc/device-tree/compatible"
 
 etc="$test_tmp/etc"
 devices="$test_tmp/devices"
 
 omarchy_hooks="base udev plymouth keyboard autodetect microcode modconf kms keymap consolefont block encrypt filesystems fsck btrfs-overlayfs"
 omarchy_hooks_without_kms=${omarchy_hooks/ kms / }
-apple_hooks="base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block filesystems fsck"
 nvidia_modules="nvidia nvidia_modeset nvidia_uvm nvidia_drm"
 
 # The kernel being built, as modinfo answers for it: KERNEL_MODULES names its
-# modules (thunderbolt, as on x86 and Aurora, unless a case says otherwise) and
+# modules (thunderbolt, as on x86, unless a case says otherwise) and
 # KERNEL_BUILTINS the ones built in.
 cat >"$test_tmp/modinfo" <<'SH'
 #!/bin/bash
@@ -94,7 +86,7 @@ compose() {
 
   local path="$fixture/bin:$ROOT/bin:$PATH"
   [[ $1 != "no-detector" ]] || path="$fixture/bin"
-  KERNELVERSION=6.99.0-test OMARCHY_PROC_ROOT="$fixture/proc" OMARCHY_PCI_DEVICES_PATH="$devices" PATH="$path" "$BASH" -c '
+  KERNELVERSION=6.99.0-test OMARCHY_PCI_DEVICES_PATH="$devices" PATH="$path" "$BASH" -c '
     . "$1" || exit 1
     printf "HOOKS=%s\nMODULES=%s\nFILES=%s\n" "${HOOKS[*]}" "${MODULES[*]}" "${FILES[*]}"
   ' -- "$config"
@@ -119,53 +111,16 @@ assert_hooks() {
   pass "$description"
 }
 
-# Each platform starts from its own baseline, whatever mkinitcpio.conf says.
+# The baseline replaces whatever mkinitcpio.conf says.
 new_etc
-assert_hooks "Apple Silicon starts from the systemd baseline" aarch64-apple "$apple_hooks"
-assert_hooks "plain aarch64 starts from the Omarchy baseline" aarch64 "$omarchy_hooks"
 assert_hooks "x86 starts from the Omarchy baseline" x86 "$omarchy_hooks"
 assert_hooks "without the detector the Omarchy baseline stays" no-detector "$omarchy_hooks"
-
-if composed=$(compose contradiction 2>"$test_tmp/contradiction.err"); then
-  fail "a platform the detector cannot place stops the build" "composed: $composed"
-fi
-grep -q "contradictory platform identity" "$test_tmp/contradiction.err" ||
-  fail "a platform the detector cannot place stops the build" "stderr: $(<"$test_tmp/contradiction.err")"
-pass "a platform the detector cannot place stops the build"
-
-# A Mac that set up its own initramfs before the Apple boot package keeps it:
-# busybox encrypt unlocks through cryptdevice=, which sd-encrypt cannot parse,
-# and the asahi hook carries the firmware. The asahi hook marks such a root off
-# a Mac too. Busybox encrypt alone means nothing off Apple Silicon.
-legacy_encrypted="base udev plymouth autodetect microcode modconf kms keyboard keymap consolefont block encrypt asahi filesystems fsck"
-legacy_plain="base udev autodetect microcode modconf kms keyboard keymap consolefont block asahi filesystems fsck"
-for legacy in "$legacy_encrypted" "$legacy_plain" "${legacy_encrypted/ asahi / }"; do
-  new_etc
-  sed -i "s/^HOOKS=.*/HOOKS=($legacy)/" "$etc/mkinitcpio.conf"
-  assert_hooks "a Mac keeps its own HOOKS=($legacy)" aarch64-apple "$legacy"
-done
-new_etc
-sed -i "s/^HOOKS=.*/HOOKS=($legacy_plain)/" "$etc/mkinitcpio.conf"
-assert_hooks "an asahi root keeps its HOOKS off a Mac" aarch64 "$legacy_plain"
-# A legacy GRUB Mac has the asahi hook right after base, where Asahi's images
-# put it, and may run a runtime older than the detector.
-legacy_grub="base asahi udev plymouth autodetect microcode modconf kms keyboard keymap consolefont block encrypt filesystems fsck"
-for platform in aarch64-apple no-detector; do
-  for legacy in "$legacy_grub" "${legacy_grub/ encrypt / }"; do
-    new_etc
-    sed -i "s/^HOOKS=.*/HOOKS=($legacy)/" "$etc/mkinitcpio.conf"
-    assert_hooks "a legacy GRUB Mac keeps HOOKS=($legacy) ($platform)" "$platform" "$legacy"
-  done
-done
 new_etc
 sed -i "s/^HOOKS=.*/HOOKS=(base udev autodetect modconf block encrypt filesystems fsck)/" "$etc/mkinitcpio.conf"
-assert_hooks "busybox encrypt off Apple Silicon still gets the Omarchy baseline" x86 "$omarchy_hooks"
-new_etc
-sed -i "s/^HOOKS=.*/HOOKS=(base udev autodetect modconf kms keyboard keymap consolefont block filesystems fsck)/" "$etc/mkinitcpio.conf"
-assert_hooks "a Mac with a stock busybox line and no asahi hook gets the systemd baseline" aarch64-apple "$apple_hooks"
+assert_hooks "a busybox encrypt line still gets the Omarchy baseline" x86 "$omarchy_hooks"
 
-# A platform fragment sorts after the baseline and before omarchy_hooks.conf,
-# as omarchy-mac-boot's 90- drop-ins do. Its hooks must reach the image.
+# A fragment that sorts after the baseline and before omarchy_hooks.conf adds
+# its hooks to the baseline. They must reach the image.
 new_etc
 drop_in 90-platform-fragment.conf <<'CONF'
 _fragment_hooks=()
@@ -176,10 +131,6 @@ done
 HOOKS=("${_fragment_hooks[@]}" platform-late)
 unset _fragment_hooks _fragment_hook
 CONF
-assert_hooks "a platform fragment's hooks survive on Apple Silicon" aarch64-apple \
-  "base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block platform-firmware filesystems fsck platform-late"
-assert_hooks "a platform fragment's hooks survive on plain aarch64" aarch64 \
-  "base udev plymouth keyboard autodetect microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck btrfs-overlayfs platform-late"
 assert_hooks "a platform fragment's hooks survive on x86" x86 \
   "base udev plymouth keyboard autodetect microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck btrfs-overlayfs platform-late"
 
@@ -237,92 +188,12 @@ pci_devices 0x8086:0x030000
 assert_composed "a Surface is unchanged" x86 \
   "$omarchy_hooks" "pinctrl_tigerlake surface_aggregator surface_aggregator_registry surface_aggregator_hub surface_hid_core surface_hid surface_kbd intel_lpss_pci 8250_dw thunderbolt" ""
 
-
-# Snapdragon and other aarch64 machines build the same image as x86, whatever
-# systemd line their mkinitcpio.conf starts from.
-for platform in aarch64; do
-  new_etc
-  drop_in omarchy_resume.conf <<<"HOOKS+=(resume)"
-  drop_in 99-omarchy-provisioning-key.conf <<<"FILES+=(/etc/omarchy/provisioning.key)"
-  assert_composed "$platform with hibernation and a provisioning key is unchanged" "$platform" \
-    "$omarchy_hooks resume" "thunderbolt" "/etc/omarchy/provisioning.key"
-done
-
-# A Snapdragon laptop's internal keyboard on I2C needs the I2C HID transport
-# at the disk unlock prompt; mkinitcpio's keyboard hook adds only hid-*. It is
-# early-loaded where the detector calls the machine Snapdragon and the kernel
-# builds it as a module, and nowhere else.
-new_etc
-KERNEL_MODULES="thunderbolt i2c-hid-of" assert_composed "a Snapdragon laptop early-loads i2c-hid-of for its keyboard" aarch64-qualcomm \
-  "$omarchy_hooks" "i2c-hid-of thunderbolt" ""
-new_etc
-KERNEL_MODULES="thunderbolt i2c-hid-of" assert_composed "a machine without a device tree leaves i2c-hid-of out" x86 \
-  "$omarchy_hooks" "thunderbolt" ""
-new_etc
-KERNEL_MODULES="thunderbolt i2c-hid-of" assert_composed "a device-tree machine that isn't Snapdragon leaves i2c-hid-of out" aarch64 \
-  "$omarchy_hooks" "thunderbolt" ""
-new_etc
-KERNEL_MODULES="thunderbolt i2c-hid-of" assert_composed "without the runtime's detector i2c-hid-of stays out" no-detector \
-  "$omarchy_hooks" "thunderbolt" ""
-new_etc
-KERNEL_MODULES="thunderbolt i2c-hid-of" assert_composed "an Apple Silicon Mac leaves i2c-hid-of out" aarch64-apple \
-  "$apple_hooks" "thunderbolt" ""
-new_etc
-KERNEL_MODULES="thunderbolt" KERNEL_BUILTINS="i2c-hid-of" assert_composed "a kernel with i2c-hid-of built in leaves it out" aarch64-qualcomm \
-  "$omarchy_hooks" "thunderbolt" ""
-
 # thunderbolt is early-loaded only where the kernel builds it as a module. A
 # systemd initramfs writes MODULES into modules-load.d as they are, so neither
 # an optional thunderbolt? nor a module the kernel lacks may reach it.
 new_etc
-assert_composed "Apple Silicon early-loads the Aurora kernel's thunderbolt module" aarch64-apple \
-  "$apple_hooks" "thunderbolt" ""
-new_etc
-KERNEL_MODULES="" assert_composed "a plain aarch64 kernel without thunderbolt leaves it out" aarch64 \
+KERNEL_MODULES="" assert_composed "a kernel without thunderbolt leaves it out" x86 \
   "$omarchy_hooks" "" ""
 new_etc
 KERNEL_MODULES="" KERNEL_BUILTINS=thunderbolt assert_composed "a kernel with thunderbolt built in leaves it out" x86 \
   "$omarchy_hooks" "" ""
-
-# Apple Silicon's boot package ships mkinitcpio drop-ins 90- to 94- that sort
-# after the HOOKS baseline and add the Asahi firmware and systemd unlock hooks
-# to it. The fixtures are the drop-ins omarchy-mac-boot 20260926-1.45 installs,
-# as read from an encrypted M1 Pro, byte for byte the same as
-# omarchy-mac-boot/files/etc/mkinitcpio.conf.d in omacom/omarchy-mac-pkgs at
-# 4399105 (MIT). The encryption drop-in leaves a line carrying busybox encrypt
-# alone, since that is a Mac unlocked through cryptdevice=, so the baseline must
-# give a Mac the systemd line. No kernel modules here: the HID drop-in adds
-# only what modinfo finds.
-mac_etc() {
-  new_etc
-  cp "$ROOT"/test/shell.d/fixtures/omarchy-mac-boot-mkinitcpio/*.conf "$etc/mkinitcpio.conf.d/"
-  sed -i "s/^HOOKS=.*/HOOKS=($1)/" "$etc/mkinitcpio.conf"
-}
-
-mac_files() {
-  KERNEL_MODULES="" compose aarch64-apple | sed -n 's/^FILES=//p'
-}
-
-# The HOOKS the M1 Pro builds its encrypted image from today.
-mac_hooks="base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block asahi omarchy-vendorfw omarchy-mac-encrypt sd-encrypt filesystems fsck"
-alarm_systemd="base systemd autodetect microcode modconf kms keyboard sd-vconsole block filesystems fsck"
-alarm_busybox="base udev autodetect microcode modconf kms keyboard keymap consolefont block filesystems fsck"
-
-printf 'KEYMAP=us\nXKBLAYOUT=us\n' >"$vconsole"
-mac_etc "$alarm_systemd"
-KERNEL_MODULES="" assert_hooks "a Mac keeps its firmware and systemd unlock hooks" aarch64-apple "$mac_hooks"
-[[ $(mac_files) == *"$vconsole"* ]] || fail "a Latin layout reaches the Mac image" "FILES=$(mac_files)"
-pass "a Latin layout reaches the Mac image"
-mac_etc "$alarm_busybox"
-KERNEL_MODULES="" assert_hooks "a Mac whose mkinitcpio.conf has the busybox line gets the same hooks" aarch64-apple "$mac_hooks"
-
-printf 'KEYMAP=ru\nXKBLAYOUT=ru\n' >"$vconsole"
-mac_etc "$alarm_systemd"
-KERNEL_MODULES="" assert_hooks "a non-Latin layout keeps the Mac prompt on the US map" aarch64-apple "${mac_hooks/ sd-vconsole / }"
-[[ $(mac_files) != *vconsole* ]] || fail "a non-Latin layout stays out of the Mac image" "FILES=$(mac_files)"
-pass "a non-Latin layout stays out of the Mac image"
-
-# A Mac that unlocks through cryptdevice= keeps its busybox line, drop-ins and all.
-printf 'KEYMAP=us\nXKBLAYOUT=us\n' >"$vconsole"
-mac_etc "$legacy_encrypted"
-KERNEL_MODULES="" assert_hooks "a busybox encrypt Mac keeps its own line with the Apple drop-ins" aarch64-apple "$legacy_encrypted"
