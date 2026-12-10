@@ -135,7 +135,7 @@ assert_hooks "a platform fragment's hooks survive on x86" x86 \
   "base udev plymouth keyboard autodetect microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck btrfs-overlayfs platform-late"
 
 # The NVIDIA filter still runs after the fragment and removes only kms.
-drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
+drop_in 00-nvidia.conf <<<"MODULES+=($nvidia_modules)"
 pci_devices 0x10de:0x030000
 assert_hooks "the NVIDIA filter keeps a platform fragment's hooks" x86 \
   "base udev plymouth keyboard autodetect microcode modconf keymap consolefont block encrypt platform-firmware filesystems fsck btrfs-overlayfs platform-late"
@@ -147,13 +147,13 @@ assert_composed "a machine without hardware drop-ins is unchanged" x86 \
   "$nomarchy_hooks" "thunderbolt" ""
 
 new_etc
-drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
+drop_in 00-nvidia.conf <<<"MODULES+=($nvidia_modules)"
 pci_devices 0x10de:0x030000
 assert_composed "NVIDIA-only drops only kms" x86 \
   "$nomarchy_hooks_without_kms" "$nvidia_modules thunderbolt" ""
 
 new_etc
-drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
+drop_in 00-nvidia.conf <<<"MODULES+=($nvidia_modules)"
 pci_devices 0x8086:0x030000 0x10de:0x030200
 assert_composed "hybrid graphics keeps kms for the iGPU" x86 \
   "$nomarchy_hooks" "$nvidia_modules thunderbolt" ""
@@ -164,7 +164,7 @@ assert_composed "NVIDIA-only without early nvidia_drm keeps kms" x86 \
   "$nomarchy_hooks" "thunderbolt" ""
 
 new_etc
-drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
+drop_in 00-nvidia.conf <<<"MODULES+=($nvidia_modules)"
 drop_in nomarchy_resume.conf <<<"HOOKS+=(resume)"
 drop_in 99-nomarchy-provisioning-key.conf <<<"FILES+=(/etc/nomarchy/provisioning.key)"
 pci_devices 0x10de:0x030000
@@ -182,7 +182,7 @@ assert_composed "an SPI keyboard MacBook is unchanged" x86 \
   "$nomarchy_hooks" "applespi intel_lpss_pci spi_pxa2xx_platform thunderbolt" ""
 
 new_etc
-drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
+drop_in 00-nvidia.conf <<<"MODULES+=($nvidia_modules)"
 drop_in surface_device_modules.conf <<<"MODULES=(pinctrl_tigerlake surface_aggregator surface_aggregator_registry surface_aggregator_hub surface_hid_core surface_hid surface_kbd intel_lpss_pci 8250_dw)"
 pci_devices 0x8086:0x030000
 assert_composed "a Surface is unchanged" x86 \

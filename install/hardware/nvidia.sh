@@ -31,7 +31,7 @@ EOF
 
   # Configure mkinitcpio for early loading
   mkdir -p /etc/mkinitcpio.conf.d
-  cat > /etc/mkinitcpio.conf.d/nvidia.conf <<'EOF'
+  cat > /etc/mkinitcpio.conf.d/00-nvidia.conf <<'EOF'
 MODULES+=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
 EOF
 fi
