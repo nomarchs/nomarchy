@@ -2,7 +2,7 @@
 
 # omarchy:summary=Show, list, or set the kernel Limine boots by default
 # omarchy:args=[get|list|set <kernel>]
-# omarchy:examples=omarchy kernel | omarchy kernel list | omarchy kernel set linux-omarchy
+# omarchy:examples=omarchy kernel | omarchy kernel list | omarchy kernel set linux-lts
 # omarchy:requires-sudo=true
 
 set -euo pipefail
@@ -81,7 +81,7 @@ write_boot_order() {
 }
 
 # The first installed kernel in the boot menu, read from the tree lines that
-# sit directly under an OS entry ("├─ linux-omarchy").
+# sit directly under an OS entry ("├─ linux").
 first_menu_kernel() {
   local entry
   local -a kernels entries

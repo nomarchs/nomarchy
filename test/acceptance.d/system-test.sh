@@ -25,7 +25,7 @@ verify_core_packages() {
 }
 
 verify_kernel_headers() {
-  local kernel=linux-omarchy
+  local kernel=linux
   local release
   release=$(uname -r)
   omarchy-pkg-present linux-t2 && kernel=linux-t2
