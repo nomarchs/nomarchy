@@ -6,10 +6,10 @@
 set -e
 
 echo "Installing Spotify..."
-omarchy-pkg-add spotify
+omarchy-pkg-add spotify-launcher
 
 echo "Opening Spotify..."
-setsid uwsm-app -- /usr/bin/spotify >/dev/null 2>&1 &
+setsid uwsm-app -- /usr/bin/spotify-launcher >/dev/null 2>&1 &
 
 echo ""
 echo "Spotify has been installed."
