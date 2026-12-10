@@ -26,4 +26,4 @@ Omarchy is eigenlijk Arch + Hyprland, maar Henry Sipp heeft [de essentie van de 
 
 ### Iets anders!
 
-Als je Omarchy draaiende probeert te krijgen op een configuratie die niet de standaard is, moet je lid worden van het #omarchy-on-other-kanaal op [onze community-Discord](https://discord.gg/tXFUdasqhY).
+Als je Omarchy draaiende probeert te krijgen op een configuratie die niet de standaard is, moet je lid worden van het #omarchy-on-other-kanaal op [onze community-Discord](https://github.com/nomarchs/nomarchy/discussions).

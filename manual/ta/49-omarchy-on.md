@@ -26,4 +26,4 @@ Omarchy உண்மையில் Arch + Hyprland, ஆனால் Henry Sipp 
 
 ### வேறு ஏதாவது!
 
-இயல்புநிலை அல்லாத உள்ளமைவில் Omarchy-ஐ இயக்க முயற்சிக்கிறீர்கள் என்றால், [எங்கள் சமூக Discord](https://discord.gg/tXFUdasqhY)-இல் #omarchy-on-other சேனலில் சேர வேண்டும்.
+இயல்புநிலை அல்லாத உள்ளமைவில் Omarchy-ஐ இயக்க முயற்சிக்கிறீர்கள் என்றால், [எங்கள் சமூக Discord](https://github.com/nomarchs/nomarchy/discussions)-இல் #omarchy-on-other சேனலில் சேர வேண்டும்.

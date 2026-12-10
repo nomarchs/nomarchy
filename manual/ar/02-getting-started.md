@@ -2,7 +2,7 @@
 
 يتم تثبيت Omarchy باستخدام ملف ISO. يمكنك الاختيار بين التثبيت على القرص بالكامل، الذي يستولي على محرك الأقراص بأكمله، أو التثبيت في المساحة الحرة، الذي يضع Omarchy في المساحة غير المخصصة على محرك الأقراص — وهكذا يمكنك الإقلاع المزدوج إلى جانب Windows أو نظام تشغيل آخر (راجع [تثبيت الإقلاع المزدوج](50-dual-boot-install.md) — لاحظ أنك ستحتاج إلى إيقاف تشغيل BitLocker في Windows أولًا). في كلتا الحالتين، يكون التثبيت افتراضيًا مع التشفير الكامل، وخيار القرص بالكامل سيمسح محرك الأقراص المحدد، لذا تأكد من أخذ نسخة احتياطية قبل استخدام محرك أقراص موجود!
 
-[حمّل ملف ISO الخاص بـ Omarchy](https://omarchy.org/) أولًا، وضعه على ذاكرة USB (استخدم [Rufus](https://rufus.ie/) على Windows، أو [balenaEtcher](https://etcher.balena.io/) على Mac، أو [caligula](https://github.com/ifd3f/caligula) على Linux)، وأقلع من الذاكرة.
+[حمّل ملف ISO الخاص بـ Omarchy](https://github.com/nomarchs/nomarchy) أولًا، وضعه على ذاكرة USB (استخدم [Rufus](https://rufus.ie/) على Windows، أو [balenaEtcher](https://etcher.balena.io/) على Mac، أو [caligula](https://github.com/ifd3f/caligula) على Linux)، وأقلع من الذاكرة.
 
 _يجب عليك إيقاف تشغيل Secure Boot و/أو TPM في BIOS. عليك إيقاف تشغيلهما لتتمكن من تثبيت Omarchy. إنهما مخططا أمان من Microsoft مخصصان لـ Windows وتوزيعات Linux التابعة لـ Microsoft._
 
@@ -40,4 +40,4 @@ _يجب عليك إيقاف تشغيل Secure Boot و/أو TPM في BIOS. علي
 
 ### المساعدة إذا علقت
 
-إذا علقت، يمكنك عادةً العثور على شخص مستعد للمساعدة في قناة _#omarchy-help_ على [Discord الخاص بالمجتمع](https://omarchy.org/discord).
+إذا علقت، يمكنك عادةً العثور على شخص مستعد للمساعدة في قناة _#omarchy-help_ على [Discord الخاص بالمجتمع](https://github.com/nomarchs/nomarchy/discussions).

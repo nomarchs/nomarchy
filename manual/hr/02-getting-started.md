@@ -2,7 +2,7 @@
 
 Omarchy se instalira pomoću ISO-a. Možete birati između instalacije na cijeli disk, koja preuzima cijeli pogon, ili instalacije u slobodni prostor, koja smješta Omarchy u nedodijeljeni prostor na pogonu — tako se radi dvostruko pokretanje uz Windows ili drugi OS (pogledajte [instalacija s dvostrukim pokretanjem](50-dual-boot-install.md) — imajte na umu da ćete prvo morati isključiti BitLocker u sustavu Windows). U oba slučaja instalacija prema zadanim postavkama koristi potpunu enkripciju, a opcija cijelog diska obrisat će odabrani pogon, pa svakako napravite sigurnosnu kopiju prije korištenja postojećeg pogona!
 
-Najprije [preuzmite Omarchy ISO](https://omarchy.org/), stavite ga na USB stick (upotrijebite [Rufus](https://rufus.ie/) na sustavu Windows, [balenaEtcher](https://etcher.balena.io/) na Macu ili [caligula](https://github.com/ifd3f/caligula) na Linuxu) i pokrenite računalo s tog sticka.
+Najprije [preuzmite Omarchy ISO](https://github.com/nomarchs/nomarchy), stavite ga na USB stick (upotrijebite [Rufus](https://rufus.ie/) na sustavu Windows, [balenaEtcher](https://etcher.balena.io/) na Macu ili [caligula](https://github.com/ifd3f/caligula) na Linuxu) i pokrenite računalo s tog sticka.
 
 _Morate isključiti Secure Boot i/ili TPM u BIOS-u. Morate ih isključiti da biste mogli instalirati Omarchy. To su Microsoftove sigurnosne sheme namijenjene sustavu Windows i Linux distribucijama povezanim s Microsoftom._
 
@@ -40,4 +40,4 @@ Omarchy govori 50 jezika — isti skup kao omarchy.org — a engleski je zadani.
 
 ### Pomoć ako zapnete
 
-Ako zapnete, obično možete pronaći nekoga tko je voljan pomoći u kanalu _#omarchy-help_ na [Discordu zajednice](https://omarchy.org/discord).
+Ako zapnete, obično možete pronaći nekoga tko je voljan pomoći u kanalu _#omarchy-help_ na [Discordu zajednice](https://github.com/nomarchs/nomarchy/discussions).

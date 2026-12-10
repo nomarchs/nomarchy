@@ -26,4 +26,4 @@ Omarchy ist eigentlich Arch + Hyprland, aber Henry Sipp hat [die Essenz des Setu
 
 ### Etwas anderes!
 
-Wenn du versuchst, Omarchy auf einer nicht standardmäßig unterstützten Konfiguration zum Laufen zu bringen, solltest du dem Kanal #omarchy-on-other in [unserem Community-Discord](https://discord.gg/tXFUdasqhY) beitreten.
+Wenn du versuchst, Omarchy auf einer nicht standardmäßig unterstützten Konfiguration zum Laufen zu bringen, solltest du dem Kanal #omarchy-on-other in [unserem Community-Discord](https://github.com/nomarchs/nomarchy/discussions) beitreten.

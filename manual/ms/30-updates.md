@@ -2,7 +2,7 @@
 
 Omarchy dan pakej anda sentiasa dikemas kini melalui _Update > Omarchy_ dalam menu Omarchy (`Super + Space`).
 
-Omarchy sendiri dipasang sebagai pakej pacman biasa daripada [Repositori Pakej Omarchy](https://github.com/omacom-io/omarchy-pkgs), jadi kemas kini akan memasang [keluaran Omarchy terkini](https://github.com/omacom/omarchy/releases), menjalankan sebarang migrasi yang belum selesai untuk menyelaraskan sistem anda dengan versi terkini, dan mengemas kini semua pakej sistem daripada [Mirror Arch Omarchy](https://github.com/omacom-io/omarchy-mirror) dan [AUR](https://aur.archlinux.org/) (jika anda ada memasang sebarang pakej AUR).
+Omarchy sendiri dipasang sebagai pakej pacman biasa daripada [Repositori Pakej Omarchy](https://github.com/nomarchs/nomarchy-pkgs), jadi kemas kini akan memasang [keluaran Omarchy terkini](https://github.com/nomarchs/nomarchy/releases), menjalankan sebarang migrasi yang belum selesai untuk menyelaraskan sistem anda dengan versi terkini, dan mengemas kini semua pakej sistem daripada [Mirror Arch Omarchy](https://github.com/omacom-io/omarchy-mirror) dan [AUR](https://aur.archlinux.org/) (jika anda ada memasang sebarang pakej AUR).
 
 Apabila keluaran baharu tersedia, ikon anak panah bulat akan muncul di sebelah kanan jam anda. Klik ikon tersebut dan proses kemas kini akan bermula.
 
@@ -10,7 +10,7 @@ Apabila keluaran baharu tersedia, ikon anak panah bulat akan muncul di sebelah k
 
 ### Empat saluran
 
-Omarchy dikemas kini melalui empat saluran: stable, RC, edge, dan dev. Pemasangan baharu bermula pada saluran stable, yang menjejaki [keluaran rasmi](https://github.com/omacom/omarchy/releases/), serta [mirror Arch Omarchy stable](https://github.com/omacom-io/omarchy-mirror) yang ketinggalan sebulan di belakang versi terkini, supaya kami dapat mengesan sebarang ketidakserasian baharu yang memerlukan perubahan konfigurasi sebelum ia menimbulkan masalah kepada pengguna.
+Omarchy dikemas kini melalui empat saluran: stable, RC, edge, dan dev. Pemasangan baharu bermula pada saluran stable, yang menjejaki [keluaran rasmi](https://github.com/nomarchs/nomarchy/releases/), serta [mirror Arch Omarchy stable](https://github.com/omacom-io/omarchy-mirror) yang ketinggalan sebulan di belakang versi terkini, supaya kami dapat mengesan sebarang ketidakserasian baharu yang memerlukan perubahan konfigurasi sebelum ia menimbulkan masalah kepada pengguna.
 
 Tetapi jika anda ingin membantu mengesan potensi masalah tersebut, anda boleh menggunakan saluran edge. Saluran itu akan memastikan pakej Omarchy anda menjejaki binaan pembangunan terkini, dan membolehkan anda mengemas kini kepada pakej Arch terkini sebaik sahaja ia tersedia. Anda hanya patut melakukan ini jika anda berpengalaman dengan Linux, dan tahu cara memulihkan sistem yang bermasalah.
 

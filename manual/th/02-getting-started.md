@@ -2,7 +2,7 @@
 
 Omarchy ติดตั้งโดยใช้ไฟล์ ISO คุณสามารถเลือกระหว่างการติดตั้งแบบใช้ดิสก์ทั้งหมด ซึ่งจะยึดครองไดรฟ์ทั้งลูก หรือการติดตั้งแบบใช้พื้นที่ว่าง ซึ่งจะติดตั้ง Omarchy ลงในพื้นที่ที่ยังไม่ได้จัดสรรบนไดรฟ์ — นั่นคือวิธีที่คุณจะ dual boot คู่ไปกับ Windows หรือ OS อื่น (ดู [การติดตั้งแบบ dual-boot](50-dual-boot-install.md) — โปรดทราบว่าคุณจะต้องปิด BitLocker ใน Windows ก่อน) ไม่ว่าจะเลือกแบบใด การติดตั้งจะใช้การเข้ารหัสเต็มรูปแบบเป็นค่าเริ่มต้น และตัวเลือกแบบใช้ดิสก์ทั้งหมดจะล้างข้อมูลในไดรฟ์ที่เลือก ดังนั้นอย่าลืมสำรองข้อมูลก่อนใช้ไดรฟ์ที่มีอยู่!
 
-ดาวน์โหลด [Omarchy ISO](https://omarchy.org/) ก่อน จากนั้นใส่ลงใน USB stick (ใช้ [Rufus](https://rufus.ie/) บน Windows, [balenaEtcher](https://etcher.balena.io/) บน Mac หรือ [caligula](https://github.com/ifd3f/caligula) บน Linux) แล้วบูตจาก USB นั้น
+ดาวน์โหลด [Omarchy ISO](https://github.com/nomarchs/nomarchy) ก่อน จากนั้นใส่ลงใน USB stick (ใช้ [Rufus](https://rufus.ie/) บน Windows, [balenaEtcher](https://etcher.balena.io/) บน Mac หรือ [caligula](https://github.com/ifd3f/caligula) บน Linux) แล้วบูตจาก USB นั้น
 
 _คุณต้องปิด Secure Boot และ/หรือ TPM ใน BIOS คุณต้องปิดสิ่งเหล่านี้เพื่อที่จะติดตั้ง Omarchy ได้ พวกมันคือระบบความปลอดภัยของ Microsoft ที่สร้างมาเพื่อ Windows และ Linux distribution ที่สังกัด Microsoft_
 
@@ -40,4 +40,4 @@ Omarchy รองรับ 50 ภาษา — ชุดเดียวกับ
 
 ### ขอความช่วยเหลือเมื่อคุณติดปัญหา
 
-หากคุณติดปัญหา โดยปกติแล้วคุณมักจะหาคนที่เต็มใจช่วยเหลือได้ในช่อง _#omarchy-help_ บน [Discord ของชุมชน](https://omarchy.org/discord)
+หากคุณติดปัญหา โดยปกติแล้วคุณมักจะหาคนที่เต็มใจช่วยเหลือได้ในช่อง _#omarchy-help_ บน [Discord ของชุมชน](https://github.com/nomarchs/nomarchy/discussions)

@@ -26,4 +26,4 @@ Omarchy 其實就是 Arch + Hyprland，但 Henry Sipp 已把[這套配置的精�
 
 ### 其他平台！
 
-如果你想在非預設的配置上運行 Omarchy，你應該加入[我們社群 Discord](https://discord.gg/tXFUdasqhY) 的 #omarchy-on-other 頻道。
+如果你想在非預設的配置上運行 Omarchy，你應該加入[我們社群 Discord](https://github.com/nomarchs/nomarchy/discussions) 的 #omarchy-on-other 頻道。

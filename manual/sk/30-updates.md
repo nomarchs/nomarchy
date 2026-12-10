@@ -2,7 +2,7 @@
 
 Omarchy a vaše balíky sa udržiavajú aktuálne cez _Aktualizácia > Omarchy_ v ponuke Omarchy (`Super + Space`).
 
-Omarchy samotná je nainštalovaná ako bežné balíky pacman z [úložiska balíkov Omarchy](https://github.com/omacom-io/omarchy-pkgs), takže aktualizácia nainštaluje [najnovšie vydanie Omarchy](https://github.com/omacom/omarchy/releases), spustí všetky čakajúce migrácie, aby váš systém zosúladila s najnovšou verziou, a aktualizuje všetky systémové balíky z [mirroru Omarchy Arch](https://github.com/omacom-io/omarchy-mirror) a [AUR](https://aur.archlinux.org/) (ak máte nainštalované nejaké balíky AUR).
+Omarchy samotná je nainštalovaná ako bežné balíky pacman z [úložiska balíkov Omarchy](https://github.com/nomarchs/nomarchy-pkgs), takže aktualizácia nainštaluje [najnovšie vydanie Omarchy](https://github.com/nomarchs/nomarchy/releases), spustí všetky čakajúce migrácie, aby váš systém zosúladila s najnovšou verziou, a aktualizuje všetky systémové balíky z [mirroru Omarchy Arch](https://github.com/omacom-io/omarchy-mirror) a [AUR](https://aur.archlinux.org/) (ak máte nainštalované nejaké balíky AUR).
 
 Keď vyjdú nové vydania, napravo od vašich hodín sa zobrazí ikona kruhovej šípky. Kliknite na ňu a proces aktualizácie sa spustí.
 
@@ -10,7 +10,7 @@ Keď vyjdú nové vydania, napravo od vašich hodín sa zobrazí ikona kruhovej 
 
 ### Štyri kanály
 
-Omarchy sa aktualizuje v štyroch kanáloch: stable, RC, edge a dev. Nové inštalácie začínajú na kanáli stable, ktorý sleduje [oficiálne vydania](https://github.com/omacom/omarchy/releases/), ako aj [stabilný mirror Omarchy Arch](https://github.com/omacom-io/omarchy-mirror), ktorý beží o jeden mesiac pozadu za najnovším, aby sme stihli zachytiť všetky nové nekompatibility, ktoré si vyžadujú zmeny konfigurácie, skôr než spôsobia ľuďom problémy.
+Omarchy sa aktualizuje v štyroch kanáloch: stable, RC, edge a dev. Nové inštalácie začínajú na kanáli stable, ktorý sleduje [oficiálne vydania](https://github.com/nomarchs/nomarchy/releases/), ako aj [stabilný mirror Omarchy Arch](https://github.com/omacom-io/omarchy-mirror), ktorý beží o jeden mesiac pozadu za najnovším, aby sme stihli zachytiť všetky nové nekompatibility, ktoré si vyžadujú zmeny konfigurácie, skôr než spôsobia ľuďom problémy.
 
 Ale ak chcete pomôcť odhaľovať tieto potenciálne problémy, môžete bežať na kanáli edge. Ten udrží vaše balíky Omarchy na najnovších vývojových zostaveniach a umožní vám aktualizovať na najnovšie balíky Arch, hneď ako budú k dispozícii. Mali by ste to robiť len vtedy, ak máte skúsenosti s Linuxom a viete, ako obnoviť systém, ktorý má problémy.
 

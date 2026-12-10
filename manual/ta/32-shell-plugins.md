@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 அது shell ஏற்றும் நேரத்தில் செய்யும் அதே சரிபார்ப்புகளை இயக்குகிறது: schema பதிப்பு, தேவையான புலங்கள், ஒதுக்கப்படாத id, பாதுகாப்பான தொடர்புப் பாதைகள் மற்றும் உண்மையில் இருக்கும் entry point கள், நீங்கள் கோரிய ஒவ்வொரு வகைக்கும் entry point, மற்றும் கோப்புறைக்குள் எங்கும் symlink கள் இல்லை.
 
-plugin மேம்பாட்டிற்கு, [shell குறிப்பு](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) மற்றும் [முதல் தரப்பு plugin பட்டியல்](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md) ஐப் பார்க்கவும்.
+plugin மேம்பாட்டிற்கு, [shell குறிப்பு](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) மற்றும் [முதல் தரப்பு plugin பட்டியல்](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md) ஐப் பார்க்கவும்.
 
 ## உங்களுடையதை உலகத்துடன் பகிர்தல்
 

@@ -2,7 +2,7 @@
 
 Omarchy bir ISO kullanılarak kurulur. Tüm diski ele geçiren tam disk kurulumu ile Omarchy'yi bir diskteki ayrılmamış alana yerleştiren boş alan kurulumu arasında seçim yapabilirsiniz — Windows'un veya başka bir işletim sisteminin yanına çift önyükleme bu şekilde yapılır (bkz. [çift önyükleme kurulumu](50-dual-boot-install.md) — önce Windows'ta BitLocker'ı kapatmanız gerekeceğini unutmayın). Her iki durumda da kurulum varsayılan olarak tam şifrelemeyle gelir ve tam disk seçeneği seçilen diski silecektir, bu yüzden mevcut bir diski kullanmadan önce mutlaka yedek alın!
 
-Önce [Omarchy ISO'sunu indirin](https://omarchy.org/), bir USB belleğe yazın (Windows'ta [Rufus](https://rufus.ie/), Mac'te [balenaEtcher](https://etcher.balena.io/), Linux'ta [caligula](https://github.com/ifd3f/caligula) kullanın) ve bilgisayarı bellekten başlatın.
+Önce [Omarchy ISO'sunu indirin](https://github.com/nomarchs/nomarchy), bir USB belleğe yazın (Windows'ta [Rufus](https://rufus.ie/), Mac'te [balenaEtcher](https://etcher.balena.io/), Linux'ta [caligula](https://github.com/ifd3f/caligula) kullanın) ve bilgisayarı bellekten başlatın.
 
 _BIOS'ta Secure Boot ve/veya TPM'yi kapatmalısınız. Omarchy'yi kurabilmek için bunları kapatmanız gerekir. Bunlar Windows ve Microsoft'a bağlı Linux dağıtımları için tasarlanmış Microsoft güvenlik düzenleridir._
 
@@ -40,4 +40,4 @@ Omarchy 50 dil konuşur — omarchy.org ile aynı set — ve varsayılan dil İn
 
 ### Takılırsanız yardım
 
-Takılırsanız, genellikle [topluluk Discord](https://omarchy.org/discord) sunucusundaki _#omarchy-help_ kanalında yardım etmeye istekli birini bulabilirsiniz.
+Takılırsanız, genellikle [topluluk Discord](https://github.com/nomarchs/nomarchy/discussions) sunucusundaki _#omarchy-help_ kanalında yardım etmeye istekli birini bulabilirsiniz.

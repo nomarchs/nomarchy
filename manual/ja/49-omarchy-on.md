@@ -26,4 +26,4 @@ Omarchyは本質的にはArch + Hyprlandですが、Henry Sippが[セットア�
 
 ### 別の何か！
 
-デフォルトとは違う構成でOmarchyを動作させようとしている場合は、[コミュニティDiscord](https://discord.gg/tXFUdasqhY)の#omarchy-on-otherチャンネルに参加してください。
+デフォルトとは違う構成でOmarchyを動作させようとしている場合は、[コミュニティDiscord](https://github.com/nomarchs/nomarchy/discussions)の#omarchy-on-otherチャンネルに参加してください。

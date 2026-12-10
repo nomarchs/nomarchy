@@ -2,7 +2,7 @@
 
 Omarchy 內建支援 **Intel Macs**。目前有幾個已知的限制，但只要你了解並能接受這些限制；你就可以透過安裝 Omarchy，讓你的舊 Mac 重獲新生。
 
-請注意，目前不直接支援安裝在 M 系列 Mac 上。你可以在我們的 [Discord](https://discord.gg/tXFUdasqhY) 中的 #omarchy-on-other 了解這方面的最新狀態。
+請注意，目前不直接支援安裝在 M 系列 Mac 上。你可以在我們的 [Discord](https://github.com/nomarchs/nomarchy/discussions) 中的 #omarchy-on-other 了解這方面的最新狀態。
 
 在一次簡單的測試中，我們僅僅透過安裝 Omarchy，就讓一台 2019 年的 MacBook Pro 獲得了 36% 的效能提升。
 
@@ -39,7 +39,7 @@ Omarchy 目前僅支援作為**唯一**安裝的作業系統。在安裝過程�
 
 ### 已知限制
 
-社群成員持續在為這些挑戰尋找解決方案，所以如果這些問題對你造成困擾，歡迎加入我們 [Discord](https://discord.gg/tXFUdasqhY) 中的 #omarchy-on-other，看看是否有任何最新的解決方法。
+社群成員持續在為這些挑戰尋找解決方案，所以如果這些問題對你造成困擾，歡迎加入我們 [Discord](https://github.com/nomarchs/nomarchy/discussions) 中的 #omarchy-on-other，看看是否有任何最新的解決方法。
 
 #### 配備 T1 晶片的裝置
 

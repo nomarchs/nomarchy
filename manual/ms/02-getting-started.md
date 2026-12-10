@@ -2,7 +2,7 @@
 
 Omarchy dipasang menggunakan ISO. Anda boleh memilih antara pemasangan cakera penuh, yang mengambil alih keseluruhan pemacu, atau pemasangan ruang kosong, yang meletakkan Omarchy dalam ruang yang belum diperuntukkan pada pemacu — begitulah caranya anda melakukan dwi-but bersama Windows atau OS lain (lihat [pemasangan dwi-but](50-dual-boot-install.md) — ambil perhatian bahawa anda perlu mematikan BitLocker dalam Windows terlebih dahulu). Walau apa pun, pemasangan secara lalai menggunakan penyulitan penuh, dan pilihan cakera penuh akan memadam pemacu yang dipilih, jadi pastikan anda membuat sandaran sebelum menggunakan pemacu sedia ada!
 
-[Muat turun ISO Omarchy](https://omarchy.org/) terlebih dahulu, letakkannya pada pemacu USB (gunakan [Rufus](https://rufus.ie/) pada Windows, [balenaEtcher](https://etcher.balena.io/) pada Mac, atau [caligula](https://github.com/ifd3f/caligula) pada Linux), dan but daripadanya.
+[Muat turun ISO Omarchy](https://github.com/nomarchs/nomarchy) terlebih dahulu, letakkannya pada pemacu USB (gunakan [Rufus](https://rufus.ie/) pada Windows, [balenaEtcher](https://etcher.balena.io/) pada Mac, atau [caligula](https://github.com/ifd3f/caligula) pada Linux), dan but daripadanya.
 
 _Anda mesti mematikan Secure Boot dan/atau TPM dalam BIOS. Anda perlu mematikan kedua-duanya untuk dapat memasang Omarchy. Kedua-duanya ialah skim keselamatan Microsoft yang dimaksudkan untuk Windows dan pengedaran Linux yang bersekutu dengan Microsoft._
 
@@ -40,4 +40,4 @@ Omarchy menyokong 50 bahasa — set yang sama seperti omarchy.org — dan bahasa
 
 ### Bantuan jika anda tersekat
 
-Jika anda tersekat, anda biasanya boleh mencari seseorang yang sudi membantu dalam saluran _#omarchy-help_ pada [Discord komuniti](https://omarchy.org/discord).
+Jika anda tersekat, anda biasanya boleh mencari seseorang yang sudi membantu dalam saluran _#omarchy-help_ pada [Discord komuniti](https://github.com/nomarchs/nomarchy/discussions).

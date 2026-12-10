@@ -2,7 +2,7 @@
 
 Omarchy husakinishwa kwa kutumia ISO. Unaweza kuchagua kati ya usakinishaji wa diski nzima, ambao huchukua hifadhi nzima, au usakinishaji wa nafasi tupu, ambao huweka Omarchy kwenye nafasi ambayo haijatengwa kwenye hifadhi — hivyo ndivyo unavyowasha pamoja na Windows au mfumo mwingine wa uendeshaji (angalia [usakinishaji wa kuwasha pamoja](50-dual-boot-install.md) — kumbuka kwamba utahitaji kuzima BitLocker kwenye Windows kwanza). Vyovyote vile, usakinishaji huweka usimbaji fiche kamili kwa chaguo-msingi, na chaguo la diski nzima litafuta hifadhi iliyochaguliwa, kwa hivyo hakikisha umehifadhi nakala kabla ya kutumia hifadhi iliyopo!
 
-[Pakua ISO ya Omarchy](https://omarchy.org/) kwanza, iweke kwenye kifaa cha USB (tumia [Rufus](https://rufus.ie/) kwenye Windows, [balenaEtcher](https://etcher.balena.io/) kwenye Mac, au [caligula](https://github.com/ifd3f/caligula) kwenye Linux), kisha uwashe kutoka kwenye kifaa hicho.
+[Pakua ISO ya Omarchy](https://github.com/nomarchs/nomarchy) kwanza, iweke kwenye kifaa cha USB (tumia [Rufus](https://rufus.ie/) kwenye Windows, [balenaEtcher](https://etcher.balena.io/) kwenye Mac, au [caligula](https://github.com/ifd3f/caligula) kwenye Linux), kisha uwashe kutoka kwenye kifaa hicho.
 
 _Lazima uzime Secure Boot na/au TPM kwenye BIOS. Lazima uzime hizi ili uweze kusakinisha Omarchy. Ni mipango ya usalama ya Microsoft iliyokusudiwa kwa Windows na usambazaji wa Linux unaoshirikiana na Microsoft._
 
@@ -40,4 +40,4 @@ Omarchy huzungumza lugha 50 — seti ile ile kama omarchy.org — na Kiingereza 
 
 ### Msaada ikiwa umekwama
 
-Ikiwa utakwama, kwa kawaida unaweza kupata mtu aliye tayari kusaidia kwenye chaneli ya _#omarchy-help_ kwenye [Discord ya jumuiya](https://omarchy.org/discord).
+Ikiwa utakwama, kwa kawaida unaweza kupata mtu aliye tayari kusaidia kwenye chaneli ya _#omarchy-help_ kwenye [Discord ya jumuiya](https://github.com/nomarchs/nomarchy/discussions).

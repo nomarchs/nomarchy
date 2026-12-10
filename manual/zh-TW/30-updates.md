@@ -2,7 +2,7 @@
 
 Omarchy 和你的套件會透過 Omarchy 選單中的 _Update > Omarchy_（`Super + Space`）保持在最新狀態。
 
-Omarchy 本身是以一般的 pacman 套件形式，從 [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs) 安裝的，因此更新時會安裝 [最新的 Omarchy 版本](https://github.com/omacom/omarchy/releases)，執行所有待處理的遷移，讓你的系統與最新版同步，並從 [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) 和 [AUR](https://aur.archlinux.org/) 更新所有系統套件（如果你有安裝任何 AUR 套件的話）。
+Omarchy 本身是以一般的 pacman 套件形式，從 [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs) 安裝的，因此更新時會安裝 [最新的 Omarchy 版本](https://github.com/nomarchs/nomarchy/releases)，執行所有待處理的遷移，讓你的系統與最新版同步，並從 [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) 和 [AUR](https://aur.archlinux.org/) 更新所有系統套件（如果你有安裝任何 AUR 套件的話）。
 
 有新版本推出時，你的時鐘右側會出現一個圓形箭頭圖示。點一下它，更新程序就會開始。
 
@@ -10,7 +10,7 @@ Omarchy 本身是以一般的 pacman 套件形式，從 [Omarchy Package Reposit
 
 ### 四個更新通道
 
-Omarchy 會沿著四個更新通道更新：stable、RC、edge 和 dev。新安裝的系統會從 stable 通道開始，它會追蹤 [官方版本](https://github.com/omacom/omarchy/releases/)，以及落後最新版一個月的 [stable Omarchy Arch 鏡像站](https://github.com/omacom-io/omarchy-mirror)，這樣我們就能在任何需要調整設定的新不相容問題給大家帶來麻煩之前，先把它們抓出來。
+Omarchy 會沿著四個更新通道更新：stable、RC、edge 和 dev。新安裝的系統會從 stable 通道開始，它會追蹤 [官方版本](https://github.com/nomarchs/nomarchy/releases/)，以及落後最新版一個月的 [stable Omarchy Arch 鏡像站](https://github.com/omacom-io/omarchy-mirror)，這樣我們就能在任何需要調整設定的新不相容問題給大家帶來麻煩之前，先把它們抓出來。
 
 但如果你想幫忙找出那些潛在問題，你可以改用 edge 通道。這會讓你的 Omarchy 套件追蹤最新的開發版組建，也讓你能在 Arch 套件一推出時就更新到最新版。只有在你熟悉 Linux，而且知道如何復原出問題的系統時，才應該這樣做。
 

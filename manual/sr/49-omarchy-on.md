@@ -26,4 +26,4 @@ Omarchy је заиста Arch + Hyprland, али Henry Sipp је [пренео 
 
 ### Нешто друго!
 
-Ако покушаваш да натераш Omarchy да ради на конфигурацији која није подразумевана, требало би да се придружиш каналу #omarchy-on-other на [Discord-у наше заједнице](https://discord.gg/tXFUdasqhY).
+Ако покушаваш да натераш Omarchy да ради на конфигурацији која није подразумевана, требало би да се придружиш каналу #omarchy-on-other на [Discord-у наше заједнице](https://github.com/nomarchs/nomarchy/discussions).

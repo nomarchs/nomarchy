@@ -26,4 +26,4 @@ Omarchy este cu adevărat Arch + Hyprland, dar Henry Sipp a [portat esența conf
 
 ### Altceva!
 
-Dacă încerci să faci Omarchy să ruleze pe o configurație care nu este cea implicită, ar trebui să te alături canalului #omarchy-on-other pe [Discordul comunității noastre](https://discord.gg/tXFUdasqhY).
+Dacă încerci să faci Omarchy să ruleze pe o configurație care nu este cea implicită, ar trebui să te alături canalului #omarchy-on-other pe [Discordul comunității noastre](https://github.com/nomarchs/nomarchy/discussions).

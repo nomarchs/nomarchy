@@ -2,7 +2,7 @@
 
 Ang Omarchy at ang iyong mga package ay pinapanatiling up to date sa pamamagitan ng _Update > Omarchy_ sa menu ng Omarchy (`Super + Space`).
 
-Ang Omarchy mismo ay naka-install bilang mga regular na pacman package mula sa [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs), kaya mag-i-install ang isang update ng [pinakabagong release ng Omarchy](https://github.com/omacom/omarchy/releases), patatakbuhin ang anumang nakabinbing migration para i-sync ang iyong system sa pinakabago, at ia-update ang lahat ng system package mula sa [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) at [AUR](https://aur.archlinux.org/) (kung may na-install kang anumang AUR package).
+Ang Omarchy mismo ay naka-install bilang mga regular na pacman package mula sa [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs), kaya mag-i-install ang isang update ng [pinakabagong release ng Omarchy](https://github.com/nomarchs/nomarchy/releases), patatakbuhin ang anumang nakabinbing migration para i-sync ang iyong system sa pinakabago, at ia-update ang lahat ng system package mula sa [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) at [AUR](https://aur.archlinux.org/) (kung may na-install kang anumang AUR package).
 
 Kapag may mga bagong release, may lalabas na icon na bilog na arrow sa kanan ng iyong orasan. I-click ito at magsisimula ang proseso ng pag-update.
 
@@ -10,7 +10,7 @@ Kapag may mga bagong release, may lalabas na icon na bilog na arrow sa kanan ng 
 
 ### Apat na channel
 
-Ang Omarchy ay ina-update sa apat na channel: stable, RC, edge, at dev. Nagsisimula ang mga bagong installation sa stable channel, na sumusunod sa mga [opisyal na release](https://github.com/omacom/omarchy/releases/), pati na rin sa [stable na Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) na isang buwang nahuhuli sa pinakabago, para mahuli namin ang anumang bagong incompatibility na nangangailangan ng mga pagbabago sa config bago pa man ito magdulot ng problema sa mga tao.
+Ang Omarchy ay ina-update sa apat na channel: stable, RC, edge, at dev. Nagsisimula ang mga bagong installation sa stable channel, na sumusunod sa mga [opisyal na release](https://github.com/nomarchs/nomarchy/releases/), pati na rin sa [stable na Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) na isang buwang nahuhuli sa pinakabago, para mahuli namin ang anumang bagong incompatibility na nangangailangan ng mga pagbabago sa config bago pa man ito magdulot ng problema sa mga tao.
 
 Pero kung gusto mong tumulong na matukoy ang mga posibleng isyung iyon, maaari kang gumamit ng edge channel. Panatilihin niyon na sumusunod ang iyong mga Omarchy package sa pinakabagong development build, at hahayaan kang mag-update sa pinakabagong mga Arch package sa sandaling maging available ang mga ito. Gawin mo lang ito kung may karanasan ka na sa Linux, at marunong kang mag-recover ng system na nagkaproblema.
 

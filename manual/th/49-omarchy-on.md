@@ -26,4 +26,4 @@ Omarchy จริง ๆ คือ Arch + Hyprland แต่ Henry Sipp ได�
 
 ### อย่างอื่น!
 
-ถ้าคุณกำลังพยายามทำให้ Omarchy รันบนการกำหนดค่าที่ไม่ใช่ค่าเริ่มต้น คุณควรเข้าร่วมช่อง #omarchy-on-other บน [Discord ชุมชนของเรา](https://discord.gg/tXFUdasqhY)
+ถ้าคุณกำลังพยายามทำให้ Omarchy รันบนการกำหนดค่าที่ไม่ใช่ค่าเริ่มต้น คุณควรเข้าร่วมช่อง #omarchy-on-other บน [Discord ชุมชนของเรา](https://github.com/nomarchs/nomarchy/discussions)

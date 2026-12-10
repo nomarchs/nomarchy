@@ -2,7 +2,7 @@
 
 Omarchy ina usaidizi uliojengewa ndani kwa **Intel Macs**. Kuna mapungufu machache yanayojulikana kwa sasa, lakini mradi tu unayafahamu na uko sawa nayo; unaweza kuipa uhai mpya Mac zako za zamani kwa kupakia Omarchy.
 
-Tafadhali kumbuka kuwa kusakinisha kwenye Mac ya mfululizo wa M hakusaidiwi moja kwa moja kwa sasa. Unaweza kujua zaidi kuhusu hali ya hili katika #omarchy-on-other katika [Discord](https://discord.gg/tXFUdasqhY) yetu.
+Tafadhali kumbuka kuwa kusakinisha kwenye Mac ya mfululizo wa M hakusaidiwi moja kwa moja kwa sasa. Unaweza kujua zaidi kuhusu hali ya hili katika #omarchy-on-other katika [Discord](https://github.com/nomarchs/nomarchy/discussions) yetu.
 
 Katika jaribio rahisi, tuliweza kupata ongezeko la utendaji la 36% kwenye MacBook Pro ya 2019 kwa kusakinisha tu Omarchy.
 
@@ -39,7 +39,7 @@ Kisakinishi hugundua vifaa vya Mac na kutumia marekebisho yanayohitajika kiotoma
 
 ### Mapungufu Yanayojulikana
 
-Wanachama wa jumuiya wanafanya kazi kila mara kutafuta suluhisho za changamoto hizi, kwa hivyo kama hizi ni tatizo kwako, jiunge na #omarchy-on-other katika [Discord](https://discord.gg/tXFUdasqhY) yetu na uone kama kuna mbinu zozote za kisasa za kuzitatua.
+Wanachama wa jumuiya wanafanya kazi kila mara kutafuta suluhisho za changamoto hizi, kwa hivyo kama hizi ni tatizo kwako, jiunge na #omarchy-on-other katika [Discord](https://github.com/nomarchs/nomarchy/discussions) yetu na uone kama kuna mbinu zozote za kisasa za kuzitatua.
 
 #### Vifaa vyenye Chip ya T1
 

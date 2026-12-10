@@ -26,4 +26,4 @@ Omarchy sebenarnya adalah Arch + Hyprland, tetapi Henry Sipp telah [memindahkan 
 
 ### Sesuatu yang lain!
 
-Jika kamu mencoba menjalankan Omarchy pada konfigurasi yang bukan bawaan, kamu harus bergabung dengan kanal #omarchy-on-other di [Discord komunitas](https://discord.gg/tXFUdasqhY) kami.
+Jika kamu mencoba menjalankan Omarchy pada konfigurasi yang bukan bawaan, kamu harus bergabung dengan kanal #omarchy-on-other di [Discord komunitas](https://github.com/nomarchs/nomarchy/discussions) kami.

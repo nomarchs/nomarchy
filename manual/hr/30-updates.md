@@ -2,7 +2,7 @@
 
 Omarchy i vaše pakete održavate ažurnima putem _Ažuriranje > Omarchy_ u izborniku Omarchy (`Super + Space`).
 
-Sam Omarchy instaliran je kao obični pacman paketi iz [Omarchy repozitorija paketa](https://github.com/omacom-io/omarchy-pkgs), pa ažuriranje instalira [najnovije izdanje Omarchyja](https://github.com/omacom/omarchy/releases), pokreće sve migracije na čekanju kako bi vaš sustav uskladio s najnovijim stanjem i ažurira sve sistemske pakete iz [Omarchy Arch mirrora](https://github.com/omacom-io/omarchy-mirror) i [AUR](https://aur.archlinux.org/) (ako ste instalirali bilo kakve AUR pakete).
+Sam Omarchy instaliran je kao obični pacman paketi iz [Omarchy repozitorija paketa](https://github.com/nomarchs/nomarchy-pkgs), pa ažuriranje instalira [najnovije izdanje Omarchyja](https://github.com/nomarchs/nomarchy/releases), pokreće sve migracije na čekanju kako bi vaš sustav uskladio s najnovijim stanjem i ažurira sve sistemske pakete iz [Omarchy Arch mirrora](https://github.com/omacom-io/omarchy-mirror) i [AUR](https://aur.archlinux.org/) (ako ste instalirali bilo kakve AUR pakete).
 
 Kad budu objavljena nova izdanja, desno od vašeg sata pojavit će se ikona kružne strelice. Kliknite je i postupak ažuriranja će započeti.
 
@@ -10,7 +10,7 @@ Kad budu objavljena nova izdanja, desno od vašeg sata pojavit će se ikona kru�
 
 ### Četiri kanala
 
-Omarchy se ažurira kroz četiri kanala: stable, RC, edge i dev. Nove instalacije započinju na kanalu stable, koji prati [službena izdanja](https://github.com/omacom/omarchy/releases/), kao i [stabilni Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) koji kasni mjesec dana za najnovijim, kako bismo mogli uhvatiti sve nove nekompatibilnosti koje zahtijevaju promjene konfiguracije prije nego što ljudima stvore probleme.
+Omarchy se ažurira kroz četiri kanala: stable, RC, edge i dev. Nove instalacije započinju na kanalu stable, koji prati [službena izdanja](https://github.com/nomarchs/nomarchy/releases/), kao i [stabilni Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) koji kasni mjesec dana za najnovijim, kako bismo mogli uhvatiti sve nove nekompatibilnosti koje zahtijevaju promjene konfiguracije prije nego što ljudima stvore probleme.
 
 Ali ako želite pomoći u otkrivanju tih potencijalnih problema, možete koristiti kanal edge. Tako će vaši Omarchy paketi pratiti najnovije razvojne buildove i moći ćete ažurirati na najnovije Arch pakete čim postanu dostupni. To biste trebali raditi samo ako ste iskusni s Linuxom i znate kako oporaviti sustav koji ima probleme.
 

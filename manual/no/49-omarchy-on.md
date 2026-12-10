@@ -26,4 +26,4 @@ Omarchy er egentlig Arch + Hyprland, men Henry Sipp har [portert essensen av opp
 
 ### Noe annet!
 
-Hvis du prøver å få Omarchy til å kjøre på en konfigurasjon som ikke er standarden, bør du bli med i #omarchy-on-other-kanalen på [fellesskaps-Discorden](https://discord.gg/tXFUdasqhY) vår.
+Hvis du prøver å få Omarchy til å kjøre på en konfigurasjon som ikke er standarden, bør du bli med i #omarchy-on-other-kanalen på [fellesskaps-Discorden](https://github.com/nomarchs/nomarchy/discussions) vår.

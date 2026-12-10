@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Það keyrir sömu athuganir og shellið gerir við hleðslutíma: skemaútgáfuna, nauðsynlegu reitina, kenni sem er ekki frátekið, inngangspunkta sem eru öruggar afstæðar slóðir og eru raunverulega til, inngangspunkt fyrir hverja tegund sem þú gerðir tilkall til, og enga tákntengla neins staðar inni í möppunni.
 
-Fyrir viðbótarþróun, sjá [shell-tilvísunina](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) og [fyrstu-flokks viðbótakatalóginn](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Fyrir viðbótarþróun, sjá [shell-tilvísunina](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) og [fyrstu-flokks viðbótakatalóginn](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Að deila þinni með heiminum
 

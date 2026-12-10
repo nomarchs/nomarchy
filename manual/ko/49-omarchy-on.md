@@ -26,4 +26,4 @@ Omarchy는 실제로 Arch + Hyprland이지만, Henry Sipp가 [설정의 핵심�
 
 ### 그 밖의 무언가!
 
-기본이 아닌 설정에서 Omarchy를 실행하려고 시도하고 있다면 [커뮤니티 Discord](https://discord.gg/tXFUdasqhY)의 #omarchy-on-other 채널에 참여하세요.
+기본이 아닌 설정에서 Omarchy를 실행하려고 시도하고 있다면 [커뮤니티 Discord](https://github.com/nomarchs/nomarchy/discussions)의 #omarchy-on-other 채널에 참여하세요.

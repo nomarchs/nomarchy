@@ -2,7 +2,7 @@
 
 Omarchy turi integruotą **Intel Macs** palaikymą. Šiuo metu yra keletas žinomų apribojimų, bet jei juos žinote ir jie jums tinka, įdiegę Omarchy galite įpūsti naujos gyvybės savo seniems Mac kompiuteriams.
 
-Atkreipkite dėmesį, kad diegimas M serijos Mac kompiuteriuose šiuo metu tiesiogiai nepalaikomas. Daugiau apie tai galite sužinoti #omarchy-on-other kanale mūsų [Discord](https://discord.gg/tXFUdasqhY).
+Atkreipkite dėmesį, kad diegimas M serijos Mac kompiuteriuose šiuo metu tiesiogiai nepalaikomas. Daugiau apie tai galite sužinoti #omarchy-on-other kanale mūsų [Discord](https://github.com/nomarchs/nomarchy/discussions).
 
 Atlikdami paprastą testą, vien įdiegę Omarchy 2019 m. MacBook Pro sugebėjome pasiekti 36% našumo padidėjimą.
 
@@ -39,7 +39,7 @@ Diegimo programa aptinka Mac aparatinę įrangą ir automatiškai pritaiko reiki
 
 ### Žinomi apribojimai
 
-Bendruomenės nariai nuolat dirba spręsdami šiuos iššūkius, todėl, jei tai jums kelia problemų, prisijunkite prie #omarchy-on-other mūsų [Discord](https://discord.gg/tXFUdasqhY) ir pažiūrėkite, ar nėra naujausių būdų jiems išspręsti.
+Bendruomenės nariai nuolat dirba spręsdami šiuos iššūkius, todėl, jei tai jums kelia problemų, prisijunkite prie #omarchy-on-other mūsų [Discord](https://github.com/nomarchs/nomarchy/discussions) ir pažiūrėkite, ar nėra naujausių būdų jiems išspręsti.
 
 #### Įrenginiai su T1 lustu
 

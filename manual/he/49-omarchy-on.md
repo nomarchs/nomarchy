@@ -26,4 +26,4 @@ Omarchy הוא באמת Arch + Hyprland, אך Henry Sipp [העביר את מהו
 
 ### משהו אחר!
 
-אם אתם מנסים להפעיל את Omarchy על תצורה שאינה ברירת המחדל, כדאי להצטרף לערוץ #omarchy-on-other ב[Discord הקהילתי שלנו](https://discord.gg/tXFUdasqhY).
+אם אתם מנסים להפעיל את Omarchy על תצורה שאינה ברירת המחדל, כדאי להצטרף לערוץ #omarchy-on-other ב[Discord הקהילתי שלנו](https://github.com/nomarchs/nomarchy/discussions).

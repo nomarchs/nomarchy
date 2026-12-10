@@ -2,7 +2,7 @@
 
 Omarchy এবং আপনার প্যাকেজগুলো Omarchy মেনুতে (`Super + Space`) _Update > Omarchy_ দিয়ে হালনাগাদ রাখা হয়।
 
-Omarchy নিজেই [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs) থেকে নিয়মিত pacman প্যাকেজ হিসেবে ইনস্টল করা হয়, তাই একটি আপডেট [সর্বশেষ Omarchy রিলিজ](https://github.com/omacom/omarchy/releases) ইনস্টল করে, আপনার সিস্টেমকে সর্বশেষ সংস্করণের সঙ্গে মিলিয়ে নিতে বকেয়া যেকোনো মাইগ্রেশন চালায়, এবং [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) ও [AUR](https://aur.archlinux.org/) থেকে সব সিস্টেম প্যাকেজ আপডেট করে (যদি আপনি কোনো AUR প্যাকেজ ইনস্টল করে থাকেন)।
+Omarchy নিজেই [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs) থেকে নিয়মিত pacman প্যাকেজ হিসেবে ইনস্টল করা হয়, তাই একটি আপডেট [সর্বশেষ Omarchy রিলিজ](https://github.com/nomarchs/nomarchy/releases) ইনস্টল করে, আপনার সিস্টেমকে সর্বশেষ সংস্করণের সঙ্গে মিলিয়ে নিতে বকেয়া যেকোনো মাইগ্রেশন চালায়, এবং [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) ও [AUR](https://aur.archlinux.org/) থেকে সব সিস্টেম প্যাকেজ আপডেট করে (যদি আপনি কোনো AUR প্যাকেজ ইনস্টল করে থাকেন)।
 
 নতুন রিলিজ আসলে, আপনার ঘড়ির ডানদিকে একটি বৃত্তাকার তীরের আইকন দেখা যাবে। তাতে ক্লিক করলেই আপডেট প্রক্রিয়া শুরু হবে।
 
@@ -10,7 +10,7 @@ Omarchy নিজেই [Omarchy Package Repository](https://github.com/omacom-i
 
 ### চারটি চ্যানেল
 
-Omarchy চারটি চ্যানেল ধরে আপডেট করা হয়: stable, RC, edge, এবং dev। নতুন ইনস্টলেশনগুলো stable চ্যানেলে শুরু হয়, যা [অফিসিয়াল রিলিজগুলো](https://github.com/omacom/omarchy/releases/) অনুসরণ করে, সেই সঙ্গে [stable Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) অনুসরণ করে যা সর্বশেষ সংস্করণের চেয়ে এক মাস পিছিয়ে চলে, যাতে কোনো কনফিগ পরিবর্তনের প্রয়োজন হয় এমন নতুন অসামঞ্জস্য মানুষের জন্য সমস্যা তৈরি করার আগেই আমরা সেগুলো ধরতে পারি।
+Omarchy চারটি চ্যানেল ধরে আপডেট করা হয়: stable, RC, edge, এবং dev। নতুন ইনস্টলেশনগুলো stable চ্যানেলে শুরু হয়, যা [অফিসিয়াল রিলিজগুলো](https://github.com/nomarchs/nomarchy/releases/) অনুসরণ করে, সেই সঙ্গে [stable Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror) অনুসরণ করে যা সর্বশেষ সংস্করণের চেয়ে এক মাস পিছিয়ে চলে, যাতে কোনো কনফিগ পরিবর্তনের প্রয়োজন হয় এমন নতুন অসামঞ্জস্য মানুষের জন্য সমস্যা তৈরি করার আগেই আমরা সেগুলো ধরতে পারি।
 
 কিন্তু আপনি যদি সেই সম্ভাব্য সমস্যাগুলো খুঁজে বের করতে সাহায্য করতে চান, তাহলে আপনি edge চ্যানেলে চলতে পারেন। এটি আপনার Omarchy প্যাকেজগুলোকে সর্বশেষ ডেভেলপমেন্ট বিল্ড অনুসরণ করিয়ে রাখবে, এবং সর্বশেষ Arch প্যাকেজগুলো পাওয়া মাত্রই সেগুলোতে আপডেট করতে দেবে। আপনি শুধু তখনই এটি করবেন যদি আপনি Linux-এ অভিজ্ঞ হন, এবং সমস্যায় পড়া একটি সিস্টেম কীভাবে ঠিক করতে হয় তা জানেন।
 

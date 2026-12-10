@@ -26,4 +26,4 @@
 
 ### Κάτι άλλο!
 
-Αν προσπαθείς να κάνεις το Omarchy να τρέχει σε μια διαμόρφωση που δεν είναι η προεπιλεγμένη, πρέπει να μπεις στο κανάλι #omarchy-on-other στο [κοινοτικό Discord](https://discord.gg/tXFUdasqhY) μας.
+Αν προσπαθείς να κάνεις το Omarchy να τρέχει σε μια διαμόρφωση που δεν είναι η προεπιλεγμένη, πρέπει να μπεις στο κανάλι #omarchy-on-other στο [κοινοτικό Discord](https://github.com/nomarchs/nomarchy/discussions) μας.

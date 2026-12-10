@@ -2,7 +2,7 @@
 
 يتم الحفاظ على تحديث Omarchy وحزمك من خلال _تحديث > Omarchy_ في قائمة Omarchy ‏(`Super + Space`).
 
-Omarchy نفسه مُثبَّت كحزم pacman عادية من [مستودع حزم Omarchy](https://github.com/omacom-io/omarchy-pkgs)، لذا فإن التحديث يُثبِّت [أحدث إصدار من Omarchy](https://github.com/omacom/omarchy/releases)، ويُشغِّل أي عمليات ترحيل معلّقة لمزامنة نظامك مع الأحدث، ويُحدِّث جميع حزم النظام من [مرآة Omarchy Arch](https://github.com/omacom-io/omarchy-mirror) و[AUR](https://aur.archlinux.org/) (إذا كنت قد ثبّتَّ أي حزم AUR).
+Omarchy نفسه مُثبَّت كحزم pacman عادية من [مستودع حزم Omarchy](https://github.com/nomarchs/nomarchy-pkgs)، لذا فإن التحديث يُثبِّت [أحدث إصدار من Omarchy](https://github.com/nomarchs/nomarchy/releases)، ويُشغِّل أي عمليات ترحيل معلّقة لمزامنة نظامك مع الأحدث، ويُحدِّث جميع حزم النظام من [مرآة Omarchy Arch](https://github.com/omacom-io/omarchy-mirror) و[AUR](https://aur.archlinux.org/) (إذا كنت قد ثبّتَّ أي حزم AUR).
 
 عند صدور إصدارات جديدة، ستظهر أيقونة سهم دائري على يمين ساعتك. انقر عليها وستبدأ عملية التحديث.
 
@@ -10,7 +10,7 @@ Omarchy نفسه مُثبَّت كحزم pacman عادية من [مستودع ح
 
 ### أربع قنوات
 
-يتم تحديث Omarchy عبر أربع قنوات: stable وRC وedge وdev. تبدأ عمليات التثبيت الجديدة على قناة stable، التي تتبع [الإصدارات الرسمية](https://github.com/omacom/omarchy/releases/)، بالإضافة إلى [مرآة Omarchy Arch المستقرة](https://github.com/omacom-io/omarchy-mirror) التي تتأخر بشهر واحد عن الأحدث، حتى نتمكن من اكتشاف أي حالات عدم توافق جديدة تتطلب تغييرات في الإعدادات قبل أن تسبب مشاكل للناس.
+يتم تحديث Omarchy عبر أربع قنوات: stable وRC وedge وdev. تبدأ عمليات التثبيت الجديدة على قناة stable، التي تتبع [الإصدارات الرسمية](https://github.com/nomarchs/nomarchy/releases/)، بالإضافة إلى [مرآة Omarchy Arch المستقرة](https://github.com/omacom-io/omarchy-mirror) التي تتأخر بشهر واحد عن الأحدث، حتى نتمكن من اكتشاف أي حالات عدم توافق جديدة تتطلب تغييرات في الإعدادات قبل أن تسبب مشاكل للناس.
 
 لكن إذا كنت ترغب في المساعدة على اكتشاف تلك المشاكل المحتملة، فيمكنك التشغيل على قناة edge. سيؤدي ذلك إلى بقاء حزم Omarchy لديك متتبعة لأحدث بنى التطوير، ويتيح لك التحديث إلى أحدث حزم Arch بمجرد توفرها. يجب ألا تفعل هذا إلا إذا كنت متمرسًا في Linux، وتعرف كيفية استعادة نظام يعاني من مشاكل.
 

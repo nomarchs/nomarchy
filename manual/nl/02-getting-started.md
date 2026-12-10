@@ -2,7 +2,7 @@
 
 Omarchy wordt geïnstalleerd met behulp van een ISO. Je kunt kiezen tussen een installatie op de volledige schijf, die de hele schijf overneemt, of een installatie in vrije ruimte, die Omarchy in de niet-toegewezen ruimte op een schijf plaatst — zo dual-boot je naast Windows of een ander OS (zie [dual-boot-installatie](50-dual-boot-install.md) — let op dat je eerst BitLocker in Windows moet uitschakelen). Hoe dan ook is de installatie standaard volledig versleuteld, en de optie voor de volledige schijf wist de geselecteerde schijf, dus zorg ervoor dat je een back-up maakt voordat je een bestaande schijf gebruikt!
 
-[Download de Omarchy ISO](https://omarchy.org/) eerst, zet hem op een USB-stick (gebruik [Rufus](https://rufus.ie/) op Windows, [balenaEtcher](https://etcher.balena.io/) op Mac, of [caligula](https://github.com/ifd3f/caligula) op Linux), en start op vanaf de stick.
+[Download de Omarchy ISO](https://github.com/nomarchs/nomarchy) eerst, zet hem op een USB-stick (gebruik [Rufus](https://rufus.ie/) op Windows, [balenaEtcher](https://etcher.balena.io/) op Mac, of [caligula](https://github.com/ifd3f/caligula) op Linux), en start op vanaf de stick.
 
 _Je moet Secure Boot en/of TPM uitschakelen in de BIOS. Je moet deze uitschakelen om Omarchy te kunnen installeren. Het zijn Microsoft-beveiligingsschema's bedoeld voor Windows en aan Microsoft gelieerde Linux-distributies._
 
@@ -40,4 +40,4 @@ Omarchy spreekt 50 talen — dezelfde set als omarchy.org — en Engels is de st
 
 ### Hulp als je vastloopt
 
-Als je vastloopt, kun je meestal iemand vinden die bereid is te helpen in het _#omarchy-help_-kanaal op [de community Discord](https://omarchy.org/discord).
+Als je vastloopt, kun je meestal iemand vinden die bereid is te helpen in het _#omarchy-help_-kanaal op [de community Discord](https://github.com/nomarchs/nomarchy/discussions).

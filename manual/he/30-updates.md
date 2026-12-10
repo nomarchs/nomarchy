@@ -2,7 +2,7 @@
 
 Omarchy והחבילות שלך נשמרים מעודכנים דרך _Update > Omarchy_ בתפריט Omarchy (`Super + Space`).
 
-Omarchy עצמה מותקנת כחבילות pacman רגילות מתוך [מאגר החבילות של Omarchy](https://github.com/omacom-io/omarchy-pkgs), כך שעדכון מתקין את [הגרסה האחרונה של Omarchy](https://github.com/omacom/omarchy/releases), מריץ את כל המיגרציות הממתינות כדי לסנכרן את המערכת שלך עם הגרסה האחרונה, ומעדכן את כל חבילות המערכת מתוך [מראת Arch של Omarchy](https://github.com/omacom-io/omarchy-mirror) ו-[AUR](https://aur.archlinux.org/) (אם התקנת חבילות AUR כלשהן).
+Omarchy עצמה מותקנת כחבילות pacman רגילות מתוך [מאגר החבילות של Omarchy](https://github.com/nomarchs/nomarchy-pkgs), כך שעדכון מתקין את [הגרסה האחרונה של Omarchy](https://github.com/nomarchs/nomarchy/releases), מריץ את כל המיגרציות הממתינות כדי לסנכרן את המערכת שלך עם הגרסה האחרונה, ומעדכן את כל חבילות המערכת מתוך [מראת Arch של Omarchy](https://github.com/omacom-io/omarchy-mirror) ו-[AUR](https://aur.archlinux.org/) (אם התקנת חבילות AUR כלשהן).
 
 כשמתפרסמות גרסאות חדשות, יופיע סמל של חץ מעגלי מימין לשעון שלך. לחץ עליו ותהליך העדכון יתחיל.
 
@@ -10,7 +10,7 @@ Omarchy עצמה מותקנת כחבילות pacman רגילות מתוך [מא�
 
 ### ארבעה ערוצים
 
-Omarchy מתעדכנת לאורך ארבעה ערוצים: stable, RC, edge ו-dev. התקנות חדשות מתחילות בערוץ stable, שעוקב אחר [הגרסאות הרשמיות](https://github.com/omacom/omarchy/releases/), וגם אחר [מראת Arch היציבה של Omarchy](https://github.com/omacom-io/omarchy-mirror) שרצה חודש אחד מאחורי הגרסה האחרונה, כדי שנוכל לתפוס כל חוסר תאימות חדש שדורש שינויי תצורה לפני שהוא גורם בעיות לאנשים.
+Omarchy מתעדכנת לאורך ארבעה ערוצים: stable, RC, edge ו-dev. התקנות חדשות מתחילות בערוץ stable, שעוקב אחר [הגרסאות הרשמיות](https://github.com/nomarchs/nomarchy/releases/), וגם אחר [מראת Arch היציבה של Omarchy](https://github.com/omacom-io/omarchy-mirror) שרצה חודש אחד מאחורי הגרסה האחרונה, כדי שנוכל לתפוס כל חוסר תאימות חדש שדורש שינויי תצורה לפני שהוא גורם בעיות לאנשים.
 
 אבל אם תרצה לעזור לזהות את הבעיות הפוטנציאליות האלה, תוכל לרוץ על ערוץ edge. זה ישמור את חבילות Omarchy שלך מעודכנות לפי בניית הפיתוח האחרונות, ויאפשר לך להתעדכן לחבילות Arch האחרונות ברגע שהן זמינות. כדאי לעשות זאת רק אם אתה מנוסה ב-Linux, ויודע איך לשחזר מערכת שיש בה בעיות.
 

@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 זה מריץ את אותן בדיקות שהמעטפת עושה בזמן הטעינה: גרסת הסכמה, השדות הנדרשים, מזהה שאינו שמור, נקודות כניסה שהן נתיבים יחסיים בטוחים וקיימות בפועל, נקודת כניסה עבור כל סוג שטענתם לו, וללא קישורים סמליים בכל מקום בתוך התיקייה.
 
-לפיתוח תוספים, ראו את [הפניית המעטפת](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) ואת [קטלוג תוספי הצד הראשון](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+לפיתוח תוספים, ראו את [הפניית המעטפת](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) ואת [קטלוג תוספי הצד הראשון](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## שיתוף שלכם עם העולם
 

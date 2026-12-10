@@ -2,7 +2,7 @@
 
 Omarchy 使用 ISO 來安裝。你可以選擇全磁碟安裝，也就是接管整個磁碟機；或是空閒空間安裝，也就是把 Omarchy 裝進磁碟機上未配置的空間——這就是與 Windows 或其他作業系統並存雙重開機的方式（請參閱 [雙重開機安裝](50-dual-boot-install.md)——請注意，你必須先在 Windows 中關閉 BitLocker）。無論選哪一種，安裝預設都會使用完整加密，而全磁碟選項會清除所選磁碟機的內容，所以使用現有磁碟機之前，務必先做好備份！
 
-先[下載 Omarchy ISO](https://omarchy.org/)，把它放進 USB 隨身碟（在 Windows 上使用 [Rufus](https://rufus.ie/)，在 Mac 上使用 [balenaEtcher](https://etcher.balena.io/)，在 Linux 上使用 [caligula](https://github.com/ifd3f/caligula)），然後從隨身碟開機。
+先[下載 Omarchy ISO](https://github.com/nomarchs/nomarchy)，把它放進 USB 隨身碟（在 Windows 上使用 [Rufus](https://rufus.ie/)，在 Mac 上使用 [balenaEtcher](https://etcher.balena.io/)，在 Linux 上使用 [caligula](https://github.com/ifd3f/caligula)），然後從隨身碟開機。
 
 _你必須在 BIOS 中關閉 Secure Boot 和/或 TPM。你必須關閉這些功能，才能安裝 Omarchy。它們是 Microsoft 為 Windows 和與 Microsoft 有關聯的 Linux 發行版設計的安全機制。_
 
@@ -40,4 +40,4 @@ Omarchy 支援 50 種語言——和 omarchy.org 相同的語言集合——預�
 
 ### 卡住了需要求助
 
-如果你卡住了，通常可以在[社群 Discord](https://omarchy.org/discord) 的 _#omarchy-help_ 頻道找到願意幫忙的人。
+如果你卡住了，通常可以在[社群 Discord](https://github.com/nomarchs/nomarchy/discussions) 的 _#omarchy-help_ 頻道找到願意幫忙的人。

@@ -26,4 +26,4 @@ Omarchy en realidad es Arch + Hyprland, pero Henry Sipp ha [llevado la esencia d
 
 ### ¡Otra cosa!
 
-Si estás tratando de que Omarchy funcione en una configuración que no es la predeterminada, deberías unirte al canal #omarchy-on-other en [nuestro Discord de la comunidad](https://discord.gg/tXFUdasqhY).
+Si estás tratando de que Omarchy funcione en una configuración que no es la predeterminada, deberías unirte al canal #omarchy-on-other en [nuestro Discord de la comunidad](https://github.com/nomarchs/nomarchy/discussions).

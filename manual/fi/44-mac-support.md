@@ -2,7 +2,7 @@
 
 Omarchyssa on sisäänrakennettu tuki **Intel Maceille**. Tällä hetkellä tiedossa on pari rajoitusta, mutta kunhan tiedät ne ja ne sopivat sinulle, voit puhaltaa vanhoihin Maceihisi uutta elämää asentamalla Omarchyn.
 
-Huomaa, että asentaminen M-sarjan Maciin ei ole tällä hetkellä suoraan tuettua. Lisätietoja tämän tilanteesta löydät kanavalta #omarchy-on-other [Discordissamme](https://discord.gg/tXFUdasqhY).
+Huomaa, että asentaminen M-sarjan Maciin ei ole tällä hetkellä suoraan tuettua. Lisätietoja tämän tilanteesta löydät kanavalta #omarchy-on-other [Discordissamme](https://github.com/nomarchs/nomarchy/discussions).
 
 Yksinkertaisessa testissä saimme vuoden 2019 MacBook Prohon 36% lisää suorituskykyä pelkästään asentamalla Omarchyn.
 
@@ -39,7 +39,7 @@ Asennusohjelma tunnistaa Mac-laitteiston ja ottaa tarvittavat korjaukset käytt�
 
 ### Tunnetut rajoitukset
 
-Yhteisön jäsenet työstävät näihin haasteisiin jatkuvasti ratkaisuja, joten jos nämä ovat sinulle ongelma, liity kanavalle #omarchy-on-other [Discordissamme](https://discord.gg/tXFUdasqhY) ja katso, onko niiden ratkaisemiseen jo ajantasaisia keinoja.
+Yhteisön jäsenet työstävät näihin haasteisiin jatkuvasti ratkaisuja, joten jos nämä ovat sinulle ongelma, liity kanavalle #omarchy-on-other [Discordissamme](https://github.com/nomarchs/nomarchy/discussions) ja katso, onko niiden ratkaisemiseen jo ajantasaisia keinoja.
 
 #### Laitteet, joissa on T1-siru
 

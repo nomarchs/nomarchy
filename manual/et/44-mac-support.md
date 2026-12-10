@@ -2,7 +2,7 @@
 
 Omarchyl on sisseehitatud tugi **Intel Macidele**. Praegu on paar teadaolevat piirangut, kuid kui sa oled neist teadlik ja need sobivad sulle, saad oma vanadele Macidele Omarchy paigaldamisega uue elu sisse puhuda.
 
-Pane tähele, et M-seeria Macile paigaldamine ei ole praegu otseselt toetatud. Selle seisu kohta saad lähemalt teada kanalil #omarchy-on-other meie [Discordis](https://discord.gg/tXFUdasqhY).
+Pane tähele, et M-seeria Macile paigaldamine ei ole praegu otseselt toetatud. Selle seisu kohta saad lähemalt teada kanalil #omarchy-on-other meie [Discordis](https://github.com/nomarchs/nomarchy/discussions).
 
 Lihtsas testis suutsime 2019. aasta MacBook Prol saavutada 36% jõudluse kasvu ainuüksi Omarchy paigaldamisega.
 
@@ -39,7 +39,7 @@ Paigaldaja tuvastab Maci riistvara ja rakendab vajalikud parandused automaatselt
 
 ### Teadaolevad piirangud
 
-Kogukonna liikmed töötavad pidevalt nende väljakutsete lahenduste kallal, nii et kui need on sinu jaoks probleemsed, liitu kanaliga #omarchy-on-other meie [Discordis](https://discord.gg/tXFUdasqhY) ja vaata, kas nende lahendamiseks on ajakohaseid meetodeid.
+Kogukonna liikmed töötavad pidevalt nende väljakutsete lahenduste kallal, nii et kui need on sinu jaoks probleemsed, liitu kanaliga #omarchy-on-other meie [Discordis](https://github.com/nomarchs/nomarchy/discussions) ja vaata, kas nende lahendamiseks on ajakohaseid meetodeid.
 
 #### T1 kiibiga seadmed
 

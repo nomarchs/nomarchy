@@ -26,4 +26,4 @@ Omarchy — это на самом деле Arch + Hyprland, но Генри С�
 
 ### Что-то ещё!
 
-Если вы пытаетесь запустить Omarchy на конфигурации, отличной от стандартной, заходите в канал #omarchy-on-other в [нашем сообществе Discord](https://discord.gg/tXFUdasqhY).
+Если вы пытаетесь запустить Omarchy на конфигурации, отличной от стандартной, заходите в канал #omarchy-on-other в [нашем сообществе Discord](https://github.com/nomarchs/nomarchy/discussions).

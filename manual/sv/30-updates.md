@@ -2,7 +2,7 @@
 
 Omarchy och dina paket hålls uppdaterade via _Uppdatera > Omarchy_ i Omarchy-menyn (`Super + Space`).
 
-Omarchy självt installeras som vanliga pacman-paket från [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs), så en uppdatering installerar [den senaste Omarchy-versionen](https://github.com/omacom/omarchy/releases), kör eventuella väntande migreringar för att få ditt system i synk med det senaste, och uppdaterar alla systempaket från [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) och [AUR](https://aur.archlinux.org/) (om du har installerat några AUR-paket).
+Omarchy självt installeras som vanliga pacman-paket från [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs), så en uppdatering installerar [den senaste Omarchy-versionen](https://github.com/nomarchs/nomarchy/releases), kör eventuella väntande migreringar för att få ditt system i synk med det senaste, och uppdaterar alla systempaket från [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) och [AUR](https://aur.archlinux.org/) (om du har installerat några AUR-paket).
 
 När nya versioner släpps visas en ikon med en cirkelpil till höger om din klocka. Klicka på den så startar uppdateringsprocessen.
 
@@ -10,7 +10,7 @@ När nya versioner släpps visas en ikon med en cirkelpil till höger om din klo
 
 ### Fyra kanaler
 
-Omarchy uppdateras längs fyra kanaler: stable, RC, edge och dev. Nya installationer börjar på stable-kanalen, som följer de [officiella versionerna](https://github.com/omacom/omarchy/releases/), liksom den [stabila Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) som ligger en månad bakom det senaste, så att vi kan fånga eventuella nya inkompatibiliteter som kräver konfigurationsändringar innan de orsakar problem för folk.
+Omarchy uppdateras längs fyra kanaler: stable, RC, edge och dev. Nya installationer börjar på stable-kanalen, som följer de [officiella versionerna](https://github.com/nomarchs/nomarchy/releases/), liksom den [stabila Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror) som ligger en månad bakom det senaste, så att vi kan fånga eventuella nya inkompatibiliteter som kräver konfigurationsändringar innan de orsakar problem för folk.
 
 Men om du vill hjälpa till att upptäcka de potentiella problemen kan du köra på edge-kanalen. Då fortsätter dina Omarchy-paket att följa de senaste utvecklingsbyggena, och du kan uppdatera till de senaste Arch-paketen så snart de finns tillgängliga. Du bör bara göra detta om du är erfaren med Linux, och vet hur man återställer ett system som har problem.
 

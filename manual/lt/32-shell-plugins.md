@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Tai paleidžia tuos pačius patikrinimus, kuriuos shell atlieka įkėlimo metu: schemos versiją, privalomus laukus, id, kuris nėra rezervuotas, įėjimo taškus, kurie yra saugūs santykiniai keliai ir iš tikrųjų egzistuoja, įėjimo tašką kiekvienam tipui, kurį pretendei, ir be simbolinių nuorodų niekur aplanko viduje.
 
-Įskiepių kūrimui žiūrėk [shell nuorodą](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) ir [pirmosios šalies įskiepių katalogą](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Įskiepių kūrimui žiūrėk [shell nuorodą](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) ir [pirmosios šalies įskiepių katalogą](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Dalinimasis savuoju su pasauliu
 

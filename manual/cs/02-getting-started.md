@@ -2,7 +2,7 @@
 
 Omarchy se instaluje pomocí ISO. Můžete si vybrat mezi instalací na celý disk, která převezme celé úložiště, nebo instalací do volného místa, která Omarchy umístí do nepřiděleného prostoru na disku — tak získáte dual boot vedle Windows nebo jiného OS (viz [instalace dual bootu](50-dual-boot-install.md) — mějte na paměti, že ve Windows budete muset nejprve vypnout BitLocker). V obou případech instalace ve výchozím nastavení používá úplné šifrování a instalace na celý disk vybraný disk vymaže, takže si před použitím stávajícího disku nezapomeňte vytvořit zálohu!
 
-Nejprve si [stáhněte ISO Omarchy](https://omarchy.org/), zapište ho na USB klíčenku (ve Windows použijte [Rufus](https://rufus.ie/), na Macu [balenaEtcher](https://etcher.balena.io/) nebo na Linuxu [caligula](https://github.com/ifd3f/caligula)) a z klíčenky nabootujte.
+Nejprve si [stáhněte ISO Omarchy](https://github.com/nomarchs/nomarchy), zapište ho na USB klíčenku (ve Windows použijte [Rufus](https://rufus.ie/), na Macu [balenaEtcher](https://etcher.balena.io/) nebo na Linuxu [caligula](https://github.com/ifd3f/caligula)) a z klíčenky nabootujte.
 
 _V BIOS musíte vypnout Secure Boot a/nebo TPM. Abyste mohli Omarchy nainstalovat, musíte je vypnout. Jsou to bezpečnostní schémata Microsoftu určená pro Windows a linuxové distribuce spolupracující s Microsoftem._
 
@@ -40,4 +40,4 @@ Omarchy mluví 50 jazyky — stejnou sadou jako omarchy.org — a výchozím jaz
 
 ### Pomoc, pokud se zaseknete
 
-Pokud se zaseknete, obvykle najdete někoho ochotného pomoci v kanálu _#omarchy-help_ na [komunitním Discordu](https://omarchy.org/discord).
+Pokud se zaseknete, obvykle najdete někoho ochotného pomoci v kanálu _#omarchy-help_ na [komunitním Discordu](https://github.com/nomarchs/nomarchy/discussions).

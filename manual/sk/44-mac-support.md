@@ -2,7 +2,7 @@
 
 Omarchy má vstavanú podporu pre **Intel Macs**. Momentálne existuje pár známych obmedzení, ale pokiaľ o nich viete a ste s tým OK, môžete nainštalovaním Omarchy vdýchnuť svojim starým Macom nový život.
 
-Upozorňujeme, že inštalácia na Mac série M momentálne nie je priamo podporovaná. Viac o aktuálnom stave sa dozviete v kanáli #omarchy-on-other na našom [Discorde](https://discord.gg/tXFUdasqhY).
+Upozorňujeme, že inštalácia na Mac série M momentálne nie je priamo podporovaná. Viac o aktuálnom stave sa dozviete v kanáli #omarchy-on-other na našom [Discorde](https://github.com/nomarchs/nomarchy/discussions).
 
 V jednoduchom teste sa nám len nainštalovaním Omarchy podarilo na MacBooku Pro z roku 2019 dosiahnuť 36 % nárast výkonu.
 
@@ -39,7 +39,7 @@ Inštalátor rozpozná hardvér Macu a automaticky použije potrebné opravy: ov
 
 ### Známe obmedzenia
 
-Členovia komunity neustále pracujú na riešeniach týchto problémov, takže ak sú pre vás problematické, pridajte sa do kanála #omarchy-on-other na našom [Discorde](https://discord.gg/tXFUdasqhY) a zistite, či neexistujú nejaké aktuálne spôsoby ich vyriešenia.
+Členovia komunity neustále pracujú na riešeniach týchto problémov, takže ak sú pre vás problematické, pridajte sa do kanála #omarchy-on-other na našom [Discorde](https://github.com/nomarchs/nomarchy/discussions) a zistite, či neexistujú nejaké aktuálne spôsoby ich vyriešenia.
 
 #### Zariadenia s čipom T1
 

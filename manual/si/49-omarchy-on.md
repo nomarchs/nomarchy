@@ -26,4 +26,4 @@ Omarchy සැබෑ ලෙසම Arch + Hyprland ය, නමුත් Henry Sip
 
 ### වෙනත් දෙයක්!
 
-ඔබ පෙරනිමිය නොවන වින්‍යාසයක් මත Omarchy ක්‍රියා කරවීමට උත්සාහ කරන්නේ නම්, ඔබ [අපගේ ප්‍රජා Discord](https://discord.gg/tXFUdasqhY) හි #omarchy-on-other නාලිකාවට එක් විය යුතුය.
+ඔබ පෙරනිමිය නොවන වින්‍යාසයක් මත Omarchy ක්‍රියා කරවීමට උත්සාහ කරන්නේ නම්, ඔබ [අපගේ ප්‍රජා Discord](https://github.com/nomarchs/nomarchy/discussions) හි #omarchy-on-other නාලිකාවට එක් විය යුතුය.

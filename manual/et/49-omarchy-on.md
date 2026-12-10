@@ -26,4 +26,4 @@ Omarchy on tegelikult Arch + Hyprland, aga Henry Sipp on [seadistuse olemuse Nix
 
 ### Midagi muud!
 
-Kui proovid Omarchyt tööle saada seadistusel, mis pole vaikimisi oma, peaksid liituma [meie kogukonna Discordi](https://discord.gg/tXFUdasqhY) kanaliga #omarchy-on-other.
+Kui proovid Omarchyt tööle saada seadistusel, mis pole vaikimisi oma, peaksid liituma [meie kogukonna Discordi](https://github.com/nomarchs/nomarchy/discussions) kanaliga #omarchy-on-other.

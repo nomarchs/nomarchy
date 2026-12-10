@@ -2,7 +2,7 @@
 
 Omarchy installimiseks kasutatakse ISO-t. Saad valida täisketta installi, mis võtab üle kogu ketta, või vaba ruumi installi, mis paigutab Omarchy kettal eraldamata ruumi — nii teed topeltkäivituse koos Windowsi või mõne muu OS-iga (vt [topeltkäivituse installimine](50-dual-boot-install.md) — pane tähele, et pead kõigepealt Windowsis BitLockeri välja lülitama). Mõlemal juhul on install vaikimisi täieliku krüpteerimisega ja täisketta valik pühib valitud ketta tühjaks, nii et tee kindlasti varukoopia, enne kui olemasolevat ketast kasutad!
 
-[Laadi kõigepealt alla Omarchy ISO](https://omarchy.org/), pane see USB-mälupulgale (kasuta Windowsis [Rufus](https://rufus.ie/), Macis [balenaEtcher](https://etcher.balena.io/) või Linuxis [caligula](https://github.com/ifd3f/caligula)) ja käivita arvuti sellelt mälupulgalt.
+[Laadi kõigepealt alla Omarchy ISO](https://github.com/nomarchs/nomarchy), pane see USB-mälupulgale (kasuta Windowsis [Rufus](https://rufus.ie/), Macis [balenaEtcher](https://etcher.balena.io/) või Linuxis [caligula](https://github.com/ifd3f/caligula)) ja käivita arvuti sellelt mälupulgalt.
 
 _Pead BIOS-is Secure Boot ja/või TPM välja lülitama. Pead need välja lülitama, et saaksid Omarchy installida. Need on Microsofti turvasüsteemid, mis on mõeldud Windowsile ja Microsoftiga seotud Linuxi distributsioonidele._
 
@@ -40,4 +40,4 @@ Omarchy räägib 50 keelt — sama valikut nagu omarchy.org — ja vaikekeel on 
 
 ### Abi, kui jääd hätta
 
-Kui jääd hätta, leiad tavaliselt kellegi, kes on nõus aitama, [kogukonna Discordi](https://omarchy.org/discord) _#omarchy-help_ kanalil.
+Kui jääd hätta, leiad tavaliselt kellegi, kes on nõus aitama, [kogukonna Discordi](https://github.com/nomarchs/nomarchy/discussions) _#omarchy-help_ kanalil.

@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 그러면 셸이 로드할 때 수행하는 것과 같은 검사를 실행합니다. 스키마 버전, 필수 필드, 예약되지 않은 id, 안전하고 실제로 존재하는 상대 경로인 엔트리 포인트, 주장한 모든 kind에 대한 엔트리 포인트, 폴더 안에 심볼릭 링크가 없는지 검사합니다.
 
-플러그인 개발에 대해서는 [셸 참조](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md)와 [자체 플러그인 카탈로그](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md)를 참고하세요.
+플러그인 개발에 대해서는 [셸 참조](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md)와 [자체 플러그인 카탈로그](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md)를 참고하세요.
 
 ## 당신의 플러그인을 세상과 공유하기
 

@@ -26,4 +26,4 @@ Omarchy gerçekten Arch + Hyprland'dir, ancak Henry Sipp [kurulumun özünü Nix
 
 ### Başka bir şey!
 
-Omarchy'yi varsayılan olmayan bir yapılandırmada çalıştırmayı deniyorsanız, [topluluk Discord'umuzdaki](https://discord.gg/tXFUdasqhY) #omarchy-on-other kanalına katılmalısınız.
+Omarchy'yi varsayılan olmayan bir yapılandırmada çalıştırmayı deniyorsanız, [topluluk Discord'umuzdaki](https://github.com/nomarchs/nomarchy/discussions) #omarchy-on-other kanalına katılmalısınız.

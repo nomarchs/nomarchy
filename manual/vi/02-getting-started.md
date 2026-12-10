@@ -2,7 +2,7 @@
 
 Omarchy được cài đặt bằng một ISO. Bạn có thể chọn giữa cài đặt toàn bộ ổ đĩa, chiếm trọn toàn bộ ổ đĩa, hoặc cài đặt vào vùng trống, đặt Omarchy vào vùng chưa được phân bổ trên một ổ đĩa — đó là cách bạn khởi động song song cùng Windows hoặc một hệ điều hành khác (xem [cài đặt khởi động song song](50-dual-boot-install.md) — lưu ý rằng trước tiên bạn sẽ cần tắt BitLocker trong Windows). Dù chọn cách nào, cài đặt cũng mặc định mã hóa toàn bộ, và tùy chọn toàn bộ ổ đĩa sẽ xóa sạch ổ đĩa đã chọn, vì vậy hãy nhớ sao lưu trước khi dùng một ổ đĩa hiện có!
 
-[Tải xuống ISO của Omarchy](https://omarchy.org/) trước, chép nó vào một chiếc USB (dùng [Rufus](https://rufus.ie/) trên Windows, [balenaEtcher](https://etcher.balena.io/) trên Mac, hoặc [caligula](https://github.com/ifd3f/caligula) trên Linux), và khởi động từ chiếc USB đó.
+[Tải xuống ISO của Omarchy](https://github.com/nomarchs/nomarchy) trước, chép nó vào một chiếc USB (dùng [Rufus](https://rufus.ie/) trên Windows, [balenaEtcher](https://etcher.balena.io/) trên Mac, hoặc [caligula](https://github.com/ifd3f/caligula) trên Linux), và khởi động từ chiếc USB đó.
 
 _Bạn phải tắt Secure Boot và/hoặc TPM trong BIOS. Bạn phải tắt những thứ này để có thể cài đặt Omarchy. Chúng là các cơ chế bảo mật của Microsoft dành cho Windows và các bản phân phối Linux liên kết với Microsoft._
 
@@ -40,4 +40,4 @@ Omarchy nói được 50 ngôn ngữ — cùng bộ với omarchy.org — và ti
 
 ### Trợ giúp khi bạn gặp khó khăn
 
-Nếu bạn gặp khó khăn, bạn thường có thể tìm thấy người sẵn lòng giúp đỡ trong kênh _#omarchy-help_ trên [Discord cộng đồng](https://omarchy.org/discord).
+Nếu bạn gặp khó khăn, bạn thường có thể tìm thấy người sẵn lòng giúp đỡ trong kênh _#omarchy-help_ trên [Discord cộng đồng](https://github.com/nomarchs/nomarchy/discussions).

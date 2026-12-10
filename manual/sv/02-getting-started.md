@@ -2,7 +2,7 @@
 
 Omarchy installeras med en ISO. Du kan välja mellan en installation på hela disken, som tar över hela enheten, eller en installation i ledigt utrymme, som lägger Omarchy i det oallokerade utrymmet på en enhet — det är så du dual-bootar tillsammans med Windows eller ett annat OS (se [installation för dual boot](50-dual-boot-install.md) — observera att du först måste stänga av BitLocker i Windows). Oavsett vilket är full kryptering standard för installationen, och alternativet för hela disken kommer att rensa den valda enheten, så se till att ta en säkerhetskopia innan du använder en befintlig!
 
-[Ladda ner Omarchy ISO:n](https://omarchy.org/) först, lägg den på ett USB-minne (använd [Rufus](https://rufus.ie/) på Windows, [balenaEtcher](https://etcher.balena.io/) på Mac eller [caligula](https://github.com/ifd3f/caligula) på Linux) och starta från minnet.
+[Ladda ner Omarchy ISO:n](https://github.com/nomarchs/nomarchy) först, lägg den på ett USB-minne (använd [Rufus](https://rufus.ie/) på Windows, [balenaEtcher](https://etcher.balena.io/) på Mac eller [caligula](https://github.com/ifd3f/caligula) på Linux) och starta från minnet.
 
 _Du måste stänga av Secure Boot och/eller TPM i BIOS. Du måste stänga av dem för att kunna installera Omarchy. De är säkerhetssystem från Microsoft avsedda för Windows och Microsoft-anslutna Linux-distributioner._
 
@@ -40,4 +40,4 @@ Omarchy talar 50 språk — samma uppsättning som omarchy.org — och engelska 
 
 ### Hjälp om du kör fast
 
-Om du kör fast kan du vanligtvis hitta någon som vill hjälpa till i kanalen _#omarchy-help_ på [communityts Discord](https://omarchy.org/discord).
+Om du kör fast kan du vanligtvis hitta någon som vill hjälpa till i kanalen _#omarchy-help_ på [communityts Discord](https://github.com/nomarchs/nomarchy/discussions).

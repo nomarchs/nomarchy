@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Ez ugyanazokat az ellenőrzéseket futtatja, mint a shell betöltés közben: a séma-verziót, a szükséges mezőket, egy olyan azonosítót, ami nincs fenntartva, belépési pontokat, amelyek biztonságos, relatív utak, és ténylegesen léteznek, belépési pontot minden deklarált típushoz, és az abszolút szimbolikus hivatkozások hiányát a mappán belül bárhol.
 
-Bővítményfejlesztéshez lásd a [shell-hivatkozást](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) és az [első fél bővítmény-katalógust](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Bővítményfejlesztéshez lásd a [shell-hivatkozást](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) és az [első fél bővítmény-katalógust](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## A sajátodd megosztása a világgal
 

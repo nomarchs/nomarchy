@@ -26,4 +26,4 @@ Omarchy واقعاً Arch + Hyprland است، اما Henry Sipp [جوهره ای
 
 ### چیز دیگری!
 
-اگر در تلاشید Omarchy را روی پیکربندی‌ای که پیش‌فرض نیست به کار بیندازید، باید به کانال #omarchy-on-other در [Discord جامعه ما](https://discord.gg/tXFUdasqhY) بپیوندید.
+اگر در تلاشید Omarchy را روی پیکربندی‌ای که پیش‌فرض نیست به کار بیندازید، باید به کانال #omarchy-on-other در [Discord جامعه ما](https://github.com/nomarchs/nomarchy/discussions) بپیوندید.

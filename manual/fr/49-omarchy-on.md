@@ -26,4 +26,4 @@ Omarchy, c'est vraiment Arch + Hyprland, mais Henry Sipp a [porté l'essence de 
 
 ### Autre chose !
 
-Si vous essayez de faire tourner Omarchy sur une configuration qui n'est pas celle par défaut, vous devriez rejoindre le salon #omarchy-on-other sur [notre Discord communautaire](https://discord.gg/tXFUdasqhY).
+Si vous essayez de faire tourner Omarchy sur une configuration qui n'est pas celle par défaut, vous devriez rejoindre le salon #omarchy-on-other sur [notre Discord communautaire](https://github.com/nomarchs/nomarchy/discussions).

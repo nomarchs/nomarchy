@@ -2,7 +2,7 @@
 
 Omarchy 和你的软件包通过 Omarchy 菜单（`Super + Space`）中的 _更新 > Omarchy_ 保持最新。
 
-Omarchy 本身以常规 pacman 软件包的形式从 [Omarchy 软件包仓库](https://github.com/omacom-io/omarchy-pkgs) 安装，因此更新会安装 [最新的 Omarchy 发行版](https://github.com/omacom/omarchy/releases)，运行任何待处理的迁移以使你的系统与最新版本保持同步，并从 [Omarchy Arch 镜像](https://github.com/omacom-io/omarchy-mirror) 和 [AUR](https://aur.archlinux.org/) 更新所有系统软件包（如果你安装了任何 AUR 软件包）。
+Omarchy 本身以常规 pacman 软件包的形式从 [Omarchy 软件包仓库](https://github.com/nomarchs/nomarchy-pkgs) 安装，因此更新会安装 [最新的 Omarchy 发行版](https://github.com/nomarchs/nomarchy/releases)，运行任何待处理的迁移以使你的系统与最新版本保持同步，并从 [Omarchy Arch 镜像](https://github.com/omacom-io/omarchy-mirror) 和 [AUR](https://aur.archlinux.org/) 更新所有系统软件包（如果你安装了任何 AUR 软件包）。
 
 当新发行版发布时，你的时钟右侧会出现一个圆形箭头图标。点击它，更新过程就会开始。
 
@@ -10,7 +10,7 @@ Omarchy 本身以常规 pacman 软件包的形式从 [Omarchy 软件包仓库](h
 
 ### 四个渠道
 
-Omarchy 沿四个渠道更新：stable、RC、edge 和 dev。新安装从 stable 渠道开始，该渠道跟踪[官方发行版](https://github.com/omacom/omarchy/releases/)，以及比最新版本落后一个月的 [stable Omarchy Arch 镜像](https://github.com/omacom-io/omarchy-mirror)，这样我们就能在任何需要更改配置的新不兼容问题给人们造成麻烦之前将其发现。
+Omarchy 沿四个渠道更新：stable、RC、edge 和 dev。新安装从 stable 渠道开始，该渠道跟踪[官方发行版](https://github.com/nomarchs/nomarchy/releases/)，以及比最新版本落后一个月的 [stable Omarchy Arch 镜像](https://github.com/omacom-io/omarchy-mirror)，这样我们就能在任何需要更改配置的新不兼容问题给人们造成麻烦之前将其发现。
 
 但如果你愿意帮忙发现这些潜在问题，你可以运行 edge 渠道。这会让你的 Omarchy 软件包跟踪最新的开发构建，并让你在最新的 Arch 软件包一可用时就能更新到它们。只有当你有丰富的 Linux 经验，并且知道如何恢复出现问题的系统时，你才应该这样做。
 

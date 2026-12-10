@@ -2,7 +2,7 @@
 
 Omarchy се инсталира с помощта на ISO. Можете да избирате между инсталация на целия диск, която завзема цялото устройство, или инсталация в свободното пространство, която поставя Omarchy в неразпределеното пространство на устройство — така правите dual boot заедно с Windows или друга OS (вижте [инсталация за dual boot](50-dual-boot-install.md) — имайте предвид, че първо ще трябва да изключите BitLocker в Windows). И в двата случая инсталацията по подразбиране е с пълно шифроване, а опцията за целия диск ще изтрие избраното устройство, така че не забравяйте да направите резервно копие, преди да използвате съществуващо устройство!
 
-[Изтеглете Omarchy ISO](https://omarchy.org/) първо, поставете го на USB памет (използвайте [Rufus](https://rufus.ie/) на Windows, [balenaEtcher](https://etcher.balena.io/) на Mac или [caligula](https://github.com/ifd3f/caligula) на Linux) и стартирайте от паметта.
+[Изтеглете Omarchy ISO](https://github.com/nomarchs/nomarchy) първо, поставете го на USB памет (използвайте [Rufus](https://rufus.ie/) на Windows, [balenaEtcher](https://etcher.balena.io/) на Mac или [caligula](https://github.com/ifd3f/caligula) на Linux) и стартирайте от паметта.
 
 _Трябва да изключите Secure Boot и/или TPM в BIOS. Трябва да ги изключите, за да можете да инсталирате Omarchy. Това са схеми за сигурност на Microsoft, предназначени за Windows и свързани с Microsoft дистрибуции на Linux._
 
@@ -40,4 +40,4 @@ Omarchy говори 50 езика — същия набор като на omarc
 
 ### Помощ, ако закъсате
 
-Ако закъсате, обикновено можете да намерите някой, готов да помогне, в канала _#omarchy-help_ на [общностния Discord](https://omarchy.org/discord).
+Ако закъсате, обикновено можете да намерите някой, готов да помогне, в канала _#omarchy-help_ на [общностния Discord](https://github.com/nomarchs/nomarchy/discussions).

@@ -2,7 +2,7 @@
 
 Omarchy ja pakettisi pidetään ajan tasalla Omarchy-valikon kohdasta _Päivitä > Omarchy_ (`Super + Space`).
 
-Omarchy itse asennetaan tavallisina pacman-paketteina [Omarchy-pakettivarastosta](https://github.com/omacom-io/omarchy-pkgs), joten päivitys asentaa [uusimman Omarchy-julkaisun](https://github.com/omacom/omarchy/releases), suorittaa kaikki odottavat migraatiot järjestelmäsi synkronoimiseksi uusimman version kanssa ja päivittää kaikki järjestelmäpaketit [Omarchy Arch -peilistä](https://github.com/omacom-io/omarchy-mirror) ja [AUR:sta](https://aur.archlinux.org/) (jos olet asentanut AUR-paketteja).
+Omarchy itse asennetaan tavallisina pacman-paketteina [Omarchy-pakettivarastosta](https://github.com/nomarchs/nomarchy-pkgs), joten päivitys asentaa [uusimman Omarchy-julkaisun](https://github.com/nomarchs/nomarchy/releases), suorittaa kaikki odottavat migraatiot järjestelmäsi synkronoimiseksi uusimman version kanssa ja päivittää kaikki järjestelmäpaketit [Omarchy Arch -peilistä](https://github.com/omacom-io/omarchy-mirror) ja [AUR:sta](https://aur.archlinux.org/) (jos olet asentanut AUR-paketteja).
 
 Kun uusia julkaisuja ilmestyy, kellosi oikealle puolelle ilmestyy ympyränuolikuvake. Napsauta sitä, niin päivitysprosessi käynnistyy.
 
@@ -10,7 +10,7 @@ Kun uusia julkaisuja ilmestyy, kellosi oikealle puolelle ilmestyy ympyränuoliku
 
 ### Neljä kanavaa
 
-Omarchy päivitetään neljällä kanavalla: stable, RC, edge ja dev. Uudet asennukset alkavat stable-kanavalla, joka seuraa [virallisia julkaisuja](https://github.com/omacom/omarchy/releases/) sekä [vakaata Omarchy Arch -peiliä](https://github.com/omacom-io/omarchy-mirror), joka kulkee kuukauden uusinta jäljessä, jotta voimme havaita kaikki uudet yhteensopimattomuudet, jotka vaativat määritysmuutoksia, ennen kuin ne aiheuttavat ongelmia ihmisille.
+Omarchy päivitetään neljällä kanavalla: stable, RC, edge ja dev. Uudet asennukset alkavat stable-kanavalla, joka seuraa [virallisia julkaisuja](https://github.com/nomarchs/nomarchy/releases/) sekä [vakaata Omarchy Arch -peiliä](https://github.com/omacom-io/omarchy-mirror), joka kulkee kuukauden uusinta jäljessä, jotta voimme havaita kaikki uudet yhteensopimattomuudet, jotka vaativat määritysmuutoksia, ennen kuin ne aiheuttavat ongelmia ihmisille.
 
 Mutta jos haluat auttaa havaitsemaan nuo mahdolliset ongelmat, voit käyttää edge-kanavaa. Se pitää Omarchy-pakettisi uusimpien kehitysversioiden tasalla ja antaa sinun päivittää uusimpiin Arch-paketteihin heti, kun ne ovat saatavilla. Tee näin vain, jos olet kokenut Linux-käyttäjä ja osaat palauttaa järjestelmän, jossa on ongelmia.
 

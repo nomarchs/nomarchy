@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 See käivitab samad kontrollid, mida kest teeb laadimisajal: skeemi versioon, nõutavad väljad, ID, mis pole reserveeritud, sisestuspunktid, mis on turvalised suhtelised teed ja tegelikult olemas, sisestuspunkt iga nõutud liigi jaoks ja sümbolviidade puudumine kuskil kaustas.
 
-Pistikprogrammide arendamiseks vaata [kesta viidet](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) ja [esmase osapoole pistikprogrammide kataloogi](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Pistikprogrammide arendamiseks vaata [kesta viidet](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) ja [esmase osapoole pistikprogrammide kataloogi](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Oma jagamine maailmaga
 

@@ -2,7 +2,7 @@
 
 Omarchy diinstal menggunakan sebuah ISO. Anda bisa memilih antara instalasi seluruh disk, yang mengambil alih seluruh drive, atau instalasi ruang bebas, yang menempatkan Omarchy di ruang yang belum dialokasikan pada sebuah drive — itulah cara Anda melakukan dual boot bersama Windows atau OS lain (lihat [instalasi dual-boot](50-dual-boot-install.md) — perlu diperhatikan bahwa Anda harus mematikan BitLocker di Windows terlebih dahulu). Apa pun pilihannya, instalasi secara default menggunakan enkripsi penuh, dan opsi seluruh disk akan menghapus bersih drive yang dipilih, jadi pastikan untuk membuat cadangan sebelum menggunakan drive yang sudah ada!
 
-[Unduh ISO Omarchy](https://omarchy.org/) terlebih dahulu, taruh di stik USB (gunakan [Rufus](https://rufus.ie/) di Windows, [balenaEtcher](https://etcher.balena.io/) di Mac, atau [caligula](https://github.com/ifd3f/caligula) di Linux), dan lakukan boot dari stik tersebut.
+[Unduh ISO Omarchy](https://github.com/nomarchs/nomarchy) terlebih dahulu, taruh di stik USB (gunakan [Rufus](https://rufus.ie/) di Windows, [balenaEtcher](https://etcher.balena.io/) di Mac, atau [caligula](https://github.com/ifd3f/caligula) di Linux), dan lakukan boot dari stik tersebut.
 
 _Anda harus mematikan Secure Boot dan/atau TPM di BIOS. Anda harus mematikan keduanya agar dapat menginstal Omarchy. Keduanya adalah skema keamanan Microsoft yang dimaksudkan untuk Windows dan distribusi Linux yang berafiliasi dengan Microsoft._
 
@@ -40,4 +40,4 @@ Omarchy berbicara dalam 50 bahasa — kumpulan yang sama seperti omarchy.org —
 
 ### Bantuan jika Anda mentok
 
-Jika Anda mentok, Anda biasanya bisa menemukan seseorang yang bersedia membantu di kanal _#omarchy-help_ di [Discord komunitas](https://omarchy.org/discord).
+Jika Anda mentok, Anda biasanya bisa menemukan seseorang yang bersedia membantu di kanal _#omarchy-help_ di [Discord komunitas](https://github.com/nomarchs/nomarchy/discussions).

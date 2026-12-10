@@ -2,7 +2,7 @@
 
 Omarchy は ISO を使ってインストールします。ドライブ全体を占有するフルディスクインストールか、ドライブの未割り当て領域に Omarchy を入れる空き領域インストールのどちらかを選べます — 後者が Windows や他の OS と並べてデュアルブートする方法です（[デュアルブートインストール](50-dual-boot-install.md) を参照 — なお、まず Windows で BitLocker をオフにする必要があります）。どちらの場合も、インストールはデフォルトで完全暗号化され、フルディスクオプションでは選択したドライブが消去されるため、既存のドライブを使う前に必ずバックアップを取ってください！
 
-まず [Omarchy ISO をダウンロード](https://omarchy.org/) し、USB メモリに入れて（Windows では [Rufus](https://rufus.ie/)、Mac では [balenaEtcher](https://etcher.balena.io/)、Linux では [caligula](https://github.com/ifd3f/caligula) を使います）、そのメモリから起動してください。
+まず [Omarchy ISO をダウンロード](https://github.com/nomarchs/nomarchy) し、USB メモリに入れて（Windows では [Rufus](https://rufus.ie/)、Mac では [balenaEtcher](https://etcher.balena.io/)、Linux では [caligula](https://github.com/ifd3f/caligula) を使います）、そのメモリから起動してください。
 
 _BIOS で Secure Boot および/または TPM をオフにしなければなりません。Omarchy をインストールするには、これらをオフにする必要があります。これらは Windows と Microsoft 系の Linux ディストリビューション向けの Microsoft のセキュリティスキームです。_
 
@@ -40,4 +40,4 @@ Omarchy は 50 言語に対応しています — omarchy.org と同じセット
 
 ### 困ったときの助け
 
-困ったときは、通常、[コミュニティ Discord](https://omarchy.org/discord) の _#omarchy-help_ チャンネルで、助けてくれる人が見つかります。
+困ったときは、通常、[コミュニティ Discord](https://github.com/nomarchs/nomarchy/discussions) の _#omarchy-help_ チャンネルで、助けてくれる人が見つかります。

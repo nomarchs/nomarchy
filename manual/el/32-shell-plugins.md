@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Αυτό εκτελεί τους ίδιους ελέγχους που κάνει το κέλυφος κατά τη φόρτωση: την έκδοση σχήματος, τα απαιτούμενα πεδία, ένα id που δεν είναι δεσμευμένο, σημεία εισόδου που είναι ασφαλείς σχετικές διαδρομές και πράγματι υπάρχουν, ένα σημείο εισόδου για κάθε είδος που δηλώσατε και κανένας συμβολικός σύνδεσμος πουθενά μέσα στον φάκελο.
 
-Για ανάπτυξη plugin, δείτε τα [την αναφορά του κελύφους](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) και [τον κατάλογο plugins πρώτου κατασκευαστή](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Για ανάπτυξη plugin, δείτε τα [την αναφορά του κελύφους](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) και [τον κατάλογο plugins πρώτου κατασκευαστή](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## Μοιραζόμενοι τα δικά σας με τον κόσμο
 

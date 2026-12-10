@@ -2,7 +2,7 @@
 
 Omarchy mempunyai sokongan terbina dalam untuk **Intel Macs**. Terdapat beberapa batasan yang diketahui buat masa ini, tetapi selagi anda sedar dan OK dengannya; anda boleh memberi nafas baharu kepada Mac lama anda dengan memasang Omarchy.
 
-Sila ambil perhatian bahawa pemasangan pada Mac siri M tidak disokong secara langsung pada masa ini. Anda boleh mengetahui lebih lanjut tentang statusnya dalam #omarchy-on-other di [Discord](https://discord.gg/tXFUdasqhY) kami.
+Sila ambil perhatian bahawa pemasangan pada Mac siri M tidak disokong secara langsung pada masa ini. Anda boleh mengetahui lebih lanjut tentang statusnya dalam #omarchy-on-other di [Discord](https://github.com/nomarchs/nomarchy/discussions) kami.
 
 Dalam satu ujian ringkas, kami berjaya mencapai peningkatan prestasi sebanyak 36% pada MacBook Pro 2019 hanya dengan memasang Omarchy.
 
@@ -39,7 +39,7 @@ Pemasang mengesan perkakasan Mac dan menggunakan pembaikan yang diperlukan secar
 
 ### Batasan yang Diketahui
 
-Ahli komuniti sentiasa berusaha mencari penyelesaian kepada cabaran ini, jadi jika ini bermasalah untuk anda, sertai #omarchy-on-other di [Discord](https://discord.gg/tXFUdasqhY) kami dan lihat jika ada kaedah terkini untuk menyelesaikannya.
+Ahli komuniti sentiasa berusaha mencari penyelesaian kepada cabaran ini, jadi jika ini bermasalah untuk anda, sertai #omarchy-on-other di [Discord](https://github.com/nomarchs/nomarchy/discussions) kami dan lihat jika ada kaedah terkini untuk menyelesaikannya.
 
 #### Peranti dengan Cip T1
 

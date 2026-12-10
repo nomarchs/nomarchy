@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 これにより、シェルがロード時に行う同じチェックが実行されます：スキーマバージョン、必須フィールド、予約されていない id、安全な相対パスで実際に存在するエントリポイント、主張したすべての kind 向けにエントリポイント、フォルダ内のどこにもシンボリックリンクがないことのすべてです。
 
-プラグイン開発については、[シェルリファレンス](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) と [ファーストパーティプラグインカタログ](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md) を参照してください。
+プラグイン開発については、[シェルリファレンス](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) と [ファーストパーティプラグインカタログ](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md) を参照してください。
 
 ## あなたのものを世界にシェアする
 

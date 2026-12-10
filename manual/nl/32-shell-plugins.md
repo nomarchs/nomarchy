@@ -95,7 +95,7 @@ omarchy plugin validate ./my-plugin
 
 Dat voert dezelfde controles uit die de shell doet bij het laden: de schemaversie, de vereiste velden, een id die niet gereserveerd is, entry points die veilige relatieve paden zijn en daadwerkelijk bestaan, een entry point voor elke soort die je hebt geclaimd, en geen symlinks ergens in de map.
 
-Voor pluginontwikkeling, zie de [shell-referentie](https://github.com/omacom/omarchy/blob/quattro/docs/omarchy-shell.md) en [first-party plugincatalogus](https://github.com/omacom/omarchy/blob/quattro/shell/plugins/README.md).
+Voor pluginontwikkeling, zie de [shell-referentie](https://github.com/nomarchs/nomarchy/blob/main/docs/omarchy-shell.md) en [first-party plugincatalogus](https://github.com/nomarchs/nomarchy/blob/main/shell/plugins/README.md).
 
 ## De jouwe delen met de wereld
 

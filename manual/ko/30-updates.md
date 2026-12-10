@@ -2,7 +2,7 @@
 
 Omarchy와 패키지는 Omarchy 메뉴(`Super + Space`)의 _Update > Omarchy_를 통해 최신 상태로 유지됩니다.
 
-Omarchy 자체는 [Omarchy Package Repository](https://github.com/omacom-io/omarchy-pkgs)에서 일반 pacman 패키지로 설치되므로, 업데이트를 하면 [최신 Omarchy 릴리스](https://github.com/omacom/omarchy/releases)가 설치되고, 시스템을 최신 상태와 동기화하기 위해 보류 중인 마이그레이션이 실행되며, [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror)와 [AUR](https://aur.archlinux.org/)(AUR 패키지를 설치한 적이 있는 경우)에서 모든 시스템 패키지가 업데이트됩니다.
+Omarchy 자체는 [Omarchy Package Repository](https://github.com/nomarchs/nomarchy-pkgs)에서 일반 pacman 패키지로 설치되므로, 업데이트를 하면 [최신 Omarchy 릴리스](https://github.com/nomarchs/nomarchy/releases)가 설치되고, 시스템을 최신 상태와 동기화하기 위해 보류 중인 마이그레이션이 실행되며, [Omarchy Arch Mirror](https://github.com/omacom-io/omarchy-mirror)와 [AUR](https://aur.archlinux.org/)(AUR 패키지를 설치한 적이 있는 경우)에서 모든 시스템 패키지가 업데이트됩니다.
 
 새 릴리스가 나오면 시계 오른쪽에 원형 화살표 아이콘이 나타납니다. 이를 클릭하면 업데이트 프로세스가 시작됩니다.
 
@@ -10,7 +10,7 @@ Omarchy 자체는 [Omarchy Package Repository](https://github.com/omacom-io/omar
 
 ### 네 가지 채널
 
-Omarchy는 stable, RC, edge, dev 네 가지 채널을 따라 업데이트됩니다. 새 설치는 stable 채널에서 시작합니다. 이 채널은 [공식 릴리스](https://github.com/omacom/omarchy/releases/)와, 최신보다 한 달 뒤처져 운영되는 [stable Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror)를 추적합니다. 덕분에 구성 변경이 필요한 새로운 비호환성이 사람들에게 문제를 일으키기 전에 잡아낼 수 있습니다.
+Omarchy는 stable, RC, edge, dev 네 가지 채널을 따라 업데이트됩니다. 새 설치는 stable 채널에서 시작합니다. 이 채널은 [공식 릴리스](https://github.com/nomarchs/nomarchy/releases/)와, 최신보다 한 달 뒤처져 운영되는 [stable Omarchy Arch mirror](https://github.com/omacom-io/omarchy-mirror)를 추적합니다. 덕분에 구성 변경이 필요한 새로운 비호환성이 사람들에게 문제를 일으키기 전에 잡아낼 수 있습니다.
 
 하지만 그런 잠재적 문제를 찾아내는 데 도움을 주고 싶다면 edge 채널을 실행할 수 있습니다. 그러면 Omarchy 패키지가 최신 개발 빌드를 추적하고, 최신 Arch 패키지를 사용할 수 있게 되는 즉시 업데이트할 수 있습니다. Linux에 익숙하고, 문제가 생긴 시스템을 복구하는 방법을 아는 경우에만 이렇게 하세요.
 

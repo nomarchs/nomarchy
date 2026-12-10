@@ -2,7 +2,7 @@
 
 Omarchy ma wbudowaną obsługę **komputerów Mac z procesorami Intel**. Obecnie istnieje kilka znanych ograniczeń, ale jeśli jesteś ich świadomy i Ci odpowiadają, możesz tchnąć nowe życie w swoje stare Maki, instalując na nich Omarchy.
 
-Pamiętaj, że instalacja na Macu z chipem z serii M nie jest obecnie bezpośrednio obsługiwana. Więcej informacji o stanie prac w tym zakresie znajdziesz na kanale #omarchy-on-other na naszym [Discord](https://discord.gg/tXFUdasqhY).
+Pamiętaj, że instalacja na Macu z chipem z serii M nie jest obecnie bezpośrednio obsługiwana. Więcej informacji o stanie prac w tym zakresie znajdziesz na kanale #omarchy-on-other na naszym [Discord](https://github.com/nomarchs/nomarchy/discussions).
 
 W prostym teście udało nam się osiągnąć 36% wzrost wydajności na MacBooku Pro z 2019 roku już przez samo zainstalowanie Omarchy.
 
@@ -39,7 +39,7 @@ Instalator wykrywa sprzęt Maca i automatycznie stosuje potrzebne poprawki: ster
 
 ### Znane ograniczenia
 
-Członkowie społeczności nieustannie pracują nad rozwiązaniami tych problemów, więc jeśli są one dla Ciebie kłopotliwe, dołącz do #omarchy-on-other na naszym [Discord](https://discord.gg/tXFUdasqhY) i sprawdź, czy istnieją jakieś aktualne metody ich rozwiązania.
+Członkowie społeczności nieustannie pracują nad rozwiązaniami tych problemów, więc jeśli są one dla Ciebie kłopotliwe, dołącz do #omarchy-on-other na naszym [Discord](https://github.com/nomarchs/nomarchy/discussions) i sprawdź, czy istnieją jakieś aktualne metody ich rozwiązania.
 
 #### Urządzenia z chipem T1
 
