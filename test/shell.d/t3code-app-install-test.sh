@@ -49,10 +49,9 @@ publish() {
 }
 
 publish v0.2.0 0.2.0 latest-linux.yml T3-Code-0.2.0-x86_64.AppImage
-publish v0.2.0 0.2.0 latest-linux-arm64.yml T3-Code-0.2.0-arm64.AppImage
 publish v0.2.1-nightly.20261018.9 0.2.1-nightly.20261018.9 nightly-linux.yml T3-Code-0.2.1-nightly.20261018.9-x86_64.AppImage
 mkdir -p "$releases/latest/download"
-cp "$releases/download/v0.2.0/latest-linux.yml" "$releases/download/v0.2.0/latest-linux-arm64.yml" "$releases/latest/download/"
+cp "$releases/download/v0.2.0/latest-linux.yml" "$releases/latest/download/"
 # Newest first, as GitHub lists them: a draft and a preview come before the nightly to install.
 jq -n '[
   {tag_name: "v0.2.2-nightly.20261019.1", draft: true},
@@ -88,10 +87,6 @@ SH
 cat >"$mock_bin/omarchy-pkg-drop" <<'SH'
 #!/bin/bash
 echo "drop:$*" >>"$TEST_LOG"
-SH
-cat >"$mock_bin/omarchy-hw-aarch64" <<'SH'
-#!/bin/bash
-[[ ${TEST_AARCH64:-0} == "1" ]]
 SH
 printf '#!/bin/bash\nexit 0\n' >"$mock_bin/gtk-update-icon-cache"
 cat >"$mock_bin/update-desktop-database" <<'SH'
@@ -141,11 +136,6 @@ cmp -s "$appimage" "$releases/download/v0.2.1-nightly.20261018.9/T3-Code-0.2.1-n
   fail "the newest published nightly is installed, not a draft or a preview"
 grep -qx 'Name=T3 Code (Nightly)' "$desktop" || fail "the nightly launcher says so"
 pass "a nightly install takes the newest published nightly"
-
-fresh_home
-TEST_AARCH64=1 install_app stable || fail "an ARM install succeeds" "$(cat "$test_tmp/output")"
-cmp -s "$appimage" "$releases/download/v0.2.0/T3-Code-0.2.0-arm64.AppImage" || fail "ARM machines get the arm64 AppImage"
-pass "ARM machines install from the arm64 feed"
 
 # A download that fails its checksum must not replace a working install.
 fresh_home

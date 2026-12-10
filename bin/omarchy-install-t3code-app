@@ -34,12 +34,6 @@ fi
 # The AppImage mounts itself through a setuid fusermount at every launch.
 omarchy-pkg-add fuse3
 
-if omarchy-hw-aarch64; then
-  arch_suffix="-arm64"
-else
-  arch_suffix=""
-fi
-
 work=$(mktemp -d)
 download="$APP_DIR/.T3-Code.AppImage.download"
 trap 'rm -rf "$work" "$download"' EXIT
@@ -48,7 +42,7 @@ trap 'rm -rf "$work" "$download"' EXIT
 # release it would update to. GitHub's "latest" is the newest stable release;
 # nightlies are prereleases, found the way T3 Code's install script finds them.
 if [[ $channel == "stable" ]]; then
-  feed_url="$REPO_URL/releases/latest/download/latest-linux$arch_suffix.yml"
+  feed_url="$REPO_URL/releases/latest/download/latest-linux.yml"
 else
   tag=$(curl -fsSL --retry 3 "https://api.github.com/repos/pingdotgg/t3code/releases?per_page=100" |
     jq -r '[.[] | select(.draft | not) | .tag_name | select(test("^v[0-9]+\\.[0-9]+\\.[0-9]+-nightly\\.[0-9]+\\.[0-9]+$"))][0] // empty')
@@ -56,7 +50,7 @@ else
     echo "Could not find a T3 Code nightly release." >&2
     exit 1
   fi
-  feed_url="$REPO_URL/releases/download/$tag/nightly-linux$arch_suffix.yml"
+  feed_url="$REPO_URL/releases/download/$tag/nightly-linux.yml"
 fi
 
 curl -fsSL --retry 3 "$feed_url" -o "$work/feed.yml"

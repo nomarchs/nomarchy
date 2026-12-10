@@ -47,5 +47,3 @@ license is cleared, and is then listed above.
 - `applications/icons/` and `shell/plugins/agents/assets/` contain logos of
   the services and tools they launch. These logos are trademarks of their
   owners and are used only to identify those services.
-- `default/alsa/ucm2/Qualcomm/x1e80100/` is BSD-3-Clause, see the license
-  file in that directory.

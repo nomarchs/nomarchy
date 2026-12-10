@@ -464,43 +464,21 @@ find_omarchy_pkgs() {
   return 1
 }
 
-# Fake the hardware identity omarchy-hw-platform reads: a device tree under
-# $1/proc and a uname in $1/bin reporting the platform's CPU. Run the code under
-# test with OMARCHY_PROC_ROOT="$1/proc" and PATH="$1/bin:$ROOT/bin:...", so the
-# real detector and its wrappers answer from the fixture.
+# Fake an x86 machine: a uname in $1/bin reporting x86_64. Run the code under
+# test with PATH="$1/bin:$ROOT/bin:...". omarchy-hw-platform prints x86 alone,
+# so x86 is the only platform there is to fake.
 fake_platform() {
-  local dir="$1" platform="$2" machine=aarch64
-  local -a compatible=()
+  local dir="$1" platform="$2"
 
-  case $platform in
-    aarch64-apple) compatible=(apple,j416c apple,t6021 apple,arm-platform) ;;
-    aarch64-qualcomm) compatible=(lenovo,yoga-slim7x qcom,x1e80100) ;;
-    aarch64) compatible=(raspberrypi,5-model-b brcm,bcm2712) ;;
-    x86) machine=x86_64 ;;
-    *) fail "fake_platform knows the platform $platform" ;;
-  esac
+  [[ $platform == "x86" ]] || fail "fake_platform knows the platform $platform"
 
-  rm -rf "$dir/proc"
-  mkdir -p "$dir/proc" "$dir/bin"
-  if (( ${#compatible[@]} > 0 )); then
-    mkdir -p "$dir/proc/device-tree"
-    printf '%s\0' "${compatible[@]}" >"$dir/proc/device-tree/compatible"
-  fi
-
-  cat >"$dir/bin/uname" <<SH
+  mkdir -p "$dir/bin"
+  cat >"$dir/bin/uname" <<'SH'
 #!/bin/bash
-[[ \${1:-} == -m ]] && { printf '%s\\n' $machine; exit 0; }
-exec /usr/bin/uname "\$@"
+[[ ${1:-} == -m ]] && { printf '%s\n' x86_64; exit 0; }
+exec /usr/bin/uname "$@"
 SH
   chmod +x "$dir/bin/uname"
-}
-
-# omarchy-hw-platform ignores fixture roots when it runs as root, so a root run
-# cannot fake a platform. Skip the rest of the file there.
-require_platform_fixtures() {
-  (( EUID != 0 )) && return 0
-  skip "running as root, where omarchy-hw-platform ignores fixtures; skipping $1"
-  exit 0
 }
 
 # A script reads the installed platform package's files from the fixed

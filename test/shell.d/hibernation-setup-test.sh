@@ -18,7 +18,7 @@ sed -e "s|/sys/power/|$rtmp/sys/|g" \
   -e "s|/var/lib/omarchy|$rtmp/var-lib|g" \
   "$ROOT/bin/omarchy-hibernation-setup" >"$rtmp/setup"
 
-for command in omarchy-hw-aarch64-apple omarchy-sleep-disabled omarchy-cmd-missing gum; do
+for command in omarchy-sleep-disabled omarchy-cmd-missing gum; do
   printf '#!/bin/bash\nexit 1\n' >"$rtmp/bin/$command"
 done
 printf '#!/bin/bash\nexit 0\n' >"$rtmp/bin/swaplabel"

@@ -11,7 +11,6 @@ assert_packages() {
   actual=$(TEST_ARCH="$architecture" TEST_DRIVER="$driver" \
     bash -euo pipefail -c '
       lspci() { printf "%s\n" "3D controller: NVIDIA Corporation"; }
-      omarchy-hw-aarch64-n1x() { return 1; }
       omarchy-hw-x86() { [[ $TEST_ARCH == "x86_64" ]]; }
       omarchy-hw-nvidia-gsp() { [[ $TEST_DRIVER == "gsp" ]]; }
       omarchy-hw-nvidia-without-gsp() { [[ $TEST_DRIVER == "legacy" ]]; }
@@ -25,10 +24,6 @@ assert_packages() {
   pass "$description"
 }
 
-assert_packages "ARM GSP selection uses native packages" aarch64 gsp \
-  'nvidia-open-dkms nvidia-utils libva-nvidia-driver'
-assert_packages "ARM legacy selection omits x86 multilib" aarch64 legacy \
-  'nvidia-580xx-dkms nvidia-580xx-utils'
 assert_packages "x86 GSP package selection stays unchanged" x86_64 gsp \
   'nvidia-open-dkms nvidia-utils lib32-nvidia-utils libva-nvidia-driver'
 assert_packages "x86 legacy package selection stays unchanged" x86_64 legacy \

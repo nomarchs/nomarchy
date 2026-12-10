@@ -8,7 +8,7 @@
 #
 #   /var/lib/omarchy/image/target
 #     format=1
-#     platform=x86|aarch64|aarch64-apple|aarch64-qualcomm|aarch64-n1x|aarch64-gb10
+#     platform=x86
 #
 # While it exists, omarchy-apply-hardware queues each hardware leaf in
 # /var/lib/omarchy/image/deferred-steps instead of running it, and arms
@@ -16,17 +16,6 @@
 # or the platform's own first boot, retires the manifest (to target.booted) and
 # runs the queue on the real hardware. Unknown manifest keys are ignored so the
 # format can grow.
-#
-# An image carries no pacman master key of its own, or every machine flashed
-# from it would share one: where install finalization would make the keyring
-# (install/post-install/pacman.sh), a build requests it in
-# /var/lib/omarchy/image/pacman-keyring instead, and the first boot makes it
-# before any deferred step runs.
-#
-# The manifest is also the only source of the image's platform: until that boot,
-# omarchy-hw-platform reports its platform instead of the build host's, so the
-# initramfs, services and packages the build sets up are the target's. It reads
-# the manifest by the same rules as omarchy_image_read_manifest below.
 #
 # Root always uses the fixed paths. Only a non-root test may move them under
 # OMARCHY_IMAGE_ROOT, so no environment variable can make a live system defer,
@@ -47,7 +36,6 @@ omarchy_image_init() {
   omarchy_image_queue=$omarchy_image_dir/deferred-steps
   omarchy_image_initramfs_baseline=$omarchy_image_dir/initramfs-inputs
   omarchy_image_boot_rebuild=$omarchy_image_dir/boot-rebuild
-  omarchy_image_keyring_request=$omarchy_image_dir/pacman-keyring
   omarchy_image_unit=omarchy-provision-hardware.service
   omarchy_image_systemd_dir=$omarchy_image_root/etc/systemd/system
 }
@@ -94,21 +82,14 @@ omarchy_image_read_manifest() {
     echo "Error: $omarchy_image_manifest is not format=1" >&2
     return 1
   fi
-  # Builders written before the platform names settled say apple-silicon,
-  # generic-aarch64, generic or qualcomm (as omarchy-hw-platform reads them too).
-  case $platform in
-    apple-silicon) platform=aarch64-apple ;;
-    generic-aarch64) platform=aarch64 ;;
-    generic) platform=x86 ;;
-    qualcomm) platform=aarch64-qualcomm ;;
-  esac
-  case $platform in
-    x86 | aarch64 | aarch64-apple | aarch64-qualcomm | aarch64-n1x | aarch64-gb10) ;;
-    *)
-      echo "Error: $omarchy_image_manifest names no known platform: ${platform:-none}" >&2
-      return 1
-      ;;
-  esac
+  # Builders written before the platform names settled say generic.
+  if [[ $platform == "generic" ]]; then
+    platform=x86
+  fi
+  if [[ $platform != "x86" ]]; then
+    echo "Error: $omarchy_image_manifest names no known platform: ${platform:-none}" >&2
+    return 1
+  fi
 
   omarchy_image_platform=$platform
 }

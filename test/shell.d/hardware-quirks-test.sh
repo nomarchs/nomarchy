@@ -11,8 +11,7 @@ trap 'chmod -R u+rwX "$test_tmp"; rm -rf "$test_tmp"' EXIT
 
 # Run the real dispatchers with run_logged recording what they would run. A
 # hardware leaf neither dispatches is still reached when another hardware
-# script names it, as the systemd unit yoga-slim7x.sh installs names its
-# remoteproc starter.
+# script names it.
 dispatched=$(
   run_logged() { printf '%s\n' "${1#"$ROOT/install/"}"; }
   OMARCHY_INSTALL="$ROOT/install"
@@ -67,16 +66,6 @@ SH
 cat >"$stub_bin/omarchy-hw-x86" <<'SH'
 #!/bin/bash
 [[ $FAKE_PLATFORM == "x86" ]]
-SH
-
-cat >"$stub_bin/omarchy-hw-aarch64-qualcomm" <<'SH'
-#!/bin/bash
-[[ $FAKE_PLATFORM == "aarch64-qualcomm" ]]
-SH
-
-cat >"$stub_bin/omarchy-hw-aarch64-n1x" <<'SH'
-#!/bin/bash
-[[ $FAKE_PLATFORM == "aarch64-n1x" ]]
 SH
 
 cat >"$stub_bin/lspci" <<'SH'
@@ -161,13 +150,7 @@ machine() {
     synaptics-modprobe-fails) synaptics; FAKE_MODPROBE_STATUS=1 ;;
     surface-intel) surface "Surface Laptop 3"; FAKE_LSMOD="pinctrl_tigerlake 32768 0" ;;
     surface-intel-no-pinctrl) surface "Surface Laptop 3" ;;
-    # What lsmod reports on a Surface Pro 11, where the Intel module list would break mkinitcpio.
-    surface-snapdragon) surface "Surface Pro, 11th Edition"; FAKE_PLATFORM=aarch64-qualcomm FAKE_LSMOD="pinctrl_sm8550_lpass_lpi 12288 1" ;;
-    t14s-21n1) dmi product_name 21N10000US; FAKE_PLATFORM=aarch64-qualcomm ;;
-    t14s-21n2) dmi product_name 21N20000US; FAKE_PLATFORM=aarch64-qualcomm ;;
-    t14s-21n1-not-qualcomm) dmi product_name 21N10000US; FAKE_PLATFORM=aarch64 ;;
-    t14-gen4) dmi product_name 21F60000US ;;
-    yoga-slim7x) dmi product_name 83ED; FAKE_PLATFORM=aarch64-qualcomm ;;
+    existing-hid-apple) printf 'options hid_apple fnmode=0\n' >"$root/etc/hid_apple.conf" ;;
     xps13-ptl) xps13; FAKE_LSPCI="00:02.0 VGA compatible controller: Intel Corporation Panther Lake [Intel Graphics]" ;;
     xps13-wcl) xps13; FAKE_LSPCI="00:02.0 VGA compatible controller: Intel Corporation Wildcat Lake [Intel Graphics]" ;;
     xps13-dx13261) xps13 DX13261; FAKE_LSPCI="00:02.0 VGA compatible controller: Intel Corporation Panther Lake [Intel Graphics]" ;;
@@ -205,6 +188,7 @@ run_leaf() {
     OMARCHY_SYNAPTIC_INPUT_DEVICES="$hw/input-devices" \
     OMARCHY_SURFACE_MKINITCPIO_DIR="$root/etc/mkinitcpio.conf.d" \
     OMARCHY_NVIDIA_MODPROBE_CONFIG="$hw/nvidia.conf" \
+    OMARCHY_HID_APPLE_CONF="$root/etc/hid_apple.conf" \
     bash -eE -c 'source "$1"' bash "$ROOT/install/$1" </dev/null >/dev/null 2>&1 || status=$?
   {
     printf '%s\n' "$status"
@@ -213,15 +197,11 @@ run_leaf() {
   } | paste -sd '|'
 }
 
-# n1x.sh drops every kernel but linux-omarchy, so its gate is the one thing
-# standing between it and any other machine.
 leaves=(
   hardware/apple/fix-spi-keyboard.sh
-  hardware/n1x.sh
   hardware/fix-synaptic-touchpad.sh
   hardware/surface.sh
   hardware/fix-surface-keyboard.sh
-  hardware/lenovo/thinkpad-t14s-camera.sh
   hardware/dell-xps13-ptl-speaker-firmware.sh
   hardware/dell-xps13-sidecar-amps.sh
   user/hardware/fix-nouveau-cursor.sh
@@ -258,16 +238,11 @@ hardware/fix-synaptic-touchpad.sh|synaptics-psmouse-loaded|0
 hardware/fix-synaptic-touchpad.sh|synaptics-modprobe-fails|0|modprobe psmouse synaptics_intertouch=1
 hardware/surface.sh|surface-intel|0|pkg-add linux-firmware-marvell
 hardware/surface.sh|surface-intel+unreadable|0
-hardware/surface.sh|surface-snapdragon|0
 hardware/fix-surface-keyboard.sh|surface-intel|0|wrote etc/mkinitcpio.conf.d/surface_device_modules.conf
 hardware/fix-surface-keyboard.sh|surface-intel-no-pinctrl|0
-hardware/fix-surface-keyboard.sh|surface-snapdragon|0
-hardware/lenovo/thinkpad-t14s-camera.sh|t14s-21n1|0|pkg-add pipewire-libcamera|wrote etc/udev/rules.d/70-thinkpad-t14s-camera.rules
-hardware/lenovo/thinkpad-t14s-camera.sh|t14s-21n2|0|pkg-add pipewire-libcamera|wrote etc/udev/rules.d/70-thinkpad-t14s-camera.rules
-hardware/lenovo/thinkpad-t14s-camera.sh|t14s-21n1+unreadable|0
-hardware/lenovo/thinkpad-t14s-camera.sh|t14s-21n1-not-qualcomm|0
-hardware/lenovo/thinkpad-t14s-camera.sh|t14-gen4|0
-hardware/lenovo/thinkpad-t14s-camera.sh|yoga-slim7x|0
+# F-keys stay first on Apple-like keyboards, unless a setting is already there.
+hardware/fix-fkeys.sh|plain|0|wrote etc/hid_apple.conf
+hardware/fix-fkeys.sh|existing-hid-apple|0
 hardware/dell-xps13-ptl-speaker-firmware.sh|xps13-ptl|0|pkg-add linux-firmware-cirrus-dx13260
 hardware/dell-xps13-ptl-speaker-firmware.sh|xps13-ptl+unreadable|0
 hardware/dell-xps13-ptl-speaker-firmware.sh|xps13-wcl|0
@@ -298,18 +273,6 @@ run_leaf hardware/fix-surface-keyboard.sh >/dev/null
 [[ $(<"$root/etc/mkinitcpio.conf.d/surface_device_modules.conf") == "MODULES=(pinctrl_tigerlake "*")" ]] ||
   fail "Surface keyboard setup lists the detected pinctrl module first" "$(<"$root/etc/mkinitcpio.conf.d/surface_device_modules.conf")"
 pass "Surface keyboard setup builds its module list around the detected pinctrl module"
-
-machine t14s-21n1
-rule="$root/etc/udev/rules.d/70-thinkpad-t14s-camera.rules"
-for run in first repeated; do
-  run_leaf hardware/lenovo/thinkpad-t14s-camera.sh >/dev/null
-  cmp -s "$ROOT/default/udev/thinkpad-t14s-camera.rules" "$rule" || fail "T14s $run camera setup installs the shipped access rule"
-  [[ $(stat -c %a "$rule") == "644" ]] || fail "T14s camera rule is not writable by other users"
-done
-# The active-seat ACL must not grant access to CMA heaps or world-writable nodes.
-[[ $(sed '/^#/d; /^$/d' "$ROOT/default/udev/thinkpad-t14s-camera.rules") == 'SUBSYSTEM=="dma_heap", KERNEL=="system", TAG+="uaccess"' ]] ||
-  fail "T14s camera access is restricted to the system heap via logind"
-pass "T14s camera setup installs a scoped active-seat ACL and can be rerun"
 
 machine nouveau
 run_leaf user/hardware/fix-nouveau-cursor.sh >/dev/null

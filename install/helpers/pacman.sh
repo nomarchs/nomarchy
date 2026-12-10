@@ -1,6 +1,5 @@
-# Pacman repository templates. Every platform has a pacman.conf and mirrorlist
-# for each channel it offers, copied into place whole, as x86's always were:
-# x86's in default/pacman, each ARM platform's in a directory named for it.
+# Pacman repository templates: a pacman.conf and mirrorlist for each channel,
+# copied into place whole, from default/pacman.
 # Sourcing this file only defines functions; it never changes the system.
 
 # The directory holding <platform>'s pacman-<channel>.conf and
@@ -8,10 +7,6 @@
 omarchy_pacman_templates() {
   case ${1:-} in
     x86) echo "$OMARCHY_PATH/default/pacman" ;;
-    aarch64 | aarch64-apple) echo "$OMARCHY_PATH/default/pacman/$1" ;;
-    # Snapdragon, the N1x and the GB10 use Arch Linux ARM and Omarchy's aarch64
-    # repository like any other ARM machine, so they share its templates.
-    aarch64-qualcomm | aarch64-n1x | aarch64-gb10) echo "$OMARCHY_PATH/default/pacman/aarch64" ;;
     *)
       echo "Error: Unknown platform '${1:-}'." >&2
       return 1
@@ -19,14 +14,11 @@ omarchy_pacman_templates() {
   esac
 }
 
-# The channel a machine takes when none is named: stable, except on Apple
-# Silicon, whose machines have followed edge from the start and stay there
-# unless they choose another channel. x86 offers stable alone: Nomarchy
-# publishes one repository, [nomarchy], over Arch's rolling mirrors.
+# The channel a machine takes when none is named. x86 offers stable alone:
+# Nomarchy publishes one repository, [nomarchy], over Arch's rolling mirrors.
 omarchy_pacman_default_channel() {
   case ${1:-} in
-    x86 | aarch64 | aarch64-qualcomm | aarch64-n1x | aarch64-gb10) echo stable ;;
-    aarch64-apple) echo edge ;;
+    x86) echo stable ;;
     *)
       echo "Error: Unknown platform '${1:-}'." >&2
       return 1
@@ -35,11 +27,10 @@ omarchy_pacman_default_channel() {
 }
 
 # The channel whose repositories a linked dev checkout uses, and the packages
-# it keeps installed: x86 has a single channel; ARM uses edge's -dev builds.
+# it keeps installed: x86 has a single channel.
 omarchy_pacman_dev_channel() {
   case ${1:-} in
     x86) echo stable ;;
-    aarch64 | aarch64-apple | aarch64-qualcomm | aarch64-n1x | aarch64-gb10) echo edge ;;
     *)
       echo "Error: Unknown platform '${1:-}'." >&2
       return 1

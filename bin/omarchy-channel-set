@@ -77,17 +77,6 @@ link_dev_checkout() {
     fail "Update the checkout before switching to dev; it has no $pacman_channel templates for $platform."
   fi
 
-  # On aarch64 one from before it had platform templates would replace this
-  # machine's repositories with x86's.
-  if [[ $platform != "x86" ]]; then
-    for required in bin/omarchy-hw-platform install/helpers/pacman.sh; do
-      if [[ ! -f $checkout/$required || ! -r $checkout/$required ||
-        ( $required == "bin/omarchy-hw-platform" && ! -x $checkout/$required ) ]]; then
-        fail "Update the checkout before switching to dev; on $platform it needs $required for this machine's repositories."
-      fi
-    done
-  fi
-
   omarchy-dev-link "$checkout" --no-reboot
 }
 
