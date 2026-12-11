@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Κωδικός> ",
   "setupForm.timezoneHeader": "Ζώνη ώρας",
   "setupForm.usernameInvalid": "Το όνομα χρήστη θέλει μόνο γράμματα και αριθμούς, χωρίς κενά",
-  "setupForm.usernamePlaceholder": "Λατινικά γράμματα και αριθμοί χωρίς κενά (π.χ. dhh)",
+  "setupForm.usernamePlaceholder": "Λατινικά γράμματα και αριθμοί χωρίς κενά (π.χ. alex)",
   "setupForm.usernamePrompt": "Όνομα χρήστη> ",
   "setupForm.usernameReserved": "Το όνομα χρήστη είναι δεσμευμένο για το σύστημα",
   "setupForm.usernameTaken": "Αυτό το όνομα χρήστη υπάρχει ήδη στον υπολογιστή",

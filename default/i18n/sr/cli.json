@@ -287,7 +287,7 @@
   "setupForm.passwordPrompt": "Лозинка> ",
   "setupForm.timezoneHeader": "Временска зона",
   "setupForm.usernameInvalid": "Корисничко име сме да садржи само слова и бројеве, без размака",
-  "setupForm.usernamePlaceholder": "Латинична слова и бројеви без размака (нпр. dhh)",
+  "setupForm.usernamePlaceholder": "Латинична слова и бројеви без размака (нпр. alex)",
   "setupForm.usernamePrompt": "Корисничко име> ",
   "setupForm.usernameReserved": "Ово корисничко име је резервисано за систем",
   "setupForm.usernameTaken": "Тај корисник већ постоји на овом рачунару",

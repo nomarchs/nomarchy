@@ -287,7 +287,7 @@
   "setupForm.passwordPrompt": "Lozinka> ",
   "setupForm.timezoneHeader": "Vremenska zona",
   "setupForm.usernameInvalid": "Korisničko ime smije sadržavati samo slova i brojke, bez razmaka",
-  "setupForm.usernamePlaceholder": "Slova i brojke bez razmaka (npr. dhh)",
+  "setupForm.usernamePlaceholder": "Slova i brojke bez razmaka (npr. alex)",
   "setupForm.usernamePrompt": "Korisnik> ",
   "setupForm.usernameReserved": "To korisničko ime rezervirano je za sustav",
   "setupForm.usernameTaken": "Taj korisnik već postoji na ovom računalu",

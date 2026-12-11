@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Passord> ",
   "setupForm.timezoneHeader": "Tidssone",
   "setupForm.usernameInvalid": "Brukernavnet kan bare ha bokstaver og tall, uten mellomrom",
-  "setupForm.usernamePlaceholder": "Bokstaver og tall uten mellomrom (f.eks. dhh)",
+  "setupForm.usernamePlaceholder": "Bokstaver og tall uten mellomrom (f.eks. alex)",
   "setupForm.usernamePrompt": "Brukernavn> ",
   "setupForm.usernameReserved": "Brukernavnet er reservert for systemet",
   "setupForm.usernameTaken": "Det brukernavnet finnes allerede på maskinen",

@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Jelszó> ",
   "setupForm.timezoneHeader": "Időzóna",
   "setupForm.usernameInvalid": "A felhasználónév csak betűket és számokat tartalmazhat, szóköz nélkül",
-  "setupForm.usernamePlaceholder": "Betűk és számok szóköz nélkül (pl. dhh)",
+  "setupForm.usernamePlaceholder": "Betűk és számok szóköz nélkül (pl. alex)",
   "setupForm.usernamePrompt": "Felhasználónév> ",
   "setupForm.usernameReserved": "Ez a felhasználónév a rendszer számára foglalt",
   "setupForm.usernameTaken": "Ez a felhasználó már létezik ezen a gépen",

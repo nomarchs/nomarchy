@@ -287,7 +287,7 @@
   "setupForm.passwordPrompt": "Slaptažodis> ",
   "setupForm.timezoneHeader": "Laiko juosta",
   "setupForm.usernameInvalid": "Naudotojo vardą gali sudaryti tik raidės ir skaitmenys, be tarpų",
-  "setupForm.usernamePlaceholder": "Raidės ir skaitmenys be tarpų (pvz., dhh)",
+  "setupForm.usernamePlaceholder": "Raidės ir skaitmenys be tarpų (pvz., alex)",
   "setupForm.usernamePrompt": "Naudotojo vardas> ",
   "setupForm.usernameReserved": "Šis naudotojo vardas rezervuotas sistemai",
   "setupForm.usernameTaken": "Toks naudotojo vardas šiame kompiuteryje jau yra",

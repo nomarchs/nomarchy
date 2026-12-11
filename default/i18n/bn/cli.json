@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "পাসওয়ার্ড> ",
   "setupForm.timezoneHeader": "সময় অঞ্চল",
   "setupForm.usernameInvalid": "ব্যবহারকারীর নামে শুধু অক্ষর ও সংখ্যা থাকতে হবে, ফাঁকা জায়গা ছাড়া",
-  "setupForm.usernamePlaceholder": "ফাঁকা জায়গা ছাড়া অক্ষর ও সংখ্যা (যেমন dhh)",
+  "setupForm.usernamePlaceholder": "ফাঁকা জায়গা ছাড়া অক্ষর ও সংখ্যা (যেমন alex)",
   "setupForm.usernamePrompt": "ব্যবহারকারীর নাম> ",
   "setupForm.usernameReserved": "এই ব্যবহারকারীর নাম সিস্টেমের জন্য সংরক্ষিত",
   "setupForm.usernameTaken": "এই ব্যবহারকারীর নামটি এই মেশিনে ইতিমধ্যেই আছে",

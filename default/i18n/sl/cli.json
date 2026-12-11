@@ -293,7 +293,7 @@
   "setupForm.passwordPrompt": "Geslo> ",
   "setupForm.timezoneHeader": "Časovni pas",
   "setupForm.usernameInvalid": "Uporabniško ime lahko vsebuje le črke in številke, brez presledkov",
-  "setupForm.usernamePlaceholder": "Črke in številke brez presledkov (npr. dhh)",
+  "setupForm.usernamePlaceholder": "Črke in številke brez presledkov (npr. alex)",
   "setupForm.usernamePrompt": "Uporabnik> ",
   "setupForm.usernameReserved": "To uporabniško ime je rezervirano za sistem",
   "setupForm.usernameTaken": "Ta uporabnik na računalniku že obstaja",

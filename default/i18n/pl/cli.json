@@ -293,7 +293,7 @@
   "setupForm.passwordPrompt": "Hasło> ",
   "setupForm.timezoneHeader": "Strefa czasowa",
   "setupForm.usernameInvalid": "Nazwa użytkownika może zawierać tylko litery i cyfry, bez spacji",
-  "setupForm.usernamePlaceholder": "Litery i cyfry bez spacji (np. dhh)",
+  "setupForm.usernamePlaceholder": "Litery i cyfry bez spacji (np. alex)",
   "setupForm.usernamePrompt": "Użytkownik> ",
   "setupForm.usernameReserved": "Ta nazwa użytkownika jest zarezerwowana dla systemu",
   "setupForm.usernameTaken": "Taki użytkownik już istnieje na tym komputerze",

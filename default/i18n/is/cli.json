@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Lykilorð> ",
   "setupForm.timezoneHeader": "Tímabelti",
   "setupForm.usernameInvalid": "Notandanafnið má aðeins innihalda bókstafi og tölur, án bila",
-  "setupForm.usernamePlaceholder": "Bókstafir og tölur án bila (t.d. dhh)",
+  "setupForm.usernamePlaceholder": "Bókstafir og tölur án bila (t.d. alex)",
   "setupForm.usernamePrompt": "Notandanafn> ",
   "setupForm.usernameReserved": "Notandanafnið er frátekið fyrir kerfið",
   "setupForm.usernameTaken": "Þetta notandanafn er þegar til á tölvunni",

@@ -275,7 +275,7 @@
   "setupForm.passwordPrompt": "密碼> ",
   "setupForm.timezoneHeader": "時區",
   "setupForm.usernameInvalid": "使用者名稱須為英數字，且不可包含空格",
-  "setupForm.usernamePlaceholder": "不含空格的英數字（例如 dhh）",
+  "setupForm.usernamePlaceholder": "不含空格的英數字（例如 alex）",
   "setupForm.usernamePrompt": "使用者名稱> ",
   "setupForm.usernameReserved": "使用者名稱為系統保留",
   "setupForm.usernameTaken": "此使用者名稱已存在於此裝置",

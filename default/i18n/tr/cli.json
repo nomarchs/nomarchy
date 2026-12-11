@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Parola> ",
   "setupForm.timezoneHeader": "Saat dilimi",
   "setupForm.usernameInvalid": "Kullanıcı adı yalnızca harf ve rakamlardan oluşmalı, boşluk içermemeli",
-  "setupForm.usernamePlaceholder": "Boşluksuz harf ve rakamlar (örneğin dhh)",
+  "setupForm.usernamePlaceholder": "Boşluksuz harf ve rakamlar (örneğin alex)",
   "setupForm.usernamePrompt": "Kullanıcı adı> ",
   "setupForm.usernameReserved": "Bu kullanıcı adı sisteme ayrılmış",
   "setupForm.usernameTaken": "Bu kullanıcı adı bu makinede zaten var",

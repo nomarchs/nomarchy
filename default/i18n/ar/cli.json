@@ -305,7 +305,7 @@
   "setupForm.passwordPrompt": "كلمة المرور> ",
   "setupForm.timezoneHeader": "المنطقة الزمنية",
   "setupForm.usernameInvalid": "يجب أن يكون اسم المستخدم حروفًا وأرقامًا بدون مسافات",
-  "setupForm.usernamePlaceholder": "حروف وأرقام بدون مسافات (مثل dhh)",
+  "setupForm.usernamePlaceholder": "حروف وأرقام بدون مسافات (مثل alex)",
   "setupForm.usernamePrompt": "اسم المستخدم> ",
   "setupForm.usernameReserved": "اسم المستخدم محجوز للنظام",
   "setupForm.usernameTaken": "اسم المستخدم هذا موجود بالفعل على هذا الجهاز",

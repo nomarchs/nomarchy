@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Passwort> ",
   "setupForm.timezoneHeader": "Zeitzone",
   "setupForm.usernameInvalid": "Benutzername darf nur Buchstaben und Ziffern ohne Leerzeichen enthalten",
-  "setupForm.usernamePlaceholder": "Buchstaben und Ziffern ohne Leerzeichen (z. B. dhh)",
+  "setupForm.usernamePlaceholder": "Buchstaben und Ziffern ohne Leerzeichen (z. B. alex)",
   "setupForm.usernamePrompt": "Benutzername> ",
   "setupForm.usernameReserved": "Benutzername ist für das System reserviert",
   "setupForm.usernameTaken": "Dieser Benutzername existiert auf diesem Rechner bereits",

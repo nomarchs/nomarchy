@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "پاس ورڈ> ",
   "setupForm.timezoneHeader": "ٹائم زون",
   "setupForm.usernameInvalid": "صارف نام صرف حروف اور ہندسوں پر مشتمل ہو، بغیر خالی جگہ کے",
-  "setupForm.usernamePlaceholder": "بغیر خالی جگہ حروف اور ہندسے (جیسے dhh)",
+  "setupForm.usernamePlaceholder": "بغیر خالی جگہ حروف اور ہندسے (جیسے alex)",
   "setupForm.usernamePrompt": "صارف نام> ",
   "setupForm.usernameReserved": "یہ صارف نام سسٹم کے لیے مخصوص ہے",
   "setupForm.usernameTaken": "یہ صارف نام اس مشین پر پہلے سے موجود ہے",

@@ -275,7 +275,7 @@
   "setupForm.passwordPrompt": "Mật khẩu> ",
   "setupForm.timezoneHeader": "Múi giờ",
   "setupForm.usernameInvalid": "Tên người dùng phải là chữ và số, không có khoảng trắng",
-  "setupForm.usernamePlaceholder": "Chữ và số không có khoảng trắng (ví dụ dhh)",
+  "setupForm.usernamePlaceholder": "Chữ và số không có khoảng trắng (ví dụ alex)",
   "setupForm.usernamePrompt": "Tên người dùng> ",
   "setupForm.usernameReserved": "Tên người dùng dành riêng cho hệ thống",
   "setupForm.usernameTaken": "Tên người dùng đó đã tồn tại trên máy này",

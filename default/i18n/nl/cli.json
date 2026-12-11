@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Wachtwoord> ",
   "setupForm.timezoneHeader": "Tijdzone",
   "setupForm.usernameInvalid": "Gebruikersnaam mag alleen letters en cijfers bevatten, zonder spaties",
-  "setupForm.usernamePlaceholder": "Letters en cijfers zonder spaties (zoals dhh)",
+  "setupForm.usernamePlaceholder": "Letters en cijfers zonder spaties (zoals alex)",
   "setupForm.usernamePrompt": "Gebruikersnaam> ",
   "setupForm.usernameReserved": "Deze gebruikersnaam is gereserveerd voor het systeem",
   "setupForm.usernameTaken": "Die gebruikersnaam bestaat al op deze computer",

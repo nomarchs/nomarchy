@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "கடவுச்சொல்> ",
   "setupForm.timezoneHeader": "நேர மண்டலம்",
   "setupForm.usernameInvalid": "பயனர்பெயர் இடைவெளியின்றி எழுத்துகளும் எண்களும் மட்டுமே இருக்க வேண்டும்",
-  "setupForm.usernamePlaceholder": "இடைவெளியின்றி எழுத்துகளும் எண்களும் (dhh போல)",
+  "setupForm.usernamePlaceholder": "இடைவெளியின்றி எழுத்துகளும் எண்களும் (alex போல)",
   "setupForm.usernamePrompt": "பயனர்பெயர்> ",
   "setupForm.usernameReserved": "பயனர்பெயர் கணினிக்காக ஒதுக்கப்பட்டுள்ளது",
   "setupForm.usernameTaken": "அந்தப் பயனர்பெயர் இந்தக் கணினியில் ஏற்கனவே உள்ளது",

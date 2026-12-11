@@ -287,7 +287,7 @@
   "setupForm.passwordPrompt": "Parolă> ",
   "setupForm.timezoneHeader": "Fus orar",
   "setupForm.usernameInvalid": "Numele de utilizator poate conține doar litere și cifre, fără spații",
-  "setupForm.usernamePlaceholder": "Litere și cifre fără spații (de ex. dhh)",
+  "setupForm.usernamePlaceholder": "Litere și cifre fără spații (de ex. alex)",
   "setupForm.usernamePrompt": "Utilizator> ",
   "setupForm.usernameReserved": "Numele de utilizator este rezervat pentru sistem",
   "setupForm.usernameTaken": "Acest utilizator există deja pe calculator",

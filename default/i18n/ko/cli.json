@@ -275,7 +275,7 @@
   "setupForm.passwordPrompt": "비밀번호> ",
   "setupForm.timezoneHeader": "시간대",
   "setupForm.usernameInvalid": "사용자 이름은 공백 없는 영숫자여야 합니다",
-  "setupForm.usernamePlaceholder": "공백 없는 영숫자 (예: dhh)",
+  "setupForm.usernamePlaceholder": "공백 없는 영숫자 (예: alex)",
   "setupForm.usernamePrompt": "사용자 이름> ",
   "setupForm.usernameReserved": "시스템 예약 사용자 이름입니다",
   "setupForm.usernameTaken": "이미 이 컴퓨터에 있는 사용자 이름입니다",

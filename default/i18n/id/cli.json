@@ -275,7 +275,7 @@
   "setupForm.passwordPrompt": "Kata sandi> ",
   "setupForm.timezoneHeader": "Zona waktu",
   "setupForm.usernameInvalid": "Nama pengguna hanya boleh huruf dan angka tanpa spasi",
-  "setupForm.usernamePlaceholder": "Huruf dan angka tanpa spasi (seperti dhh)",
+  "setupForm.usernamePlaceholder": "Huruf dan angka tanpa spasi (seperti alex)",
   "setupForm.usernamePrompt": "Nama pengguna> ",
   "setupForm.usernameReserved": "Nama pengguna ini dicadangkan untuk sistem",
   "setupForm.usernameTaken": "Nama pengguna itu sudah ada di komputer ini",

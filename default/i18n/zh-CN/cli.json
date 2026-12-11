@@ -275,7 +275,7 @@
   "setupForm.passwordPrompt": "密码> ",
   "setupForm.timezoneHeader": "时区",
   "setupForm.usernameInvalid": "用户名须为字母数字且无空格",
-  "setupForm.usernamePlaceholder": "无空格的字母数字（如 dhh）",
+  "setupForm.usernamePlaceholder": "无空格的字母数字（如 alex）",
   "setupForm.usernamePrompt": "用户名> ",
   "setupForm.usernameReserved": "用户名为系统保留",
   "setupForm.usernameTaken": "该用户名已在本机存在",

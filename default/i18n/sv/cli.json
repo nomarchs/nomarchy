@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Lösenord> ",
   "setupForm.timezoneHeader": "Tidszon",
   "setupForm.usernameInvalid": "Användarnamnet får bara ha bokstäver och siffror, utan mellanslag",
-  "setupForm.usernamePlaceholder": "Bokstäver och siffror utan mellanslag (t.ex. dhh)",
+  "setupForm.usernamePlaceholder": "Bokstäver och siffror utan mellanslag (t.ex. alex)",
   "setupForm.usernamePrompt": "Användarnamn> ",
   "setupForm.usernameReserved": "Användarnamnet är reserverat för systemet",
   "setupForm.usernameTaken": "Det användarnamnet finns redan på datorn",

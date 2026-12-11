@@ -275,7 +275,7 @@
   "setupForm.passwordPrompt": "パスワード> ",
   "setupForm.timezoneHeader": "タイムゾーン",
   "setupForm.usernameInvalid": "ユーザー名はスペースなしの半角英数字のみです",
-  "setupForm.usernamePlaceholder": "スペースなしの半角英数字（例: dhh）",
+  "setupForm.usernamePlaceholder": "スペースなしの半角英数字（例: alex）",
   "setupForm.usernamePrompt": "ユーザー名> ",
   "setupForm.usernameReserved": "このユーザー名はシステムで予約されています",
   "setupForm.usernameTaken": "そのユーザー名はこのマシンに既に存在します",

@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "මුරපදය> ",
   "setupForm.timezoneHeader": "වේලා කලාපය",
   "setupForm.usernameInvalid": "පරිශීලක නාමය හිස්තැන් රහිත අක්ෂරාංක විය යුතුය",
-  "setupForm.usernamePlaceholder": "හිස්තැන් නැති අකුරු සහ ඉලක්කම් (dhh වැනි)",
+  "setupForm.usernamePlaceholder": "හිස්තැන් නැති අකුරු සහ ඉලක්කම් (alex වැනි)",
   "setupForm.usernamePrompt": "පරිශීලක නාමය> ",
   "setupForm.usernameReserved": "පරිශීලක නාමය පද්ධතිය සඳහා වෙන් කර ඇත",
   "setupForm.usernameTaken": "එම පරිශීලක නාමය මෙම යන්ත්‍රයේ දැනටමත් ඇත",

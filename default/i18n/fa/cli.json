@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "گذرواژه> ",
   "setupForm.timezoneHeader": "منطقه زمانی",
   "setupForm.usernameInvalid": "نام کاربری باید حروف و اعداد بدون فاصله باشد",
-  "setupForm.usernamePlaceholder": "حروف و اعداد بدون فاصله (مانند dhh)",
+  "setupForm.usernamePlaceholder": "حروف و اعداد بدون فاصله (مانند alex)",
   "setupForm.usernamePrompt": "نام کاربری> ",
   "setupForm.usernameReserved": "این نام کاربری برای سیستم رزرو شده است",
   "setupForm.usernameTaken": "این نام کاربری از قبل روی این دستگاه وجود دارد",

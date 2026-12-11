@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Parool> ",
   "setupForm.timezoneHeader": "Ajavöönd",
   "setupForm.usernameInvalid": "Kasutajanimes võivad olla ainult tähed ja numbrid, ilma tühikuteta",
-  "setupForm.usernamePlaceholder": "Tähed ja numbrid ilma tühikuteta (nt dhh)",
+  "setupForm.usernamePlaceholder": "Tähed ja numbrid ilma tühikuteta (nt alex)",
   "setupForm.usernamePrompt": "Kasutajanimi> ",
   "setupForm.usernameReserved": "Kasutajanimi on süsteemile reserveeritud",
   "setupForm.usernameTaken": "Selline kasutajanimi on selles arvutis juba olemas",

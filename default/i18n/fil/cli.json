@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Password> ",
   "setupForm.timezoneHeader": "Timezone",
   "setupForm.usernameInvalid": "Dapat titik at numero lang ang username, walang espasyo",
-  "setupForm.usernamePlaceholder": "Mga titik at numero na walang espasyo (gaya ng dhh)",
+  "setupForm.usernamePlaceholder": "Mga titik at numero na walang espasyo (gaya ng alex)",
   "setupForm.usernamePrompt": "Username> ",
   "setupForm.usernameReserved": "Nakareserba sa system ang username na ito",
   "setupForm.usernameTaken": "May ganyang username na sa makinang ito",

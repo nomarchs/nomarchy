@@ -287,7 +287,7 @@
   "setupForm.passwordPrompt": "סיסמה> ",
   "setupForm.timezoneHeader": "אזור זמן",
   "setupForm.usernameInvalid": "שם המשתמש חייב להיות אלפאנומרי ללא רווחים",
-  "setupForm.usernamePlaceholder": "אלפאנומרי ללא רווחים (כמו dhh)",
+  "setupForm.usernamePlaceholder": "אלפאנומרי ללא רווחים (כמו alex)",
   "setupForm.usernamePrompt": "שם משתמש> ",
   "setupForm.usernameReserved": "שם המשתמש שמור למערכת",
   "setupForm.usernameTaken": "שם המשתמש הזה כבר קיים במחשב זה",

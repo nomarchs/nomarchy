@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Salasana> ",
   "setupForm.timezoneHeader": "Aikavyöhyke",
   "setupForm.usernameInvalid": "Käyttäjänimessä saa olla vain kirjaimia ja numeroita ilman välilyöntejä",
-  "setupForm.usernamePlaceholder": "Kirjaimia ja numeroita ilman välilyöntejä (esim. dhh)",
+  "setupForm.usernamePlaceholder": "Kirjaimia ja numeroita ilman välilyöntejä (esim. alex)",
   "setupForm.usernamePrompt": "Käyttäjänimi> ",
   "setupForm.usernameReserved": "Käyttäjänimi on varattu järjestelmälle",
   "setupForm.usernameTaken": "Tämä käyttäjänimi on jo käytössä tällä koneella",

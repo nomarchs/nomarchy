@@ -287,7 +287,7 @@
   "setupForm.passwordPrompt": "Contraseña> ",
   "setupForm.timezoneHeader": "Zona horaria",
   "setupForm.usernameInvalid": "El nombre de usuario debe ser alfanumérico y sin espacios",
-  "setupForm.usernamePlaceholder": "Letras y números sin espacios (como dhh)",
+  "setupForm.usernamePlaceholder": "Letras y números sin espacios (como alex)",
   "setupForm.usernamePrompt": "Usuario> ",
   "setupForm.usernameReserved": "Ese nombre de usuario está reservado para el sistema",
   "setupForm.usernameTaken": "Ese nombre de usuario ya existe en este equipo",

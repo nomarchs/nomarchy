@@ -293,7 +293,7 @@
   "setupForm.passwordPrompt": "Пароль> ",
   "setupForm.timezoneHeader": "Часовий пояс",
   "setupForm.usernameInvalid": "Ім'я користувача: лише літери й цифри, без пробілів",
-  "setupForm.usernamePlaceholder": "Латинські літери й цифри без пробілів (наприклад, dhh)",
+  "setupForm.usernamePlaceholder": "Латинські літери й цифри без пробілів (наприклад, alex)",
   "setupForm.usernamePrompt": "Ім'я користувача> ",
   "setupForm.usernameReserved": "Це ім'я зарезервоване системою",
   "setupForm.usernameTaken": "Такий користувач уже є на цьому комп'ютері",
