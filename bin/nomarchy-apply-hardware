@@ -3,7 +3,7 @@
 # nomarchy:summary=Apply Nomarchy hardware-specific packages and system configuration
 # nomarchy:group=apply
 # nomarchy:requires-sudo=true
-# nomarchy:examples=nomarchy apply hardware --install-user dhh
+# nomarchy:examples=nomarchy apply hardware --install-user alex
 # nomarchy:hidden=true
 
 set -euo pipefail

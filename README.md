@@ -32,8 +32,7 @@ and is not affiliated with the Omarchy project.
   [Issues](https://github.com/nomarchs/nomarchy/issues) and ask questions in
   [Discussions](https://github.com/nomarchs/nomarchy/discussions). Please don't
   take Nomarchy problems to the Omarchy project.
-- **English-only manual.** The desktop itself is translated into 50
-  languages; the manual is in English.
+- **English-only manual.** The manual is written in English.
 
 ## Installing
 

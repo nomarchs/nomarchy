@@ -281,7 +281,7 @@
   "setupForm.passwordPrompt": "Password> ",
   "setupForm.timezoneHeader": "Timezone",
   "setupForm.usernameInvalid": "Username must be alphanumeric with no spaces",
-  "setupForm.usernamePlaceholder": "Alphanumeric without spaces (like dhh)",
+  "setupForm.usernamePlaceholder": "Alphanumeric without spaces (like alex)",
   "setupForm.usernamePrompt": "Username> ",
   "setupForm.usernameReserved": "Username is reserved for system",
   "setupForm.usernameTaken": "That username already exists on this machine",

@@ -2,7 +2,7 @@
 
 # nomarchy:summary=Send files to a machine on your tailnet with Taildrop
 # nomarchy:args=<machine> [file...]
-# nomarchy:examples=nomarchy tailscale send dhh-fd | nomarchy tailscale send dhh-fd ~/Downloads/notes.pdf
+# nomarchy:examples=nomarchy tailscale send laptop | nomarchy tailscale send laptop ~/Downloads/notes.pdf
 
 set -euo pipefail
 

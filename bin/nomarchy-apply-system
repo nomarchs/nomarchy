@@ -3,7 +3,7 @@
 # nomarchy:summary=Apply Nomarchy system setup in the installed target
 # nomarchy:group=apply
 # nomarchy:requires-sudo=true
-# nomarchy:examples=nomarchy apply system --install-user dhh --first-install
+# nomarchy:examples=nomarchy apply system --install-user alex --first-install
 # nomarchy:hidden=true
 
 set -euo pipefail
