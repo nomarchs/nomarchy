@@ -230,7 +230,7 @@ nomarchy_prompt_hostname() {
 nomarchy_prompt_timezone() {
   local guess status zones
   # A preset install media names its timezone; otherwise ask geo.omarchy.org,
-  # Nomarchy's own lookup of where this network is, and failing that take the
+  # Omarchy's own lookup of where this network is, and failing that take the
   # caller's fallback, like the language's capital.
   guess=${NOMARCHY_FORM_TIMEZONE_DEFAULT:-}
   [[ -n $guess ]] || guess=$(curl -fsS --max-time 5 https://geo.omarchy.org/ 2>/dev/null | jq -r '.timezone // empty' 2>/dev/null) || guess=""

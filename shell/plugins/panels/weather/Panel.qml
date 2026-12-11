@@ -490,7 +490,7 @@ Panel {
     }
   }
 
-  // Nomarchy's own lookup: city and coordinates from Cloudflare's view of
+  // Omarchy's own lookup: city and coordinates from Cloudflare's view of
   // this network, in weather.json's shape.
   Process {
     id: locationProc
