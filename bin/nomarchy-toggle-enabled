@@ -1,0 +1,6 @@
+#!/bin/bash
+
+# nomarchy:summary=Check if a toggle is enabled (flag file exists)
+# nomarchy:args=<flag-name>
+
+[[ -f "$HOME/.local/state/nomarchy/toggles/$1" ]]

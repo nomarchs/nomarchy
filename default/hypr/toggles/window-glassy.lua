@@ -1,6 +1,6 @@
 -- Frosted glass from the glassy Starship (#14726): whatever is behind a
 -- see-through window or shell surface is blurred. Terminals get the see-through
--- background itself from omarchy-theme-set-glass, which keeps their text crisp.
+-- background itself from nomarchy-theme-set-glass, which keeps their text crisp.
 require("default.hypr.glass")()
 
 -- GTK apps fade as a whole, since GTK draws their backgrounds solid, and get
@@ -8,7 +8,7 @@ require("default.hypr.glass")()
 o.window("org\\.gnome\\.Nautilus", { opacity = "0.75 0.75" })
 
 hl.layer_rule({
-  match = { namespace = "^(omarchy-bar|omarchy-menu|omarchy-notifications|omarchy-osd|omarchy-polkit|omarchy-reminders|omarchy-clipboard|omarchy-emojis|omarchy-image-selector|omarchy-keyboard-panel|omarchy-network-qr)$" },
+  match = { namespace = "^(nomarchy-bar|nomarchy-menu|nomarchy-notifications|nomarchy-osd|nomarchy-polkit|nomarchy-reminders|nomarchy-clipboard|nomarchy-emojis|nomarchy-image-selector|nomarchy-keyboard-panel|nomarchy-network-qr)$" },
   blur = true,
   ignore_alpha = 0.3,
 })

@@ -4,13 +4,13 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# omarchy-drive-password against fake drives. findmnt and lsblk describe a
+# nomarchy-drive-password against fake drives. findmnt and lsblk describe a
 # system drive under / and a data drive, and blkid has the empty cache a user
 # sees until root runs blkid in that boot; cryptsetup is either a slot-table fake
 # or the real binary on file-backed volumes; a chpasswd fake shows the login and
 # root passwords never change. Each cryptsetup call is a crash point, so a run
 # can be killed after every step and rerun, like a power loss. A boot package's
-# luks-slots entrypoint sits on disk, and the real omarchy-lifecycle-dispatch, a
+# luks-slots entrypoint sits on disk, and the real nomarchy-lifecycle-dispatch, a
 # no-op on x86, never runs it.
 
 tmp=$(mktemp -d)
@@ -20,7 +20,7 @@ old_password=old-password
 new_password='new pass:word'
 recovery_key=recovery-passphrase
 data_password=data-password
-journal=$tmp/state/omarchy/drive-password.state
+journal=$tmp/state/nomarchy/drive-password.state
 
 mkdir -p "$tmp/bin" "$tmp/real" "$tmp/dev"
 
@@ -66,7 +66,7 @@ fi
 cat "$TEST_TMP/root-ancestry"
 SH
 
-cat >"$tmp/bin/omarchy-drive-select" <<'SH'
+cat >"$tmp/bin/nomarchy-drive-select" <<'SH'
 #!/bin/bash
 printf '%s\n' "$@" >"$TEST_TMP/offered"
 cat "$TEST_TMP/select"
@@ -224,15 +224,15 @@ chmod +x "$tmp"/bin/* "$tmp/real/cryptsetup"
 # A boot package's luks-slots, which would record its arguments if dispatch
 # ever ran it.
 fake_platform "$tmp/x86" x86
-mkdir -p "$tmp/lifecycle/usr/lib/omarchy/mac-boot"
-cat >"$tmp/lifecycle/usr/lib/omarchy/mac-boot/luks-slots" <<SH
+mkdir -p "$tmp/lifecycle/usr/lib/nomarchy/mac-boot"
+cat >"$tmp/lifecycle/usr/lib/nomarchy/mac-boot/luks-slots" <<SH
 #!/bin/bash
 printf '%s\n' "\$*" >>"$tmp/slot-record"
 SH
-chmod 755 "$tmp/lifecycle/usr/lib/omarchy/mac-boot/luks-slots"
+chmod 755 "$tmp/lifecycle/usr/lib/nomarchy/mac-boot/luks-slots"
 chmod -R go-w "$tmp/lifecycle"
 
-export TEST_TMP=$tmp OMARCHY_PATH=$ROOT XDG_STATE_HOME=$tmp/state SUDO_USER=owner OMARCHY_LIFECYCLE_ROOT=$tmp/lifecycle
+export TEST_TMP=$tmp NOMARCHY_PATH=$ROOT XDG_STATE_HOME=$tmp/state SUDO_USER=owner NOMARCHY_LIFECYCLE_ROOT=$tmp/lifecycle
 base_path=$PATH
 platform=x86
 
@@ -306,7 +306,7 @@ attempt() {
   echo "$crash_at" >"$tmp/crash-at"
   : >"$tmp/trace"
   {
-    CRASH_AT=$crash_at bash -c 'TEST_PID=$$ exec bash ${TEST_TRACE:+-x} "$0"' "$ROOT/bin/omarchy-drive-password"
+    CRASH_AT=$crash_at bash -c 'TEST_PID=$$ exec bash ${TEST_TRACE:+-x} "$0"' "$ROOT/bin/nomarchy-drive-password"
   } >>"$tmp/output" 2>&1
 }
 

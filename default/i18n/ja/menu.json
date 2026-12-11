@@ -56,8 +56,8 @@
   "learn.keybindings": {
     "label": "キーバインド"
   },
-  "learn.omarchy": {
-    "label": "Omarchy"
+  "learn.nomarchy": {
+    "label": "Nomarchy"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -1064,8 +1064,8 @@
   "remove.development.elixir.phoenix": {
     "label": "Phoenix"
   },
-  "update.omarchy": {
-    "label": "Omarchy"
+  "update.nomarchy": {
+    "label": "Nomarchy"
   },
   "update.channel": {
     "label": "チャネル"

@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-omarchy-input-method configure --defaults || echo "Input method defaults deferred; run omarchy setup input after login." >&2
+nomarchy-input-method configure --defaults || echo "Input method defaults deferred; run nomarchy setup input after login." >&2
 
 systemctl --user daemon-reload
 
@@ -21,13 +21,13 @@ failed=0
 for unit in \
   bt-agent.service \
   owed.service \
-  omarchy-recover-internal-monitor.service \
-  omarchy-sleep-lock.service \
-  omarchy-migrate-notify.service \
-  omarchy-fcitx5.service \
-  omarchy-crash-watch.service; do
+  nomarchy-recover-internal-monitor.service \
+  nomarchy-sleep-lock.service \
+  nomarchy-migrate-notify.service \
+  nomarchy-fcitx5.service \
+  nomarchy-crash-watch.service; do
   systemctl --user enable --now "$unit" || failed=1
 done
 
-omarchy-hook-install theme-set /usr/share/owe/10-owe-sync
+nomarchy-hook-install theme-set /usr/share/owe/10-owe-sync
 exit "$failed"

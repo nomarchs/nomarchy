@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# nomarchy:summary=Match the Dell XPS 13 DX13260 with an Intel Panther Lake GPU.
+
+nomarchy-hw-match "DX13260" && nomarchy-hw-intel-ptl

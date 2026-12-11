@@ -18,14 +18,14 @@ trap 'rm -rf "$test_tmp"' EXIT
 # $1 name, $2 manifest body. Prints the platform the image setup reads.
 read_manifest() {
   local image_root="$test_tmp/images/$1"
-  mkdir -p "$image_root/var/lib/omarchy/image"
-  chmod 755 "$image_root/var/lib/omarchy/image"
-  printf '%s' "$2" >"$image_root/var/lib/omarchy/image/target"
-  chmod 644 "$image_root/var/lib/omarchy/image/target"
+  mkdir -p "$image_root/var/lib/nomarchy/image"
+  chmod 755 "$image_root/var/lib/nomarchy/image"
+  printf '%s' "$2" >"$image_root/var/lib/nomarchy/image/target"
+  chmod 644 "$image_root/var/lib/nomarchy/image/target"
   (
     source "$ROOT/install/helpers/image-target.sh"
-    OMARCHY_IMAGE_ROOT=$image_root
-    omarchy_image_init && omarchy_image_read_manifest && printf '%s\n' "$omarchy_image_platform"
+    NOMARCHY_IMAGE_ROOT=$image_root
+    nomarchy_image_init && nomarchy_image_read_manifest && printf '%s\n' "$nomarchy_image_platform"
   )
 }
 

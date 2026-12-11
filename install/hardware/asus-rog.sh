@@ -1,3 +1,3 @@
-if omarchy-hw-asus-rog; then
-  omarchy-pkg-add asusctl
+if nomarchy-hw-asus-rog; then
+  nomarchy-pkg-add asusctl
 fi

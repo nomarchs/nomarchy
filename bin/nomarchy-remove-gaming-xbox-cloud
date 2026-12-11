@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# nomarchy:summary=Remove the Xbox Cloud Gaming web app.
+
+set -e
+
+nomarchy-webapp-remove "Xbox Cloud Gaming"

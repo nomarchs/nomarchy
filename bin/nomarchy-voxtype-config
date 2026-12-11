@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# nomarchy:summary=Open Voxtype configuration
+
+set -e
+
+nomarchy-launch-floating-terminal-with-presentation "voxtype configure"
+nomarchy-restart-shell

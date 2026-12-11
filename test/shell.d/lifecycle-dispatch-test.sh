@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-dispatch="$ROOT/bin/omarchy-lifecycle-dispatch"
+dispatch="$ROOT/bin/nomarchy-lifecycle-dispatch"
 
 operations=(
   provision-prepare provision-commit provision-verify

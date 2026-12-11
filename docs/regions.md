@@ -4,17 +4,17 @@ Regions customize bootstrap defaults independently of the update channel and of 
 
 ## Runtime configuration
 
-The ISO installer writes the region it derived to `/etc/omarchy/region` before target finalization. It is plain text, not executable configuration, owned by root and world-readable (`0644`), because refresh renders as the calling user. A missing file means `global`; an unsupported value is an error.
+The ISO installer writes the region it derived to `/etc/nomarchy/region` before target finalization. It is plain text, not executable configuration, owned by root and world-readable (`0644`), because refresh renders as the calling user. A missing file means `global`; an unsupported value is an error.
 
-`omarchy-apply-pacman [target-root]` restores the two pacman templates, `default/pacman/pacman.conf` and `default/pacman/mirrorlist`, and puts the region's `mirrorlist.prepend` ahead of the mirrorlist. `pacman.conf` is always the template's own: `[nomarchy]` has no regional replicas. `--render <output-dir> [target-root]` only writes the two files into the directory, for an unprivileged caller. A target root must be an absolute path, so the channel word older callers passed first is refused rather than taken for a directory. Both files are generated before either live file is replaced. Existing files are backed up with `.bak`. Stable and dev use the same templates; a linked dev checkout renders its own.
+`nomarchy-apply-pacman [target-root]` restores the two pacman templates, `default/pacman/pacman.conf` and `default/pacman/mirrorlist`, and puts the region's `mirrorlist.prepend` ahead of the mirrorlist. `pacman.conf` is always the template's own: `[nomarchy]` has no regional replicas. `--render <output-dir> [target-root]` only writes the two files into the directory, for an unprivileged caller. A target root must be an absolute path, so the channel word older callers passed first is refused rather than taken for a directory. Both files are generated before either live file is replaced. Existing files are backed up with `.bak`. Stable and dev use the same templates; a linked dev checkout renders its own.
 
-Installation finalization, `omarchy-refresh-pacman` and, for a deferred install whose region changes at first boot, owner setup use this command. Explicit refreshes and channel changes restore regional defaults; ordinary updates do not enforce them. The existing `pre-refresh-pacman` user hook runs after regeneration and before the update, so users can maintain overrides there. Switching to the dev channel refuses a checkout that lacks this machine's region profile, because that checkout's own refresh would otherwise drop the regional mirrors. Users can edit the files directly or set the region to `global` before a refresh to stop applying regional mirrors. This does not uninstall packages or rewrite anything in existing home directories.
+Installation finalization, `nomarchy-refresh-pacman` and, for a deferred install whose region changes at first boot, owner setup use this command. Explicit refreshes and channel changes restore regional defaults; ordinary updates do not enforce them. The existing `pre-refresh-pacman` user hook runs after regeneration and before the update, so users can maintain overrides there. Switching to the dev channel refuses a checkout that lacks this machine's region profile, because that checkout's own refresh would otherwise drop the regional mirrors. Users can edit the files directly or set the region to `global` before a refresh to stop applying regional mirrors. This does not uninstall packages or rewrite anything in existing home directories.
 
 Refresh renders both files as the calling user and gives root only the finished copies. That does not defend against other code already running as the same user: such code could change the rendered files while refresh waits for the password, as it could alter that user's own environment in other ways.
 
 The China profile changes only where Arch's packages come from, never which repositories or keys are trusted. It puts two official Arch Linux mirrors in mainland China first (`mirrors.tuna.tsinghua.edu.cn` and `mirrors.ustc.edu.cn`), keeping the global mirrors as the fallback. They serve the same packages signed by Arch's packagers, so signatures are checked against the same keys as everywhere else. `[nomarchy]` keeps its own two servers. pacman tries servers in order and moves to the next one when a download fails, including a 404. After three failed downloads from one server, it skips that server for the rest of the transaction. It also takes the package databases from the first server that answers, without comparing them, so a mirror that falls behind serves older packages until it catches up.
 
-Installs from before regions have no marker and stay global; nothing changes their pacman files on update. An existing machine in mainland China opts in by writing the marker and refreshing: `echo cn | sudo tee /etc/omarchy/region` then `omarchy-refresh-pacman`, which backs up both files first.
+Installs from before regions have no marker and stay global; nothing changes their pacman files on update. An existing machine in mainland China opts in by writing the marker and refreshing: `echo cn | sudo tee /etc/nomarchy/region` then `nomarchy-refresh-pacman`, which backs up both files first.
 
 ## Profile layout
 
@@ -27,10 +27,10 @@ A profile adds mirrors of repositories every install already uses, never a repos
 
 ## ISO installer contract
 
-There is one ISO for every region. The companion `omarchy-iso` repository reads the profiles from the runtime it bundles, so a region and its repository defaults can never disagree.
+There is one ISO for every region. The companion `nomarchy-iso` repository reads the profiles from the runtime it bundles, so a region and its repository defaults can never disagree.
 
 - **Build:** the builder bundles the profiles with the runtime; it adds no repository, key or package for them.
-- **Install:** the installer maps the timezone the user picked to a region through the `timezones` files; a timezone no profile lists means `global`. It shows the result on the summary screen. Unattended installs can set the region explicitly instead. For a regional install it writes `/etc/omarchy/region`; the runtime finalizer then applies the fragments.
+- **Install:** the installer maps the timezone the user picked to a region through the `timezones` files; a timezone no profile lists means `global`. It shows the result on the summary screen. Unattended installs can set the region explicitly instead. For a regional install it writes `/etc/nomarchy/region`; the runtime finalizer then applies the fragments.
 - **Deferred installs** have no timezone until first boot, so they are `global` unless the unattended configuration sets a region.
 
 

@@ -1,17 +1,17 @@
 # Setup user theme folder and seed the default only when no theme exists yet.
-mkdir -p ~/.config/omarchy/themes
+mkdir -p ~/.config/nomarchy/themes
 
-if [[ ! -s $HOME/.local/state/omarchy/current/theme.name ]]; then
+if [[ ! -s $HOME/.local/state/nomarchy/current/theme.name ]]; then
   # iso-chroot and provision-owner both run without a live session to notify.
-  if [[ ${OMARCHY_SETUP_CONTEXT:-runtime} != "runtime" ]]; then
-    OMARCHY_THEME_HEADLESS=1 omarchy-theme-set "Tokyo Night"
+  if [[ ${NOMARCHY_SETUP_CONTEXT:-runtime} != "runtime" ]]; then
+    NOMARCHY_THEME_HEADLESS=1 nomarchy-theme-set "Tokyo Night"
     rm -f ~/.config/chromium/SingletonLock # otherwise archiso owns the Chromium singleton
   else
-    omarchy-theme-set "Tokyo Night"
+    nomarchy-theme-set "Tokyo Night"
   fi
 fi
-omarchy-theme-set-pi --activate
-omarchy-theme-set-fcitx5 --activate
+nomarchy-theme-set-pi --activate
+nomarchy-theme-set-fcitx5 --activate
 
 mkdir -p ~/.config/btop/themes
-ln -snf "$HOME/.local/state/omarchy/current/theme/btop.theme" ~/.config/btop/themes/current.theme
+ln -snf "$HOME/.local/state/nomarchy/current/theme/btop.theme" ~/.config/btop/themes/current.theme

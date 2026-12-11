@@ -1,6 +1,0 @@
-#!/bin/bash
-
-# omarchy:summary=Print the active Omarchy package channel (same as omarchy-channel-current)
-
-# Kept for the fastfetch config and copies of it, which call this name.
-exec omarchy-channel-current "$@"

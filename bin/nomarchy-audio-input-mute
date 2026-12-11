@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# nomarchy:summary=Toggle microphone mute. Drives the hardware mic-mute LED on laptops that expose one.
+
+wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle >/dev/null
+
+if wpctl get-volume @DEFAULT_AUDIO_SOURCE@ | grep -q MUTED; then
+  nomarchy-brightness-keyboard-mute on
+  nomarchy-osd -i microphone-muted -m "$(nomarchy-i18n audio.micMuted)"
+else
+  nomarchy-brightness-keyboard-mute off
+  nomarchy-osd -i microphone -m "$(nomarchy-i18n audio.micOn)"
+fi

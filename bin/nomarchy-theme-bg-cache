@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# nomarchy:summary=Cache background switcher thumbnails for the current theme
+
+theme_name=$(cat "$HOME/.local/state/nomarchy/current/theme.name" 2>/dev/null)
+
+nomarchy-menu-images \
+  --cache-only \
+  "$HOME/.local/state/nomarchy/current/theme/backgrounds" \
+  "$HOME/.config/nomarchy/backgrounds/$theme_name"

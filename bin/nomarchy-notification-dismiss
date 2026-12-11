@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# nomarchy:summary=Dismiss a notification by summary substring. Used by the first-run notifications to dismiss them after clicking for action.
+# nomarchy:args=<summary>
+
+if (($# == 0)); then
+  echo "Usage: nomarchy-notification-dismiss <summary>"
+  exit 1
+fi
+
+nomarchy-shell -q notifications dismiss "$1"

@@ -1,12 +1,12 @@
-# The omarchy-settings recipe reads this file's presence as the mark of a source
+# The nomarchy-settings recipe reads this file's presence as the mark of a source
 # whose drop-ins decide at runtime whether they apply, so it never has to leave
-# files out of the package. Nomarchy builds omarchy-settings for x86_64 alone;
+# files out of the package. Nomarchy builds nomarchy-settings for x86_64 alone;
 # the mark stays so the recipe keeps treating this source as it does today.
 # Each file below, by its path in this source, takes its decision at runtime.
 #
-# etc/mkinitcpio.conf.d/00-omarchy-hooks.conf
+# etc/mkinitcpio.conf.d/00-nomarchy-hooks.conf
 #   Sets the HOOKS baseline that the drop-ins sorting after it add to.
-# etc/mkinitcpio.conf.d/omarchy_hooks.conf
+# etc/mkinitcpio.conf.d/nomarchy_hooks.conf
 #   Only filters kms for NVIDIA and handles the vconsole hooks, from the
 #   machine's own devices and configuration.
 # etc/mkinitcpio.conf.d/thunderbolt_module.conf
@@ -14,10 +14,9 @@
 # etc/limine-entry-tool.d/, default/limine/
 #   Read only where Limine and its entry tool are installed.
 # etc/systemd/oomd.conf.d/, default/systemd/user/app.slice.d/10-oomd.conf
-#   Inert unless systemd-oomd runs (install/config/enable-services.sh,
-#   migration 1785424256).
-# default/systemd/zram-generator.conf.d/90-omarchy.conf,
-# etc/sysctl.d/99-omarchy-sysctl.conf, etc/tmpfiles.d/omarchy-zswap.conf
+#   Inert unless systemd-oomd runs (install/config/enable-services.sh).
+# default/systemd/zram-generator.conf.d/90-nomarchy.conf,
+# etc/sysctl.d/99-nomarchy-sysctl.conf, etc/tmpfiles.d/nomarchy-zswap.conf
 #   Swap on zram, with zram-generator from the installer.
-# etc/modprobe.d/omarchy-usb-autosuspend.conf
+# etc/modprobe.d/nomarchy-usb-autosuspend.conf
 #   Applies where usbcore is a module; a kernel that builds it in ignores it.

@@ -1,0 +1,22 @@
+#!/bin/bash -p
+
+# nomarchy:summary=Print the hardware platform: x86.
+
+# Nomarchy runs on x86_64 only, so the platform is always x86. The command stays
+# so platform-aware callers (package composition, lifecycle dispatch, pacman
+# templates) keep a single place to ask.
+#
+# Root callers such as mkinitcpio drop-ins and pacman hooks run it, so it keeps
+# its hardened startup: privileged mode (-p) keeps exported functions and
+# BASH_ENV out of this shell, so a launch without it is refused, and root then
+# starts over in an empty environment with a fixed PATH.
+if [[ $- != *p* ]]; then
+  echo "Refusing an unsafe Bash startup." >&2
+  exit 126
+fi
+
+if (( EUID == 0 )) && [[ ${1:-} != --clean-environment ]]; then
+  exec /usr/bin/env -i PATH=/usr/bin /bin/bash -p -- "${BASH_SOURCE[0]}" --clean-environment "$@"
+fi
+
+echo x86

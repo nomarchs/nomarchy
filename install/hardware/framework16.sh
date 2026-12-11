@@ -1,3 +1,3 @@
-if omarchy-hw-framework16; then
-  omarchy-pkg-add qmk-hid
+if nomarchy-hw-framework16; then
+  nomarchy-pkg-add qmk-hid
 fi

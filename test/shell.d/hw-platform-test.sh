@@ -4,16 +4,16 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-detector="$ROOT/bin/omarchy-hw-platform"
+detector="$ROOT/bin/nomarchy-hw-platform"
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
 # -p in the shebang is what keeps exported functions and BASH_ENV out, so an
 # ordinary Bash launch with a decoy -p argument is refused before it reads anything.
 if /usr/bin/bash "$detector" -p >/dev/null 2>"$test_tmp/error"; then
-  fail "omarchy-hw-platform refuses an ordinary Bash launch"
+  fail "nomarchy-hw-platform refuses an ordinary Bash launch"
 fi
-grep -Fq "Refusing an unsafe Bash startup" "$test_tmp/error" || fail "omarchy-hw-platform explains the refusal" "$(cat "$test_tmp/error")"
+grep -Fq "Refusing an unsafe Bash startup" "$test_tmp/error" || fail "nomarchy-hw-platform explains the refusal" "$(cat "$test_tmp/error")"
 pass "the detector refuses an ordinary Bash launch with a decoy -p"
 
 # A caller's environment never changes the answer or runs code in the detector:

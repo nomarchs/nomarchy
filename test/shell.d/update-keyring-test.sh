@@ -12,7 +12,7 @@ log_file="$test_tmp/keyring.log"
 mkdir -p "$stub_bin"
 
 # Behavior is driven by env vars so each case can pick its failure point:
-# KEYRING_TEST_PKG_MISSING     exit status of omarchy-pkg-missing (default 1: installed)
+# KEYRING_TEST_PKG_MISSING     exit status of nomarchy-pkg-missing (default 1: installed)
 # KEYRING_TEST_LIST_FAIL_ON    which --list-keys call fails, counted per run (default: none)
 # KEYRING_TEST_CURL_FAIL       mirrors whose key download fails: pkgs1, pkgs2 or both
 # KEYRING_TEST_REINSTALL_STATUS exit status of the archlinux-keyring refresh (default 0)
@@ -46,7 +46,7 @@ if [[ $1 == "pacman" && $* == *archlinux-keyring* ]]; then
   # warning that must still reach the person running the update.
   if [[ ${KEYRING_TEST_WARN:-0} == 1 ]]; then
     echo "warning: archlinux-keyring-20260909-1 is up to date -- skipping" >&2
-    echo "warning: omarchy-keyring-20251027-1 is up to date -- skipping" >&2
+    echo "warning: nomarchy-keyring-20251027-1 is up to date -- skipping" >&2
     echo "warning: some other warning" >&2
     echo " there is nothing to do"
   fi
@@ -73,26 +73,26 @@ exit 0
 SH
 chmod +x "$stub_bin/curl"
 
-cat >"$stub_bin/omarchy-pkg-missing" <<'SH'
+cat >"$stub_bin/nomarchy-pkg-missing" <<'SH'
 #!/bin/bash
 
 exit "${KEYRING_TEST_PKG_MISSING:-1}"
 SH
-chmod +x "$stub_bin/omarchy-pkg-missing"
+chmod +x "$stub_bin/nomarchy-pkg-missing"
 
-cat >"$stub_bin/omarchy-pkg-add" <<'SH'
+cat >"$stub_bin/nomarchy-pkg-add" <<'SH'
 #!/bin/bash
 
 printf 'pkg-add\t%s\n' "$1" >>"$KEYRING_TEST_LOG"
 exit 0
 SH
-chmod +x "$stub_bin/omarchy-pkg-add"
+chmod +x "$stub_bin/nomarchy-pkg-add"
 
 run_keyring() {
   KEYRING_TEST_LOG="$log_file" \
     KEYRING_TEST_DIR="$test_tmp" \
     PATH="$stub_bin:$PATH" \
-    "$ROOT/bin/omarchy-update-keyring" "$@"
+    "$ROOT/bin/nomarchy-update-keyring" "$@"
 }
 
 # Everything healthy: the key and package are present, the reinstall works.

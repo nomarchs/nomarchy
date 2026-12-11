@@ -22,8 +22,8 @@ EOF
 
 cat >"$mock_bin/xdg-settings" <<'SH'
 #!/bin/bash
-[[ -z ${BROWSER:-} ]] || printf '%s\n' "$BROWSER" >"$OMARCHY_TEST_XDG_SETTINGS_BROWSER"
-[[ ${OMARCHY_TEST_XDG_SETTINGS_EMPTY:-0} == "1" ]] || echo chromium.desktop
+[[ -z ${BROWSER:-} ]] || printf '%s\n' "$BROWSER" >"$NOMARCHY_TEST_XDG_SETTINGS_BROWSER"
+[[ ${NOMARCHY_TEST_XDG_SETTINGS_EMPTY:-0} == "1" ]] || echo chromium.desktop
 SH
 cat >"$mock_bin/xdg-mime" <<'SH'
 #!/bin/bash
@@ -37,12 +37,12 @@ exit 0
 SH
 cat >"$mock_bin/systemd-run" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >"$OMARCHY_TEST_BROWSER_LAUNCH"
+printf '%s\n' "$*" >"$NOMARCHY_TEST_BROWSER_LAUNCH"
 SH
 cp "$mock_bin/systemd-run" "$mock_bin/uwsm-app"
-cat >"$mock_bin/omarchy-hyprland-focus-app" <<'SH'
+cat >"$mock_bin/nomarchy-hyprland-focus-app" <<'SH'
 #!/bin/bash
-printf '%s\n' "$1" >"$OMARCHY_TEST_BROWSER_FOCUS"
+printf '%s\n' "$1" >"$NOMARCHY_TEST_BROWSER_FOCUS"
 SH
 chmod +x "$mock_bin"/*
 
@@ -50,20 +50,20 @@ launch_log="$test_tmp/launch"
 focus_log="$test_tmp/focus"
 xdg_settings_browser="$test_tmp/xdg-settings-browser"
 HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" HYPRLAND_INSTANCE_SIGNATURE=test \
-  OMARCHY_TEST_BROWSER_LAUNCH="$launch_log" OMARCHY_TEST_BROWSER_FOCUS="$focus_log" \
-  bash "$ROOT/bin/omarchy-launch-browser"
+  NOMARCHY_TEST_BROWSER_LAUNCH="$launch_log" NOMARCHY_TEST_BROWSER_FOCUS="$focus_log" \
+  bash "$ROOT/bin/nomarchy-launch-browser"
 
 [[ ! -e $focus_log ]] || fail "browser launcher leaves a new window on the current workspace"
 
 HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" HYPRLAND_INSTANCE_SIGNATURE=test \
-  OMARCHY_TEST_BROWSER_LAUNCH="$launch_log" OMARCHY_TEST_BROWSER_FOCUS="$focus_log" \
-  bash "$ROOT/bin/omarchy-launch-browser" --private
+  NOMARCHY_TEST_BROWSER_LAUNCH="$launch_log" NOMARCHY_TEST_BROWSER_FOCUS="$focus_log" \
+  bash "$ROOT/bin/nomarchy-launch-browser" --private
 
 [[ ! -e $focus_log ]] || fail "private browser launcher leaves a new window on the current workspace"
 
 HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" HYPRLAND_INSTANCE_SIGNATURE=test \
-  OMARCHY_TEST_BROWSER_LAUNCH="$launch_log" OMARCHY_TEST_BROWSER_FOCUS="$focus_log" \
-  bash "$ROOT/bin/omarchy-launch-browser" "https://example.test/authorize"
+  NOMARCHY_TEST_BROWSER_LAUNCH="$launch_log" NOMARCHY_TEST_BROWSER_FOCUS="$focus_log" \
+  bash "$ROOT/bin/nomarchy-launch-browser" "https://example.test/authorize"
 
 grep -F 'https://example.test/authorize' "$launch_log" >/dev/null || fail "browser launcher passes through the URL"
 grep -Fx '^chromium.*$' "$focus_log" >/dev/null || fail "browser launcher focuses the default browser window"
@@ -71,10 +71,10 @@ grep -Fx '^chromium.*$' "$focus_log" >/dev/null || fail "browser launcher focuse
 rm -f "$focus_log" "$xdg_settings_browser"
 
 HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" HYPRLAND_INSTANCE_SIGNATURE=test \
-  BROWSER=omarchy-launch-browser OMARCHY_TEST_XDG_SETTINGS_EMPTY=1 \
-  OMARCHY_TEST_BROWSER_LAUNCH="$launch_log" OMARCHY_TEST_BROWSER_FOCUS="$focus_log" \
-  OMARCHY_TEST_XDG_SETTINGS_BROWSER="$xdg_settings_browser" \
-  bash "$ROOT/bin/omarchy-launch-browser" "https://example.test/fallback"
+  BROWSER=nomarchy-launch-browser NOMARCHY_TEST_XDG_SETTINGS_EMPTY=1 \
+  NOMARCHY_TEST_BROWSER_LAUNCH="$launch_log" NOMARCHY_TEST_BROWSER_FOCUS="$focus_log" \
+  NOMARCHY_TEST_XDG_SETTINGS_BROWSER="$xdg_settings_browser" \
+  bash "$ROOT/bin/nomarchy-launch-browser" "https://example.test/fallback"
 
 grep -F 'https://example.test/fallback' "$launch_log" >/dev/null ||
   fail "browser launcher falls back to the HTTPS handler when xdg-settings is empty"
@@ -86,29 +86,29 @@ grep -Fx '^chromium.*$' "$focus_log" >/dev/null ||
 pass "browser launcher follows opened links to the browser workspace"
 
 rm -f "$launch_log"
-cat >"$mock_bin/omarchy-cmd-browser-handoff" <<'SH'
+cat >"$mock_bin/nomarchy-cmd-browser-handoff" <<'SH'
 #!/bin/bash
 [[ $1 == "chromium" && $2 == "https://example.test/running" ]]
 SH
-chmod +x "$mock_bin/omarchy-cmd-browser-handoff"
+chmod +x "$mock_bin/nomarchy-cmd-browser-handoff"
 
-HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" OMARCHY_TEST_BROWSER_LAUNCH="$launch_log" \
-  OMARCHY_TEST_BROWSER_FOCUS="$focus_log" bash "$ROOT/bin/omarchy-launch-browser" "https://example.test/running"
+HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" NOMARCHY_TEST_BROWSER_LAUNCH="$launch_log" \
+  NOMARCHY_TEST_BROWSER_FOCUS="$focus_log" bash "$ROOT/bin/nomarchy-launch-browser" "https://example.test/running"
 
 [[ ! -e $launch_log ]] || fail "browser launcher starts no browser when the running one takes the URL"
 pass "browser launcher hands a URL to the running browser"
 
-rm -f "$mock_bin/omarchy-cmd-browser-handoff" "$launch_log"
+rm -f "$mock_bin/nomarchy-cmd-browser-handoff" "$launch_log"
 help_log="$test_tmp/help"
 cat >"$mock_bin/chromium" <<'SH'
 #!/bin/bash
-[[ $1 != "--help" ]] || printf 'probed\n' >>"$OMARCHY_TEST_BROWSER_HELP"
+[[ $1 != "--help" ]] || printf 'probed\n' >>"$NOMARCHY_TEST_BROWSER_HELP"
 SH
 chmod +x "$mock_bin/chromium"
 launch() {
-  HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" OMARCHY_TEST_BROWSER_LAUNCH="$launch_log" \
-    OMARCHY_TEST_BROWSER_FOCUS="$focus_log" OMARCHY_TEST_BROWSER_HELP="$help_log" \
-    bash "$ROOT/bin/omarchy-launch-browser" "$@"
+  HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" NOMARCHY_TEST_BROWSER_LAUNCH="$launch_log" \
+    NOMARCHY_TEST_BROWSER_FOCUS="$focus_log" NOMARCHY_TEST_BROWSER_HELP="$help_log" \
+    bash "$ROOT/bin/nomarchy-launch-browser" "$@"
 }
 
 launch "https://example.test/a--private-b"
@@ -150,24 +150,24 @@ pass "browser launcher reads Exec= from the data dirs the resolver searched"
 rm -f "$XDG_CONFIG_HOME/mimeapps.list" "$test_home/.local/share/applications/chromium.desktop" "$launch_log"
 cat >"$mock_bin/xdg-settings" <<'SH'
 #!/bin/bash
-echo omarchy-browser.desktop
+echo nomarchy-browser.desktop
 SH
 cat >"$mock_bin/xdg-mime" <<'SH'
 #!/bin/bash
-echo omarchy-browser.desktop
+echo nomarchy-browser.desktop
 SH
-cat >"$mock_bin/omarchy-notification-send" <<'SH'
+cat >"$mock_bin/nomarchy-notification-send" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >"$OMARCHY_TEST_BROWSER_NOTIFY"
+printf '%s\n' "$*" >"$NOMARCHY_TEST_BROWSER_NOTIFY"
 SH
-chmod +x "$mock_bin/xdg-settings" "$mock_bin/xdg-mime" "$mock_bin/omarchy-notification-send"
+chmod +x "$mock_bin/xdg-settings" "$mock_bin/xdg-mime" "$mock_bin/nomarchy-notification-send"
 notify_log="$test_tmp/notify"
 rm -f "$notify_log"
 
 status=0
-HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" OMARCHY_PATH="$ROOT" \
-  OMARCHY_TEST_BROWSER_LAUNCH="$launch_log" OMARCHY_TEST_BROWSER_NOTIFY="$notify_log" \
-  bash "$ROOT/bin/omarchy-launch-browser" "https://example.test/none" 2>/dev/null || status=$?
+HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" NOMARCHY_PATH="$ROOT" \
+  NOMARCHY_TEST_BROWSER_LAUNCH="$launch_log" NOMARCHY_TEST_BROWSER_NOTIFY="$notify_log" \
+  bash "$ROOT/bin/nomarchy-launch-browser" "https://example.test/none" 2>/dev/null || status=$?
 
 (( status == 1 )) || fail "browser launcher exits 1 when no browser is found" "status: $status"
 [[ ! -e $launch_log ]] || fail "browser launcher starts nothing when no browser is found" "$(cat "$launch_log")"
@@ -193,9 +193,9 @@ x-scheme-handler/http=firefox.desktop
 EOF
 rm -f "$notify_log" "$launch_log"
 status=0
-HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" OMARCHY_PATH="$ROOT" \
-  OMARCHY_TEST_BROWSER_LAUNCH="$launch_log" OMARCHY_TEST_BROWSER_NOTIFY="$notify_log" \
-  bash "$ROOT/bin/omarchy-launch-webapp" "https://example.test/app" 2>/dev/null || status=$?
+HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" NOMARCHY_PATH="$ROOT" \
+  NOMARCHY_TEST_BROWSER_LAUNCH="$launch_log" NOMARCHY_TEST_BROWSER_NOTIFY="$notify_log" \
+  bash "$ROOT/bin/nomarchy-launch-webapp" "https://example.test/app" 2>/dev/null || status=$?
 
 (( status == 1 )) || fail "web app launcher exits 1 when no browser is found" "status: $status"
 [[ ! -e $launch_log ]] || fail "web app launcher starts nothing when no browser is found" "$(cat "$launch_log")"

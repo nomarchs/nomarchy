@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = *
+
+[Action]
+Description = Checking Nomarchy update entrypoint...
+When = PreTransaction
+Depends = nomarchy
+Exec = /usr/bin/nomarchy-update-pacman-guard
+AbortOnFail

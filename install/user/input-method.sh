@@ -1,1 +1,1 @@
-omarchy-input-method configure --seed
+nomarchy-input-method configure --seed

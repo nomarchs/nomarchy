@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# nomarchy:summary=Toggle suspend availability in the system menu
+
+if nomarchy-sleep-disabled; then
+  nomarchy-notification-send -g 󰒲 "$(nomarchy-i18n suspend.turnedOffOnMachine)"
+  exit 0
+fi
+
+nomarchy-toggle suspend-off
+
+if nomarchy-toggle-enabled suspend-off; then
+  nomarchy-notification-send -g 󰒲 "$(nomarchy-i18n suspend.removedFromMenu)"
+else
+  nomarchy-notification-send -g 󰒲 "$(nomarchy-i18n suspend.availableInMenu)"
+fi

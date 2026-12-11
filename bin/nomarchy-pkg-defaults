@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# nomarchy:summary=Print the default package set for this computer's platform, or for the named one: the base list.
+# nomarchy:args=[x86]
+# nomarchy:hidden=true
+
+set -eo pipefail
+
+platform=${1:-}
+if [[ -z $platform ]]; then
+  platform=$(nomarchy-hw-platform)
+fi
+
+# Image builders written before the platform names settled pass the old one.
+if [[ $platform == "generic" ]]; then
+  platform=x86
+fi
+
+if [[ $platform != "x86" ]]; then
+  echo "Error: unknown platform '$platform'" >&2
+  exit 1
+fi
+
+# One name per line, first occurrence kept, in list order.
+sed -e 's/[[:space:]]*#.*$//' -e '/^[[:space:]]*$/d' "$NOMARCHY_PATH/install/nomarchy-base.packages" | awk '!seen[$0]++'

@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# nomarchy:summary=Returns true when clamshell mode is active
+# nomarchy:hidden=true
+
+# Clamshell = lid closed while driving one or more external monitors.
+nomarchy-hw-laptop-closed && nomarchy-hw-external-monitors

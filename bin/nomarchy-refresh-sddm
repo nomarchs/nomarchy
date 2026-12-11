@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# nomarchy:summary=Refresh the SDDM theme from default
+# nomarchy:requires-sudo=true
+
+# Reuse the fixed-file publisher so root never resolves an untrusted source or
+# follows a destination symlink while restoring the packaged SDDM theme.
+exec "$NOMARCHY_PATH/bin/nomarchy-plymouth-set" --refresh-sddm-default

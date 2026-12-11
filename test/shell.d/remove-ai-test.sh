@@ -9,13 +9,13 @@ trap 'rm -rf "$tmp_dir"' EXIT
 
 mkdir -p "$tmp_dir/bin"
 
-cat >"$tmp_dir/bin/omarchy-pkg-drop" <<'SCRIPT'
+cat >"$tmp_dir/bin/nomarchy-pkg-drop" <<'SCRIPT'
 #!/bin/bash
 printf 'drop:%s\n' "$*" >>"$TEST_LOG"
 SCRIPT
-chmod +x "$tmp_dir/bin/omarchy-pkg-drop"
+chmod +x "$tmp_dir/bin/nomarchy-pkg-drop"
 
-# omarchy-remove-ai-claude quits the running app before deleting its state;
+# nomarchy-remove-ai-claude quits the running app before deleting its state;
 # a real pkill here would take the developer's own Claude with it.
 cat >"$tmp_dir/bin/pkill" <<'SCRIPT'
 #!/bin/bash
@@ -36,7 +36,7 @@ fresh_home() {
 # ~/.cache/codex-runtimes, so removing the desktop app must not take it.
 fresh_home
 mkdir -p "$HOME/.config/Codex" "$HOME/.cache/Codex" "$HOME/.cache/codex-runtimes/codex-primary-runtime" "$HOME/.codex"
-"$ROOT/bin/omarchy-remove-ai-chatgpt" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-chatgpt" >/dev/null
 
 [[ ! -e $HOME/.config/Codex ]] || fail "ChatGPT removal deletes the desktop app's config"
 pass "ChatGPT removal deletes the desktop app's config"
@@ -53,7 +53,7 @@ pass "ChatGPT removal keeps the Codex CLI's config"
 fresh_home
 mkdir -p "$HOME/.config/Claude" "$HOME/.cache/Claude" "$HOME/.cache/claude-cli-nodejs" "$HOME/.claude"
 touch "$HOME/.claude.json"
-"$ROOT/bin/omarchy-remove-ai-claude" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-claude" >/dev/null
 
 for gone in .config/Claude .cache/Claude; do
   [[ ! -e $HOME/$gone ]] || fail "Claude removal deletes the desktop app's config and caches" "$gone"
@@ -73,7 +73,7 @@ fresh_home
 mkdir -p "$tmp_dir/relocated-models/models"
 printf '%s' "$tmp_dir/relocated-models" >"$HOME/.lmstudio-home-pointer"
 mkdir -p "$HOME/.config/LM Studio"
-"$ROOT/bin/omarchy-remove-ai-lm-studio" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-lm-studio" >/dev/null
 
 [[ ! -e $tmp_dir/relocated-models ]] || fail "LM Studio removal follows a relocated home pointer"
 pass "LM Studio removal follows a relocated home pointer"
@@ -85,7 +85,7 @@ pass "LM Studio removal deletes its config"
 fresh_home
 printf '%s' "$HOME" >"$HOME/.lmstudio-home-pointer"
 mkdir -p "$HOME/Documents"
-"$ROOT/bin/omarchy-remove-ai-lm-studio" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-lm-studio" >/dev/null
 
 [[ -d $HOME/Documents ]] || fail "LM Studio removal refuses a pointer aimed at the home directory"
 pass "LM Studio removal refuses a pointer aimed at the home directory"
@@ -94,7 +94,7 @@ pass "LM Studio removal refuses a pointer aimed at the home directory"
 fresh_home
 mkdir -p "$HOME/.config/t3code" "$HOME/.t3" "$HOME/.grok" "$HOME/.local/share/opencode" "$HOME/.npm"
 touch "$HOME/.claude.json"
-"$ROOT/bin/omarchy-remove-ai-t3-code" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-t3-code" >/dev/null
 
 [[ ! -e $HOME/.t3 ]] || fail "T3 Code removal deletes its own data"
 pass "T3 Code removal deletes its own data"
@@ -113,7 +113,7 @@ touch "$HOME/.local/share/t3code/T3-Code.AppImage" "$HOME/.local/share/applicati
   "$HOME/.local/share/applications/com.t3tools.T3Code.desktop" "$HOME/.local/share/icons/com.t3tools.T3Code.desktop.png" \
   "$HOME/.local/share/icons/hicolor/512x512/apps/t3code.png" "$HOME/.local/share/applications/other.desktop"
 ln -s "$HOME/.t3/bin/t3" "$HOME/.local/bin/t3"
-"$ROOT/bin/omarchy-remove-ai-t3-code" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-t3-code" >/dev/null
 
 for gone in .local/share/t3code .local/share/applications/t3code.desktop .local/share/applications/com.t3tools.T3Code.desktop \
   .local/share/icons/com.t3tools.T3Code.desktop.png .local/share/icons/hicolor/512x512/apps/t3code.png \
@@ -127,15 +127,15 @@ pass "T3 Code removal deletes the app, its launchers, icons, update cache and t3
 fresh_home
 mkdir -p "$HOME/.local/bin"
 echo "#!/bin/sh" >"$HOME/.local/bin/t3"
-"$ROOT/bin/omarchy-remove-ai-t3-code" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-t3-code" >/dev/null
 [[ -f $HOME/.local/bin/t3 ]] || fail "T3 Code removal keeps a t3 the user put there"
 pass "T3 Code removal keeps a t3 the user put there"
 
 # Every acceleration variant depends on the base package, so package presence is
 # the test the remover can actually act on; the command alone is also provided by
-# builds omarchy-pkg-drop will not touch.
-ollama_row=$(grep '^  "remove.ai.ollama":' "$ROOT/default/omarchy/omarchy-menu.jsonc")
-[[ $ollama_row == *'"when":"omarchy-pkg-present ollama"'* ]] ||
+# builds nomarchy-pkg-drop will not touch.
+ollama_row=$(grep '^  "remove.ai.ollama":' "$ROOT/default/nomarchy/nomarchy-menu.jsonc")
+[[ $ollama_row == *'"when":"nomarchy-pkg-present ollama"'* ]] ||
   fail "Ollama removal is offered only where the package is installed" "$ollama_row"
 pass "Ollama removal is offered only where the package is installed"
 
@@ -161,7 +161,7 @@ fresh_openclaw_home() {
   fresh_home
   mkdir -p "$HOME/.config/systemd/user/default.target.wants" "$HOME/.openclaw" \
     "$HOME/.local/share/applications" "$HOME/.local/share/icons/hicolor/256x256/apps" \
-    "$HOME/.local/state/omarchy/openclaw-stopped"
+    "$HOME/.local/state/nomarchy/openclaw-stopped"
   touch "$HOME/.config/systemd/user/openclaw-gateway.service" \
     "$HOME/.config/systemd/user/openclaw-gateway.service.bak" \
     "$HOME/.config/systemd/user/openclaw-gateway.service.reconcile-0f1e.bak" \
@@ -170,7 +170,7 @@ fresh_openclaw_home() {
     "$HOME/.openclaw/openclaw.json" \
     "$HOME/.local/share/applications/OpenClaw.desktop" \
     "$HOME/.local/share/icons/hicolor/256x256/apps/openclaw.png" \
-    "$HOME/.local/state/omarchy/openclaw-stopped/gateway"
+    "$HOME/.local/state/nomarchy/openclaw-stopped/gateway"
   ln -s ../openclaw-gateway.service \
     "$HOME/.config/systemd/user/default.target.wants/openclaw-gateway.service"
   ln -s ../openclaw-node.service \
@@ -187,7 +187,7 @@ SCRIPT
 chmod +x "$tmp_dir/bin/gum"
 
 fresh_openclaw_home
-"$ROOT/bin/omarchy-remove-ai-openclaw" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-openclaw" >/dev/null
 
 for gone in .config/systemd/user/openclaw-gateway.service \
   .config/systemd/user/openclaw-gateway.service.bak \
@@ -198,7 +198,7 @@ for gone in .config/systemd/user/openclaw-gateway.service \
   .config/systemd/user/default.target.wants/openclaw-node.service \
   .local/share/applications/OpenClaw.desktop \
   .local/share/icons/hicolor/256x256/apps/openclaw.png \
-  .local/state/omarchy/openclaw-stopped; do
+  .local/state/nomarchy/openclaw-stopped; do
   [[ ! -e $HOME/$gone && ! -L $HOME/$gone ]] || fail "OpenClaw removal deletes the service and launcher it installed" "$gone"
 done
 pass "OpenClaw removal deletes the service and launcher it installed"
@@ -221,12 +221,12 @@ pass "OpenClaw removal stops the gateway service"
 pass "OpenClaw removal keeps the user's agent state"
 
 # The command on PATH goes; the OpenClaw it pointed at stays with the state,
-# since only that copy is sure to open it. A link somewhere else is not Omarchy's.
+# since only that copy is sure to open it. A link somewhere else is not Nomarchy's.
 fresh_openclaw_home
 mkdir -p "$HOME/.openclaw/bin" "$HOME/.openclaw/tools/node-v24.19.0/lib" "$HOME/.local/bin"
 printf '#!/usr/bin/env bash\n' >"$HOME/.openclaw/bin/openclaw"
 ln -s "$HOME/.openclaw/bin/openclaw" "$HOME/.local/bin/openclaw"
-"$ROOT/bin/omarchy-remove-ai-openclaw" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-openclaw" >/dev/null
 [[ ! -e $HOME/.local/bin/openclaw && ! -L $HOME/.local/bin/openclaw ]] || fail "OpenClaw removal takes openclaw off PATH"
 [[ -f $HOME/.openclaw/bin/openclaw && -d $HOME/.openclaw/tools && -f $HOME/.openclaw/openclaw.json ]] ||
   fail "OpenClaw removal keeps the OpenClaw that can open the state"
@@ -234,7 +234,7 @@ ln -s "$HOME/.openclaw/bin/openclaw" "$HOME/.local/bin/openclaw"
 fresh_openclaw_home
 mkdir -p "$HOME/.local/bin"
 ln -s /opt/openclaw/openclaw "$HOME/.local/bin/openclaw"
-"$ROOT/bin/omarchy-remove-ai-openclaw" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-openclaw" >/dev/null
 [[ -L $HOME/.local/bin/openclaw ]] || fail "OpenClaw removal takes openclaw off PATH" "someone else's link went with it"
 pass "OpenClaw removal takes openclaw off PATH and keeps the copy that can open the state"
 
@@ -250,7 +250,7 @@ chmod +x "$tmp_dir/bin/openclaw"
 
 : >"$TEST_LOG"
 fresh_openclaw_home
-"$ROOT/bin/omarchy-remove-ai-openclaw" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-openclaw" >/dev/null
 
 grep -q '^openclaw:gateway uninstall$' "$TEST_LOG" ||
   fail "OpenClaw removal prefers upstream's own gateway teardown"
@@ -263,7 +263,7 @@ pass "OpenClaw removal prefers upstream's own gateway teardown"
 # Without the unit file there is nothing of ours registered, so systemd stays untouched.
 systemctl_calls_before=$(grep -c '^systemctl:' "$TEST_LOG" || true)
 fresh_home
-"$ROOT/bin/omarchy-remove-ai-openclaw" >/dev/null
+"$ROOT/bin/nomarchy-remove-ai-openclaw" >/dev/null
 systemctl_calls_after=$(grep -c '^systemctl:' "$TEST_LOG" || true)
 
 [[ $systemctl_calls_before == "$systemctl_calls_after" ]] ||
@@ -290,7 +290,7 @@ chmod +x "$tmp_dir/bin/systemctl"
 drop_calls_before=$(grep -c '^drop:openclaw$' "$TEST_LOG" || true)
 fresh_openclaw_home
 rc=0
-"$ROOT/bin/omarchy-remove-ai-openclaw" >/dev/null 2>&1 || rc=$?
+"$ROOT/bin/nomarchy-remove-ai-openclaw" >/dev/null 2>&1 || rc=$?
 drop_calls_after=$(grep -c '^drop:openclaw$' "$TEST_LOG" || true)
 
 [[ $rc != 0 ]] || fail "OpenClaw removal aborts when the gateway cannot be stopped"
@@ -313,7 +313,7 @@ chmod +x "$tmp_dir/bin/systemctl"
 : >"$TEST_LOG"
 fresh_openclaw_home
 rc=0
-"$ROOT/bin/omarchy-remove-ai-openclaw" >/dev/null 2>&1 || rc=$?
+"$ROOT/bin/nomarchy-remove-ai-openclaw" >/dev/null 2>&1 || rc=$?
 
 [[ $rc != 0 ]] || fail "OpenClaw removal aborts when systemd cannot be reached"
 [[ -f $HOME/.config/systemd/user/openclaw-gateway.service ]] ||
@@ -330,13 +330,13 @@ cat >"$tmp_dir/bin/systemctl" <<'SCRIPT'
 printf 'systemctl:%s\n' "$*" >>"$TEST_LOG"
 SCRIPT
 chmod +x "$tmp_dir/bin/systemctl"
-mv "$tmp_dir/bin/omarchy-pkg-drop" "$tmp_dir/omarchy-pkg-drop.real"
-printf '#!/bin/bash\nexit 1\n' >"$tmp_dir/bin/omarchy-pkg-drop"
-chmod +x "$tmp_dir/bin/omarchy-pkg-drop"
-if "$ROOT/bin/omarchy-remove-ai-openclaw" >/dev/null 2>&1; then
+mv "$tmp_dir/bin/nomarchy-pkg-drop" "$tmp_dir/nomarchy-pkg-drop.real"
+printf '#!/bin/bash\nexit 1\n' >"$tmp_dir/bin/nomarchy-pkg-drop"
+chmod +x "$tmp_dir/bin/nomarchy-pkg-drop"
+if "$ROOT/bin/nomarchy-remove-ai-openclaw" >/dev/null 2>&1; then
   fail "OpenClaw removal fails when the package cannot be dropped"
 fi
-[[ ! -e $HOME/.local/state/omarchy/openclaw-stopped/gateway ]] ||
+[[ ! -e $HOME/.local/state/nomarchy/openclaw-stopped/gateway ]] ||
   fail "OpenClaw removal drops a service's restart record with the service, before anything else can fail"
-mv "$tmp_dir/omarchy-pkg-drop.real" "$tmp_dir/bin/omarchy-pkg-drop"
+mv "$tmp_dir/nomarchy-pkg-drop.real" "$tmp_dir/bin/nomarchy-pkg-drop"
 pass "OpenClaw removal drops a service's restart record with the service, before anything else can fail"

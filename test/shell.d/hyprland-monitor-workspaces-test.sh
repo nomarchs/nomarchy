@@ -284,7 +284,7 @@ function shows(name)
 end
 
 function state_file()
-  local file = io.open(os.getenv("XDG_STATE_HOME") .. "/omarchy/monitor-workspaces")
+  local file = io.open(os.getenv("XDG_STATE_HOME") .. "/nomarchy/monitor-workspaces")
   local content = file and file:read("a") or ""
   if file then file:close() end
   return content
@@ -297,7 +297,7 @@ LUA
 
 run_lua() {
   local state="$tmpdir/state-$1"
-  mkdir -p "$state/omarchy"
+  mkdir -p "$state/nomarchy"
   ROOT="$ROOT" XDG_STATE_HOME="$state" lua -e "dofile('$tmpdir/fake.lua')" -e "$2"
 }
 
@@ -591,7 +591,7 @@ world.handlers["monitor.removed"]({ name = "DP-3" })
 fire_timers()
 load_module()
 world.handlers["hyprland.start"]()
-local file = io.open(os.getenv("XDG_STATE_HOME") .. "/omarchy/monitor-workspaces-merged")
+local file = io.open(os.getenv("XDG_STATE_HOME") .. "/nomarchy/monitor-workspaces-merged")
 check(file:read("a") == "", "a new session forgot where workspaces came from")
 file:close()
 ' || fail "a workspace with no room to join waits as a guest"

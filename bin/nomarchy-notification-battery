@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# nomarchy:summary=Show the current battery status notification
+
+nomarchy-notification-send -g 󰁹 -u low "$(nomarchy-battery-status)"

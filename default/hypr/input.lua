@@ -3,7 +3,7 @@
 local keyboard = require("default.hypr.keyboard")
 
 -- Layouts that can't type Latin letters. Keep in sync with the list in
--- etc/mkinitcpio.conf.d/omarchy_hooks.conf.
+-- etc/mkinitcpio.conf.d/nomarchy_hooks.conf.
 local non_latin_layouts =
   " af am ara bd bg by et ge gr il in iq ir kg kh kz la lk mk mm mn mv np rs ru sy th tj ua "
 -- us variants that can't type Latin letters either: Russian phonetic and Cherokee.
@@ -14,11 +14,11 @@ local vconsole = keyboard.selected()
 local kb_layout = vconsole.XKBLAYOUT or "us"
 local kb_variant = vconsole.XKBVARIANT or ""
 -- Caps Lock is Caps Lock, and Shift + Caps Lock is the compose key. Stock XKB
--- has no such option, so Omarchy defines it in /etc/xkb.
-local kb_options = "omarchy:shift_caps_compose"
+-- has no such option, so Nomarchy defines it in /etc/xkb.
+local kb_options = "nomarchy:shift_caps_compose"
 
 -- Hyprland resolves keybindings against the first entry in kb_layout, not the
--- layout that's currently active, so Omarchy's Latin-keysym bindings (SUPER + W
+-- layout that's currently active, so Nomarchy's Latin-keysym bindings (SUPER + W
 -- and friends) only fire when a Latin layout leads. Installing with a non-Latin
 -- one would otherwise leave the desktop unusable.
 if non_latin_layouts:find(" " .. kb_layout:match("^[^,]*") .. " ", 1, true) then
@@ -90,12 +90,12 @@ hl.config({
 })
 
 -- Scroll nicely in the terminal. TUIs launched under their own app-id
--- (org.omarchy.agent in the console, org.omarchy.btop, TUI.float, ...) no longer
+-- (org.nomarchy.agent in the console, org.nomarchy.btop, TUI.float, ...) no longer
 -- carry the terminal's class, but their initial title is still the terminal's
 -- name, so they are matched by that to scroll at the same rate.
 local function terminal_scroll(class, title, factor)
   o.window(class, { scroll_touchpad = factor })
-  o.window({ class = "(org\\.omarchy\\..*|TUI\\..*)", initial_title = title }, { scroll_touchpad = factor })
+  o.window({ class = "(org\\.nomarchy\\..*|TUI\\..*)", initial_title = title }, { scroll_touchpad = factor })
 end
 
 terminal_scroll("(Alacritty|kitty)", "(Alacritty|kitty)", 1.5)

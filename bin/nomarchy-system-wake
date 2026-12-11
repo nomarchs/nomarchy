@@ -1,0 +1,10 @@
+#!/bin/bash
+
+# nomarchy:summary=Wake displays and restore brightness after idle
+# nomarchy:group=system
+# nomarchy:name=wake
+# nomarchy:examples=nomarchy system wake
+
+nomarchy-brightness-display on
+nomarchy-brightness-keyboard restore
+nomarchy-hyprland-monitor-clamshell >/dev/null 2>&1 || true

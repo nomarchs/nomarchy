@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# nomarchy:summary=Print the installed Nomarchy version
+
+nomarchy_path=${NOMARCHY_PATH:-/usr/share/nomarchy}
+nomarchy_path=${nomarchy_path%/}
+
+if [[ $nomarchy_path != "/usr/share/nomarchy" ]]; then
+  hash=$(git -C "$nomarchy_path" rev-parse --short HEAD 2>/dev/null || true)
+
+  if [[ -n $hash ]]; then
+    echo "dev ($hash)"
+  else
+    echo "dev"
+  fi
+
+  exit 0
+fi
+
+version=$(pacman -Q nomarchy 2>/dev/null | awk '{ print $2 }')
+
+[[ -n $version ]] || exit 1
+
+echo "$version"

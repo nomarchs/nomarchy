@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# nomarchy:summary=Match Dell XPS systems with the Synaptics haptic touchpad.
+
+nomarchy-hw-match "XPS" && [[ -e /sys/bus/i2c/devices/i2c-VEN_06CB:00 ]]

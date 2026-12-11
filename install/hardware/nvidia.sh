@@ -1,14 +1,14 @@
 if lspci | grep -qi 'nvidia'; then
   # The 32-bit libraries come from multilib, which only x86_64 has.
-  if omarchy-hw-nvidia-gsp; then
+  if nomarchy-hw-nvidia-gsp; then
     PACKAGES=(nvidia-open-dkms nvidia-utils)
-    if omarchy-hw-x86; then
+    if nomarchy-hw-x86; then
       PACKAGES+=(lib32-nvidia-utils)
     fi
     PACKAGES+=(libva-nvidia-driver)
-  elif omarchy-hw-nvidia-without-gsp; then
+  elif nomarchy-hw-nvidia-without-gsp; then
     PACKAGES=(nvidia-580xx-dkms nvidia-580xx-utils)
-    if omarchy-hw-x86; then
+    if nomarchy-hw-x86; then
       PACKAGES+=(lib32-nvidia-580xx-utils)
     fi
   fi
@@ -19,7 +19,7 @@ if lspci | grep -qi 'nvidia'; then
     exit 0
   fi
 
-  omarchy-pkg-add "${PACKAGES[@]}"
+  nomarchy-pkg-add "${PACKAGES[@]}"
 
   # Per-session Hyprland NVIDIA env vars are handled by default/hypr/nvidia.lua.
 
@@ -31,7 +31,7 @@ EOF
 
   # Configure mkinitcpio for early loading
   mkdir -p /etc/mkinitcpio.conf.d
-  cat > /etc/mkinitcpio.conf.d/nvidia.conf <<'EOF'
+  cat > /etc/mkinitcpio.conf.d/00-nvidia.conf <<'EOF'
 MODULES+=(nvidia nvidia_modeset nvidia_uvm nvidia_drm)
 EOF
 fi

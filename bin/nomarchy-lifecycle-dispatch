@@ -1,0 +1,65 @@
+#!/bin/bash -p
+
+# nomarchy:summary=Run a fixed lifecycle operation through the platform's own packages
+# nomarchy:args=[--resolve] <operation> [arguments...]
+# nomarchy:requires-sudo=true
+# nomarchy:hidden=true
+
+# Provisioning, factory reset, update, boot, system and user setup and app
+# installs call a fixed set of operations here. A platform that needs its own
+# handling would register root-owned entrypoints for them; x86 registers none,
+# so each operation is a no-op and the caller keeps its generic path. The
+# contract is docs/lifecycle-dispatch.md.
+#
+# --resolve prints the entrypoint an operation would run, or nothing when it is
+# a no-op here, so a caller can choose between a platform implementation and
+# its own generic path.
+#
+# Root runs this from provisioning, factory reset and update. -p keeps a root
+# caller's environment from running code in this shell before the first line
+# (bash then ignores BASH_ENV and exported functions), so a launch without it is
+# refused.
+if [[ $- != *p* ]]; then
+  echo "Refusing an unsafe Bash startup." >&2
+  exit 126
+fi
+
+set -euo pipefail
+
+operations=(
+  provision-prepare provision-commit provision-verify
+  reset-prepare reset-verify reset-commit reset-rollback
+  update-verify update-takeover
+  luks-slots
+  setup-boot setup-system setup-user
+  post-install pre-remove
+  enable-fingerprint disable-fingerprint
+)
+
+usage() {
+  echo "Usage: nomarchy-lifecycle-dispatch [--resolve] <operation> [arguments...]" >&2
+  echo "Operations: ${operations[*]}" >&2
+  exit 2
+}
+
+listed() {
+  local item=$1 candidate
+  shift
+  for candidate in "$@"; do
+    [[ $candidate == "$item" ]] && return 0
+  done
+  return 1
+}
+
+if [[ ${1:-} == "--resolve" ]]; then
+  shift
+fi
+operation=${1:-}
+[[ -n $operation ]] || usage
+shift
+listed "$operation" "${operations[@]}" || usage
+
+# No platform registers a package: Nomarchy runs on x86 alone, which keeps
+# the generic path for every operation, so each one is a no-op and --resolve
+# prints nothing.
+exit 0

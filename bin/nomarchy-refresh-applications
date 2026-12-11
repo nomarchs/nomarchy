@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# nomarchy:summary=Ensure default application launchers are installed.
+
+# Copy .desktop declarations
+mkdir -p ~/.local/share/applications
+cp "$NOMARCHY_PATH"/applications/*.desktop ~/.local/share/applications/
+
+if nomarchy-cmd-present alacritty; then
+  cp "$NOMARCHY_PATH/default/alacritty/Alacritty.desktop" ~/.local/share/applications/
+fi
+
+update-desktop-database ~/.local/share/applications

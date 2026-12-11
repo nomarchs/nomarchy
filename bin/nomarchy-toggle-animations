@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# nomarchy:summary=Toggle animations, blur and shadows, which are slow without a GPU
+# nomarchy:args=[toggle|on|off]
+# nomarchy:examples=nomarchy toggle animations | nomarchy toggle animations off | nomarchy toggle animations on
+
+# The flag records animations being off, so on and off swap on the way through.
+case ${1:-toggle} in
+toggle) nomarchy-hyprland-toggle no-animations toggle ;;
+on) nomarchy-hyprland-toggle no-animations off ;;
+off) nomarchy-hyprland-toggle no-animations on ;;
+*)
+  echo "Usage: nomarchy-toggle-animations [toggle|on|off]" >&2
+  exit 1
+  ;;
+esac
+
+if nomarchy-hyprland-toggle-enabled no-animations; then
+  nomarchy-notification-send -g 󰗘 "$(nomarchy-i18n animations.disabled)"
+else
+  nomarchy-notification-send -g 󰗘 "$(nomarchy-i18n animations.enabled)"
+fi

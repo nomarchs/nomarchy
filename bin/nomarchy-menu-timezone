@@ -1,0 +1,12 @@
+#!/bin/bash
+
+# nomarchy:summary=Select and set the system timezone
+# nomarchy:group=menu
+# nomarchy:name=timezone
+
+set -e
+
+timezone=$(timedatectl list-timezones | nomarchy-menu-select "$(nomarchy-i18n timezone.setTitle)" -- --width 520 --maxheight 520) || exit 1
+sudo timedatectl set-timezone "$timezone"
+nomarchy-shell -q nomarchy.clock refresh
+nomarchy-notification-send "$(nomarchy-i18n timezone.changed "$timezone")"

@@ -27,24 +27,24 @@ servers=$(sed -n '/^\[nomarchy\]/,/^\[/s/^Server = //p' "$templates/pacman.conf"
   fail "Nomarchy's repository on both mirrors" "$servers"
 mirror=$(sed -n 's/^Server = //p' "$templates/mirrorlist" | head -1)
 [[ $mirror == 'https://geo.mirror.pkgbuild.com/$repo/os/$arch' ]] || fail "Arch's own mirrors" "$mirror"
-! grep -q 'omarchy\.org' "$templates/pacman.conf" "$templates/mirrorlist" ||
-  fail "nothing comes from Omarchy's servers"
+! grep -q 'nomarchy\.org' "$templates/pacman.conf" "$templates/mirrorlist" ||
+  fail "nothing comes from Nomarchy's servers"
 pass "the templates put Nomarchy's repository after Arch's, on Arch's own mirrors"
 
 # ── install finalization ─────────────────────────────────────────────────────
 
-# Finalization restores the templates through omarchy-apply-pacman, whose copy
+# Finalization restores the templates through nomarchy-apply-pacman, whose copy
 # here writes into the test's etc rather than the host's.
 finalize_root=$work/finalize-root
 mkdir -p "$finalize_root/bin" "$finalize_root/default"
 cp -r "$ROOT/default/pacman" "$ROOT/default/regions" "$finalize_root/default/"
 target_root='target="${1:-/}"'
-grep -Fqx "  $target_root" "$ROOT/bin/omarchy-apply-pacman" || fail "omarchy-apply-pacman still names its target root"
-sed "s|^  $target_root\$|  target=\"\${1:-$work}\"|" "$ROOT/bin/omarchy-apply-pacman" >"$finalize_root/bin/omarchy-apply-pacman"
-chmod +x "$finalize_root/bin/omarchy-apply-pacman"
+grep -Fqx "  $target_root" "$ROOT/bin/nomarchy-apply-pacman" || fail "nomarchy-apply-pacman still names its target root"
+sed "s|^  $target_root\$|  target=\"\${1:-$work}\"|" "$ROOT/bin/nomarchy-apply-pacman" >"$finalize_root/bin/nomarchy-apply-pacman"
+chmod +x "$finalize_root/bin/nomarchy-apply-pacman"
 mkdir -p "$work/etc/pacman.d"
 printf 'offline\n' | tee "$work/etc/pacman.conf" >"$work/etc/pacman.d/mirrorlist"
-OMARCHY_PATH=$finalize_root bash -e -c 'source "$1"' bash "$ROOT/install/post-install/pacman.sh" >/dev/null || fail "finalization"
+NOMARCHY_PATH=$finalize_root bash -e -c 'source "$1"' bash "$ROOT/install/post-install/pacman.sh" >/dev/null || fail "finalization"
 cmp -s "$work/etc/pacman.conf" "$templates/pacman.conf" || fail "finalization copies the template"
 cmp -s "$work/etc/pacman.d/mirrorlist" "$templates/mirrorlist" || fail "finalization copies the mirrorlist"
 pass "install finalization replaces the offline config with the template and mirrorlist"
@@ -53,11 +53,11 @@ pass "install finalization replaces the offline config with the template and mir
 
 rm -rf "$work"
 source "$SHELL_TEST_DIR/fixtures/sudo-boundary-test.sh"
-copy_boundary_file bin/omarchy-refresh-pacman
-copy_boundary_file bin/omarchy-apply-pacman
+copy_boundary_file bin/nomarchy-refresh-pacman
+copy_boundary_file bin/nomarchy-apply-pacman
 
 refresh() {
-  "$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" "$@" >"$boundary_tmp/output" 2>&1
+  "$SUDO_TEST_ROOT/bin/nomarchy-refresh-pacman" "$@" >"$boundary_tmp/output" 2>&1
 }
 events() {
   grep -vE '^sudo (-h|-k)$' "$SUDO_TEST_LOG" || true
@@ -85,7 +85,7 @@ expected = [
   f'step:cp -f {rendered}/mirrorlist /etc/pacman.d/mirrorlist',
 ]
 assert copies == expected, events
-hook = events.index('step:omarchy-hook pre-refresh-pacman')
+hook = events.index('step:nomarchy-hook pre-refresh-pacman')
 transaction = events.index('step:pacman -Syyuu --noconfirm')
 assert events.index(expected[-1]) < hook < transaction, events
 PY2

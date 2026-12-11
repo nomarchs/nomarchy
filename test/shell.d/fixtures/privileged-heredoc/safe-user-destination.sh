@@ -1,9 +1,9 @@
-mkdir -p ~/.config/omarchy
+mkdir -p ~/.config/nomarchy
 
-cat >~/.config/omarchy/agent.conf <<EOF
-helper=$HOME/.local/share/omarchy/bin/omarchy-agent
+cat >~/.config/nomarchy/agent.conf <<EOF
+helper=$HOME/.local/share/nomarchy/bin/nomarchy-agent
 EOF
 
-cat >"$HOME/.local/bin/omarchy-shim" <<EOF
-exec "$OMARCHY_PATH/bin/omarchy-agent" "$@"
+cat >"$HOME/.local/bin/nomarchy-shim" <<EOF
+exec "$NOMARCHY_PATH/bin/nomarchy-agent" "$@"
 EOF

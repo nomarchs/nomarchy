@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# nomarchy:summary=Install Spotify
+# nomarchy:requires-sudo=true
+
+set -e
+
+echo "Installing Spotify..."
+nomarchy-pkg-aur-add spotify-launcher
+
+echo "Opening Spotify..."
+setsid uwsm-app -- /usr/bin/spotify-launcher >/dev/null 2>&1 &
+
+echo ""
+echo "Spotify has been installed."

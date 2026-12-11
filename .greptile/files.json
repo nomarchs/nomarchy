@@ -2,7 +2,7 @@
   "files": [
     {
       "path": "AGENTS.md",
-      "description": "Contributor contract: style, command naming, the runtime environment (OMARCHY_PATH is always set in the session), platform names, helper commands and tests. CLAUDE.md only imports this file."
+      "description": "Contributor contract: style, command naming, the runtime environment (NOMARCHY_PATH is always set in the session), platform names, helper commands and tests. CLAUDE.md only imports this file."
     },
     {
       "path": "agents/skills/command-metadata.md",
@@ -13,7 +13,7 @@
     },
     {
       "path": "docs/cli-router.md",
-      "description": "How bin/omarchy resolves routes and what omarchy commands --check enforces",
+      "description": "How bin/nomarchy resolves routes and what nomarchy commands --check enforces",
       "scope": [
         "bin/**",
         "test/cli"
@@ -24,8 +24,8 @@
       "description": "Rules for install/ leaves and the apply/finalize/provision commands",
       "scope": [
         "install/**",
-        "bin/omarchy-apply-*",
-        "bin/omarchy-provision-*"
+        "bin/nomarchy-apply-*",
+        "bin/nomarchy-provision-*"
       ]
     },
     {
@@ -33,18 +33,18 @@
       "description": "Migration model, format, ordering and when tests are kept",
       "scope": [
         "migrations/**",
-        "bin/omarchy-migrate*"
+        "bin/nomarchy-migrate*"
       ]
     },
     {
       "path": "docs/update-process.md",
-      "description": "The omarchy update pipeline, its sudo boundary, the pacman guard and channels",
+      "description": "The nomarchy update pipeline, its sudo boundary, the pacman guard and channels",
       "scope": [
-        "bin/omarchy-update*",
-        "bin/omarchy-migrate*",
-        "bin/omarchy-channel-*",
-        "bin/omarchy-refresh-pacman",
-        "bin/omarchy-reinstall-pkgs",
+        "bin/nomarchy-update*",
+        "bin/nomarchy-migrate*",
+        "bin/nomarchy-channel-*",
+        "bin/nomarchy-refresh-pacman",
+        "bin/nomarchy-reinstall-pkgs",
         "default/libalpm/**",
         "default/pacman/**"
       ]
@@ -53,14 +53,14 @@
       "path": "docs/lifecycle-dispatch.md",
       "description": "Platform lifecycle operations, their callers and the trust rules for root entrypoints",
       "scope": [
-        "bin/omarchy-lifecycle-dispatch",
-        "bin/omarchy-provision-*",
-        "bin/omarchy-system-factory-reset",
-        "bin/omarchy-update-boot",
-        "bin/omarchy-drive-password",
-        "bin/omarchy-install-browser",
-        "bin/omarchy-install-gaming-steam",
-        "bin/omarchy-remove-gaming-steam",
+        "bin/nomarchy-lifecycle-dispatch",
+        "bin/nomarchy-provision-*",
+        "bin/nomarchy-system-factory-reset",
+        "bin/nomarchy-update-boot",
+        "bin/nomarchy-drive-password",
+        "bin/nomarchy-install-browser",
+        "bin/nomarchy-install-gaming-steam",
+        "bin/nomarchy-remove-gaming-steam",
         "install/provisioning/**",
         "install/hardware/platform-setup.sh",
         "install/user/platform-setup.sh"
@@ -70,8 +70,8 @@
       "path": "docs/passwordless-sudo.md",
       "description": "Grant lifecycle and package ownership for passwordless sudo",
       "scope": [
-        "bin/omarchy-sudo-*",
-        "bin/omarchy-security-functions",
+        "bin/nomarchy-sudo-*",
+        "bin/nomarchy-security-functions",
         "etc/sudoers.d/**"
       ]
     },
@@ -84,9 +84,9 @@
         "etc/**",
         "applications/**",
         "install/**",
-        "bin/omarchy-provision-*",
-        "bin/omarchy-reinstall-*",
-        "bin/omarchy-dev-*"
+        "bin/nomarchy-provision-*",
+        "bin/nomarchy-reinstall-*",
+        "bin/nomarchy-dev-*"
       ]
     },
     {
@@ -94,35 +94,35 @@
       "description": "Quickshell plugin contract, IPC, event sources instead of polling, palette imports",
       "scope": [
         "shell/**",
-        "bin/omarchy-shell*"
+        "bin/nomarchy-shell*"
       ]
     },
     {
-      "path": "docs/omarchy-shell.md",
+      "path": "docs/nomarchy-shell.md",
       "description": "Plugin manifest, third-party facades, shell.json, theme tokens and bar modules",
       "scope": [
         "shell/**",
-        "config/omarchy/shell.json",
-        "bin/omarchy-plugin*",
-        "bin/omarchy-bar*"
+        "config/nomarchy/shell.json",
+        "bin/nomarchy-plugin*",
+        "bin/nomarchy-bar*"
       ]
     },
     {
       "path": "docs/menu.md",
       "description": "Menu schema, guards, providers and select/input modes",
       "scope": [
-        "default/omarchy/omarchy-menu.jsonc",
+        "default/nomarchy/nomarchy-menu.jsonc",
         "shell/plugins/menu/**",
-        "bin/omarchy-menu*"
+        "bin/nomarchy-menu*"
       ]
     },
     {
       "path": "docs/notifications.md",
-      "description": "Notification daemon, DND rules and the omarchy-notification-send contract",
+      "description": "Notification daemon, DND rules and the nomarchy-notification-send contract",
       "scope": [
         "shell/plugins/notifications/**",
-        "bin/omarchy-notification-*",
-        "bin/omarchy-reminder*"
+        "bin/nomarchy-notification-*",
+        "bin/nomarchy-reminder*"
       ]
     },
     {
@@ -131,7 +131,7 @@
       "scope": [
         "themes/**",
         "default/themed/**",
-        "bin/omarchy-theme-*"
+        "bin/nomarchy-theme-*"
       ]
     },
     {
@@ -170,9 +170,9 @@
     },
     {
       "path": "agents/skills/icon-font.md",
-      "description": "Adding glyphs to the Omarchy icon font",
+      "description": "Adding glyphs to the Nomarchy icon font",
       "scope": [
-        "default/fonts/omarchy/**"
+        "default/fonts/nomarchy/**"
       ]
     },
     {
@@ -182,7 +182,7 @@
         "default/audio/**",
         "install/hardware/speaker-tuning.sh",
         "install/user/first-run/audio-tuning.sh",
-        "bin/omarchy-audio-*",
+        "bin/nomarchy-audio-*",
         "shell/plugins/panels/audio/**"
       ]
     },

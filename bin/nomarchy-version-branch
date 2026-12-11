@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# nomarchy:summary=Print the active Nomarchy dev-link git branch
+# nomarchy:hidden=true
+
+nomarchy_path=${NOMARCHY_PATH:-/usr/share/nomarchy}
+nomarchy_path=${nomarchy_path%/}
+
+[[ $nomarchy_path != "/usr/share/nomarchy" ]] || exit 1
+
+branch=$(git -C "$nomarchy_path" branch --show-current 2>/dev/null || true)
+if [[ -z $branch ]]; then
+  hash=$(git -C "$nomarchy_path" rev-parse --short HEAD 2>/dev/null || true)
+  [[ -n $hash ]] || exit 1
+  branch="detached@$hash"
+fi
+
+echo "$branch"

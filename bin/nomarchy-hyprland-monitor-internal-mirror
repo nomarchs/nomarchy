@@ -1,0 +1,73 @@
+#!/bin/bash
+
+# nomarchy:summary=Enable, disable, toggle, or recover mirroring the internal display to an external monitor
+# nomarchy:args=<on|off|toggle|recover>
+
+TOGGLE="internal-monitor-mirror"
+TOGGLE_FLAG="$HOME/.local/state/nomarchy/toggles/hypr/$TOGGLE.lua"
+DISABLE_TOGGLE="internal-monitor-disable"
+
+INTERNAL=$(nomarchy-hyprland-monitor-laptop)
+# The first active external monitor
+EXTERNAL=$(hyprctl monitors -j | jq -r '.[] | select(.name | test("^(eDP|LVDS|DSI)-") | not).name' | head -n 1)
+
+on() {
+  if [[ -z $EXTERNAL ]]; then
+    nomarchy-notification-send -g 󰍹 "$(nomarchy-i18n monitor.noExternalForMirror)"
+    exit 1
+  fi
+
+  if [[ -z $INTERNAL ]]; then
+    nomarchy-notification-send -g 󰍹 "$(nomarchy-i18n monitor.noLaptopToMirror)"
+    exit 1
+  fi
+
+  # Both names are written into generated Lua below, so only plain connector
+  # names may pass; a user-created headless output can carry any name.
+  for output in "$INTERNAL" "$EXTERNAL"; do
+    if [[ ! $output =~ ^[A-Za-z0-9._-]+$ ]]; then
+      nomarchy-notification-send -g 󰍹 "$(nomarchy-i18n monitor.unsafeName)"
+      exit 1
+    fi
+  done
+
+  nomarchy-hyprland-toggle $DISABLE_TOGGLE off
+
+  if nomarchy-hyprland-toggle-disabled $TOGGLE; then
+    printf 'hl.monitor({ output = "%s", mode = "preferred", position = "auto", scale = 1, mirror = "%s" })\n' "$EXTERNAL" "$INTERNAL" >"$TOGGLE_FLAG"
+    nomarchy-notification-send -g 󰍹 "$(nomarchy-i18n monitor.mirroringEnabled "$EXTERNAL")"
+    nomarchy-restart-hyprctl
+  fi
+}
+
+off() {
+  if nomarchy-hyprland-toggle-enabled $TOGGLE; then
+    nomarchy-hyprland-toggle $TOGGLE off
+    nomarchy-notification-send -g 󰍹 "$(nomarchy-i18n monitor.extendedRestored)"
+  fi
+}
+
+toggle() {
+  if nomarchy-hyprland-toggle-enabled $TOGGLE; then
+    off
+  else
+    on
+  fi
+}
+
+recover() {
+  if ! nomarchy-hyprland-monitor-external-active && nomarchy-hyprland-toggle-enabled $TOGGLE; then
+    nomarchy-hyprland-toggle $TOGGLE off
+  fi
+}
+
+case "$1" in
+  on) on ;;
+  off) off ;;
+  toggle) toggle ;;
+  recover) recover ;;
+  *)
+    echo "Usage: $(basename "$0") {on|off|toggle|recover}" >&2
+    exit 1
+    ;;
+esac

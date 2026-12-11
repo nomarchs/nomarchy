@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# nomarchy:summary=Reload opencode configuration (used by the Nomarchy theme switching).
+
+if pgrep -x opencode >/dev/null; then
+  killall -SIGUSR2 opencode
+fi

@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# nomarchy:summary=Install the NordVPN service with optional GUI.
+# nomarchy:requires-sudo=true
+
+echo "Installing NordVPN..."
+nomarchy-pkg-aur-add nordvpn-bin
+
+echo "Enabling NordVPN daemon..."
+sudo systemctl enable --now nordvpnd
+
+echo "Adding user to nordvpn group..."
+sudo usermod -aG nordvpn "$USER"
+
+echo -e "\nNordVPN installed! After reboot, run 'nordvpn login' to authenticate."
+
+echo
+gum confirm --affirmative "$(nomarchy-i18n common.yes)" --negative "$(nomarchy-i18n common.no)" "$(nomarchy-i18n nordvpn.rebootNow)" && nomarchy-system reboot

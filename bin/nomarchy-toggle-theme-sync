@@ -1,0 +1,11 @@
+#!/bin/bash
+
+# nomarchy:summary=Toggle mirroring theme changes to and from your herdr machines
+
+nomarchy-toggle herdr-theme-sync
+
+if nomarchy-toggle-enabled herdr-theme-sync; then
+  nomarchy-notification-send -g 󰸌 "$(nomarchy-i18n themeSync.enabled)"
+else
+  nomarchy-notification-send -g 󰸌 "$(nomarchy-i18n themeSync.disabled)"
+fi

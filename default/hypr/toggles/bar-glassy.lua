@@ -3,7 +3,7 @@
 require("default.hypr.glass")()
 
 hl.layer_rule({
-  match = { namespace = "^omarchy-bar$" },
+  match = { namespace = "^nomarchy-bar$" },
   blur = true,
   ignore_alpha = 0.3,
 })

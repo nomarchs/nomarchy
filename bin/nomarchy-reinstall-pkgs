@@ -1,0 +1,22 @@
+#!/bin/bash
+
+# nomarchy:summary=Reinstall all default Nomarchy packages from the default repositories
+# nomarchy:requires-sudo=true
+
+set -e
+
+# Reinstall all default Nomarchy packages from the default repositories and
+# downgrade any packages that are too new.
+
+# Restore the default repositories and mirrors
+nomarchy-refresh-pacman
+
+# Downgrade any packages to those repositories' versions
+nomarchy-update-pacman -Suu --noconfirm
+
+# Ensure this platform's default packages are installed
+default_packages=$(nomarchy-pkg-defaults)
+mapfile -t packages <<<"$default_packages"
+# --ask 4 accepts removing a stock package a default replaces, such as
+# power-profiles-daemon for nomarchy-power-profiles-daemon.
+nomarchy-update-pacman -Syu --noconfirm --ask 4 --needed "${packages[@]}"

@@ -183,7 +183,7 @@ Item {
     if (!canSendFiles(peer)) return
     var target = peerAddress(peer)
     if (target === "") return
-    Quickshell.execDetached(["omarchy-tailscale-send", target])
+    Quickshell.execDetached(["nomarchy-tailscale-send", target])
   }
 
   function refresh(forceAccounts, fullPeers) {
@@ -442,7 +442,7 @@ Item {
       _loginUrlOpened = true
       _loginInProgress = false
       loginTimeoutTimer.stop()
-      Quickshell.execDetached(["omarchy-launch-browser", url])
+      Quickshell.execDetached(["nomarchy-launch-browser", url])
       return true
     }
     return false
